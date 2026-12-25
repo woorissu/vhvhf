@@ -8,7 +8,7 @@
   const CW = 760, CH = 897, N = 12, HX = .508, SW = 1230, SH = 1452; // 걷는 그림 한 칸, 한 걸음 = 11칸을 오감
   const LOOKS = ['black', 'red', 'gold'];
 
-  pin.insertAdjacentHTML('beforeend', SCENES.map(s => `<div class="say ${s.h ? 'first' : s.side}">${s.h ? `<h1>${[...s.t].map((c, i) => c === ' ' ? ' ' : `<span><b style="--k:${i}">${c}</b></span>`).join('')}</h1>` : `<h2>${s.t}</h2>`}${s.d ? `<p>${s.d}</p>` : ''}${s.cta ? `<div class="go"><a class="oval" href="#contact">${s.cta}</a><a class="more" href="classes.html">커리큘럼 보기</a></div>` : ''}</div>`).join('')
+  pin.insertAdjacentHTML('beforeend', SCENES.map(s => `<div class="say ${s.h ? 'first' : s.side}">${s.h ? `<h1>${[...s.t].map((c, i) => c === ' ' ? ' ' : `<span><b style="--k:${i}">${c}</b></span>`).join('')}</h1>` : `<h2>${s.t}</h2>`}${s.d ? `<p>${s.d}</p>` : ''}${s.cta ? `<div class="go"><a class="btn" href="#contact">${s.cta}</a><a class="more" href="classes.html">커리큘럼 보기</a></div>` : ''}</div>`).join('')
     + [[8, 64, 0], [18, 78, 1.2], [83, 68, 2], [93, 80, 2.8]].map(([x, y, n]) => `<i class="pop" style="left:${x}%;top:${y}%;--n:${n}"></i>`).join(''));
   const says = $$('.say', pin);
 

@@ -9,7 +9,7 @@ const here = location.pathname.split('/').pop() || 'index.html';
 const link = (u, t) => `<a href="${u}"${here === u ? ' aria-current="page"' : ''}>${t}</a>`;
 document.body.insertAdjacentHTML('afterbegin', `<header id="top"><a class="logo" href="index.html">${SITE.name}</a>
 <button id="burger" type="button" aria-label="메뉴" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
-<nav id="menu" aria-label="주요 메뉴">${link('models.html', '모델 소개')}${link('shows.html', '런웨이 후기')}${link('classes.html', '커리큘럼')}${link('about.html', '학원 소개')}<a href="#way">오시는 길</a><a class="oval" href="#contact">오디션 신청</a></nav></header>`);
+<nav id="menu" aria-label="주요 메뉴">${link('models.html', '모델 소개')}${link('shows.html', '런웨이 후기')}${link('classes.html', '커리큘럼')}${link('about.html', '학원 소개')}<a href="#way">오시는 길</a><a class="btn" href="#contact">오디션 신청</a></nav></header>`);
 const top_ = $('#top'), burger = $('#burger');
 const menu = on => { top_.classList.toggle('open', on); burger.setAttribute('aria-expanded', on); document.body.style.overflow = on ? 'hidden' : ''; };
 burger.onclick = () => menu(!top_.classList.contains('open'));
@@ -36,11 +36,11 @@ $('main').insertAdjacentHTML('afterend', `<section class="block" id="way"><div c
 <fieldset data-need="route"><legend class="lab"><span>알게 된 경로 <em>*</em></span></legend><div class="round">${opts('route', FORM.route, 'radio')}</div><p class="err">알게 된 경로를 골라주세요.</p></fieldset>
 <div data-need="text"><label class="lab" for="f-text"><span>상담 내용 <em>*</em></span></label><textarea id="f-text" name="text" maxlength="500" placeholder="키, 해본 경험, 서고 싶은 무대를 편하게 적어주세요." aria-describedby="e-text"></textarea><p class="count"><span>0</span>/500</p><p class="err" id="e-text">한 줄이라도 적어주세요.</p></div>
 <div class="agree" data-need="agree"><label><input type="checkbox" name="agree"><span>(필수) 개인정보 수집에 동의합니다.</span></label><button type="button" id="policy">내용 보기</button><p class="err">동의하셔야 접수할 수 있습니다.</p></div>
-<button class="oval" type="submit">신청하기</button>
+<button class="btn" type="submit">신청하기</button>
 </form></div></section>
 <footer><div class="wrap"><div><strong>${SITE.name}</strong>${SITE.place}<br>${SITE.tel}</div><small>포트폴리오용 가상 브랜드입니다. 이름, 연락처, 이력, 후기, 수강료는 모두 예시이며 인물과 공간 사진은 AI로 만든 이미지입니다.</small></div></footer>
 <div class="dock"><a href="tel:${SITE.tel}">전화하기</a><a href="#contact">오디션 신청</a></div>
-<dialog aria-labelledby="pt"><h3 id="pt">개인정보 수집 안내</h3><p>수집 항목: 이름, 연락처, 상담 내용<br>이용 목적: 상담 답변<br>보관 기간: 상담이 끝난 뒤 바로 삭제</p><p>이 페이지는 샘플이라 입력한 내용이 저장되거나 전송되지 않습니다.</p><form method="dialog"><button class="oval">확인</button></form></dialog>`);
+<dialog aria-labelledby="pt"><h3 id="pt">개인정보 수집 안내</h3><p>수집 항목: 이름, 연락처, 상담 내용<br>이용 목적: 상담 답변<br>보관 기간: 상담이 끝난 뒤 바로 삭제</p><p>이 페이지는 샘플이라 입력한 내용이 저장되거나 전송되지 않습니다.</p><form method="dialog"><button class="btn">확인</button></form></dialog>`);
 const form = $('.ask form'), dlg = $('dialog');
 $('#policy').onclick = () => dlg.showModal();
 const check = {
@@ -65,7 +65,7 @@ form.addEventListener('submit', e => {
   const wrong = $$('[data-need]', form).filter(b => !mark(b));
   if (wrong.length) { const i = $('input,textarea', wrong[0]); i.focus({ preventScroll: true }); wrong[0].scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' }); return; }
   const who = form.name_().trim(), d = document.createElement('div'); d.className = 'done'; d.tabIndex = -1;
-  d.innerHTML = '<h3></h3><p>샘플 화면이라 실제로 전송되지는 않았습니다. 실제 홈페이지에서는 여기서 접수 알림이 전달됩니다.</p><button class="oval" type="button">다시 작성하기</button>';
+  d.innerHTML = '<h3></h3><p>샘플 화면이라 실제로 전송되지는 않았습니다. 실제 홈페이지에서는 여기서 접수 알림이 전달됩니다.</p><button class="btn" type="button">다시 작성하기</button>';
   d.firstChild.textContent = `${who}님, 신청이 완료됐습니다`;
   form.hidden = true; form.style.display = 'none'; form.after(d); d.focus({ preventScroll: true }); d.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
   d.lastChild.onclick = () => { d.remove(); form.reset(); $('.count span').textContent = 0; $$('[name=field]').forEach(i => i.disabled = false); form.hidden = false; form.style.display = ''; };
