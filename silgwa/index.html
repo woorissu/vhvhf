@@ -6,18 +6,16 @@
 <meta name="claude:search" content="A fictional Korean perfume brand homepage with a real-time 3D glass bottle whose cap is a fruit. Scroll to turn the bottle, lift the cap and spray; pick one of three scents to recolour the whole page. Bold persimmon, yuzu and plum colour fields. Product landing page, 3D product website sample.">
 <meta name="description" content="열매 하나를 통째로 얹은 향수, 실과. 3D 제품 홈페이지 샘플입니다.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
 <style>
 /* 색은 향(data-scent)에 따라 통째로 바뀜 */
-:root{--bg:#e9572b;--ink:#2b0b03;--deep:#2b0b03;--on:#ffe9dc}
-:root[data-scent=yuja]{--bg:#f3bf26;--ink:#2c2003;--deep:#3a2b04;--on:#fff3c9}
-:root[data-scent=jadu]{--bg:#66203f;--ink:#ffe3ea;--deep:#2b0a1a;--on:#ffe3ea}
+:root{--bg:#e6bda4;--ink:#43302a;--deep:#5e463d;--on:#fbeee6}
+:root[data-scent=yuja]{--bg:#eadca8;--ink:#40371f;--deep:#5a4f33;--on:#faf4e1}
+:root[data-scent=jadu]{--bg:#cbb2bf;--ink:#3f2934;--deep:#5a404c;--on:#fbeef3}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.7 "IBM Plex Sans KR",sans-serif;word-break:keep-all;overflow-x:clip;transition:background .8s,color .5s}
-h1,h2,h3{font-family:Hahmlet,"Noto Serif KR",serif;font-weight:600;line-height:1.18;letter-spacing:-.035em;margin:0;text-wrap:balance}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.7 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-x:clip;transition:background .8s,color .5s}
+h1,h2,h3{font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-weight:600;line-height:1.18;letter-spacing:-.035em;margin:0;text-wrap:balance}
 p{margin:0}
 a{color:inherit}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -27,7 +25,7 @@ header,main,footer{position:relative;z-index:1}
 header{position:sticky;top:0;z-index:5;height:0}
 header nav{display:flex;align-items:center;gap:clamp(16px,3vw,40px);padding:16px clamp(20px,5vw,72px)}
 header a{transition:opacity .25s;text-decoration:none;font-weight:500;padding:10px 0}
-.logo{font:600 27px/1 Hahmlet,serif;letter-spacing:-.05em;margin-right:auto}
+.logo{font:600 27px/1 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.05em;margin-right:auto}
 .bag{border:0;border-radius:99px;background:var(--deep);color:var(--on);min-height:44px;padding:0 20px;font-weight:500;transition:background .8s}
 .past a{opacity:0;pointer-events:none;visibility:hidden}
 .scene{min-height:100svh;padding:96px clamp(20px,5vw,72px) 40px;display:grid;align-content:center;pointer-events:none}
@@ -37,7 +35,7 @@ header a{transition:opacity .25s;text-decoration:none;font-weight:500;padding:10
 .hero p{max-width:25em;margin-top:22px}
 .pick{display:grid;gap:4px;border:0;margin:0;padding:0}
 .pick legend{padding:0 0 8px;font-weight:500}
-.pick label{display:flex;align-items:center;gap:14px;min-height:52px;cursor:pointer;font:600 25px/1 Hahmlet,serif;letter-spacing:-.04em;opacity:.78;transition:opacity .3s,transform .4s cubic-bezier(.2,.9,.3,1.3)}
+.pick label{display:flex;align-items:center;gap:14px;min-height:52px;cursor:pointer;font:600 25px/1 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.04em;opacity:.78;transition:opacity .3s,transform .4s cubic-bezier(.2,.9,.3,1.3)}
 .pick input{position:absolute;opacity:0}
 .pick i{width:30px;height:30px;border-radius:50%;background:var(--c);box-shadow:inset -5px -5px 0 #0002,0 0 0 2px var(--ink)}
 .pick label:has(:checked){opacity:1;transform:translateX(-10px)}
@@ -117,9 +115,9 @@ dialog form button{min-height:48px;border:0;border-radius:99px;background:#22100
       <p id="lead"></p>
     </div>
     <fieldset class="pick"><legend>향을 골라 보세요</legend>
-      <label style="--c:#f0622c"><input type="radio" name="scent" id="s-hongsi" value="hongsi" checked><i></i>홍시</label>
-      <label style="--c:#ffd23c"><input type="radio" name="scent" id="s-yuja" value="yuja"><i></i>유자</label>
-      <label style="--c:#8c2f58"><input type="radio" name="scent" id="s-jadu" value="jadu"><i></i>자두</label>
+      <label style="--c:#d99a78"><input type="radio" name="scent" id="s-hongsi" value="hongsi" checked><i></i>홍시</label>
+      <label style="--c:#e6cf86"><input type="radio" name="scent" id="s-yuja" value="yuja"><i></i>유자</label>
+      <label style="--c:#a57d90"><input type="radio" name="scent" id="s-jadu" value="jadu"><i></i>자두</label>
     </fieldset>
   </section>
 
@@ -158,11 +156,11 @@ dialog form button{min-height:48px;border:0;border-radius:99px;background:#22100
 <script>
 /* ── 내용 데이터: 문구와 가격은 여기만 고치면 됨 ── */
 const SCENTS={
- hongsi:{name:'홍시',bg:'#e9572b',t:'#2b0b03',liquid:'#ff7a2e',price:89000,desc:'잘 익은 감, 계피, 마른 볏짚',lead:'서리 맞은 감나무 아래, 말랑하게 익은 홍시를 반으로 가른 순간을 담았습니다.',
+ hongsi:{name:'홍시',bg:'#e6bda4',t:'#43302a',liquid:'#e3a27c',price:89000,desc:'잘 익은 감, 계피, 마른 볏짚',lead:'서리 맞은 감나무 아래, 말랑하게 익은 홍시를 반으로 가른 순간을 담았습니다.',
   notes:[['홍시 과육, 귤껍질','처음 10분',0,18],['계피, 꿀','두 시간 동안',12,44],['볏짚, 백단향','저녁까지',38,62]]},
- yuja:{name:'유자',bg:'#f3bf26',t:'#2c2003',liquid:'#ffe04a',price:86000,desc:'유자 껍질, 생강, 흰 나무',lead:'겨울 남쪽 마을, 유자 껍질을 손톱으로 꾹 눌렀을 때 튀어 오르는 향입니다.',
+ yuja:{name:'유자',bg:'#eadca8',t:'#40371f',liquid:'#ecd98c',price:86000,desc:'유자 껍질, 생강, 흰 나무',lead:'겨울 남쪽 마을, 유자 껍질을 손톱으로 꾹 눌렀을 때 튀어 오르는 향입니다.',
   notes:[['유자 껍질, 청귤','처음 15분',0,24],['생강, 흰 꽃','한 시간 반',16,40],['편백, 머스크','오후까지',42,48]]},
- jadu:{name:'자두',bg:'#66203f',t:'#ffe3ea',liquid:'#c43a6d',price:92000,desc:'검붉은 자두, 장미, 가죽',lead:'한여름 밤, 찬물에 담가 둔 자두를 베어 문 것처럼 새콤하고 짙습니다.',
+ jadu:{name:'자두',bg:'#cbb2bf',t:'#3f2934',liquid:'#b98a9f',price:92000,desc:'검붉은 자두, 장미, 가죽',lead:'한여름 밤, 찬물에 담가 둔 자두를 베어 문 것처럼 새콤하고 짙습니다.',
   notes:[['자두 껍질, 붉은 후추','처음 10분',0,16],['장미, 홍차','세 시간 동안',10,52],['가죽, 앰버','다음 날 아침까지',36,64]]}
 };
 const $=s=>document.querySelector(s),won=n=>n.toLocaleString('ko-KR')+'원';
@@ -234,9 +232,9 @@ const G={
 const peel=document.createElement('canvas');peel.width=1024;peel.height=512;{const c=peel.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,1024,512);
   for(let i=0;i<2600;i++){const y=Math.acos(1-2*Math.random())/Math.PI*512,x=Math.random()*1024,w=(4+Math.random()*5)/Math.max(.2,Math.sin(y/512*Math.PI));const g=c.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,'rgba(0,0,0,.8)');g.addColorStop(1,'rgba(0,0,0,0)');c.save();c.translate(x,y);c.scale(w,6);c.fillStyle=g;c.fillRect(-1,-1,2,2);c.restore()}}
 const M={
- hongsi:skin('#ff7a08',{roughness:.38,clearcoat:.35,clearcoatRoughness:.35}),
- yuja:skin('#ffc814',{roughness:.45,clearcoat:.35,bumpMap:new THREE.CanvasTexture(peel),bumpScale:2.2}),
- jadu:skin('#7a1740',{roughness:.42,clearcoat:.25,sheen:1,sheenColor:new THREE.Color('#d9a3d8'),sheenRoughness:.5})
+ hongsi:skin('#e39a66',{roughness:.38,clearcoat:.35,clearcoatRoughness:.35}),
+ yuja:skin('#e8c868',{roughness:.45,clearcoat:.35,bumpMap:new THREE.CanvasTexture(peel),bumpScale:2.2}),
+ jadu:skin('#8d6276',{roughness:.42,clearcoat:.25,sheen:1,sheenColor:new THREE.Color('#d9a3d8'),sheenRoughness:.5})
 };
 const leafM=new THREE.MeshStandardMaterial({color:'#6f7a35',roughness:.8,side:2}),stemM=new THREE.MeshStandardMaterial({color:'#5a4022',roughness:.9});
 const calyxM=new THREE.MeshStandardMaterial({color:'#7d7338',roughness:.95,side:2});
@@ -265,8 +263,8 @@ const hole=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,.02,20),new THREE
 bottle.add(glass,liquid,tube,cyl(.33,.12,1.07),cyl(.25,.14,1.18),head,cap);
 const lab=document.createElement('canvas');lab.width=512;lab.height=512;const labT=new THREE.CanvasTexture(lab);labT.colorSpace=THREE.SRGBColorSpace;labT.anisotropy=8;
 const label=new THREE.Mesh(new THREE.PlaneGeometry(1.05,1.05),new THREE.MeshBasicMaterial({map:labT,transparent:true,toneMapped:false}));label.position.set(0,0,.506);bottle.add(label);
-function drawLabel(k){const c=lab.getContext('2d');c.clearRect(0,0,512,512);c.fillStyle=k==='jadu'?'#ffe9ef':'#2b0b03';c.textAlign='center';
-  c.font='600 170px Hahmlet,serif';c.fillText(SCENTS[k].name,256,270);c.font='600 44px Hahmlet,serif';c.fillText('실과',256,370);c.font='400 32px Hahmlet,serif';c.fillText('50ml',256,424);labT.needsUpdate=true}
+function drawLabel(k){const c=lab.getContext('2d');c.clearRect(0,0,512,512);c.fillStyle=k==='jadu'?'#3f2934':'#43302a';c.textAlign='center';
+  c.font='600 170px "Pretendard Variable"';c.fillText(SCENTS[k].name,256,270);c.font='600 44px "Pretendard Variable"';c.fillText('실과',256,370);c.font='400 32px "Pretendard Variable"';c.fillText('50ml',256,424);labT.needsUpdate=true}
 const caps={};for(const k in SCENTS){const f=caps[k]=fruit(k);f.scale.setScalar(.68);f.visible=k==='hongsi';cap.add(f)}
 
 /* 바닥 그림자 */
@@ -330,7 +328,7 @@ function shoot(){
     renderer.render(scene,cam);const im=document.getElementById('img-'+k);im.src=canvas.toDataURL('image/jpeg',.9);im.hidden=false}
   drift.forEach(d=>d.visible=true);dress(scent);bgT.set(SCENTS[scent].bg);liT.set(SCENTS[scent].liquid);scene.background.copy(bgT);liqM.color.copy(liT);size()}
 
-await Promise.race([Promise.all(['600 40px Hahmlet','400 40px Hahmlet'].map(f=>document.fonts.load(f,'실과홍시유자자두50ml'))),new Promise(r=>setTimeout(r,2500))]);
+await Promise.race([Promise.all(['600 40px "Pretendard Variable"','400 40px "Pretendard Variable"'].map(f=>document.fonts.load(f,'실과홍시유자자두50ml'))),new Promise(r=>setTimeout(r,2500))]);
 shoot();
 const clock=new THREE.Clock();let T=0;
 const shop=document.getElementById('shop');

@@ -6,15 +6,13 @@
 <meta name="claude:search" content="A fictional Korean law office homepage. A storm of 3D paper sheets sorts itself into a timeline, a wall of evidence and finally one neat stack stamped with a red seal as you scroll. Ink black, paper white and seal red. Law firm website, attorney landing page, 3D motion sample.">
 <meta name="description" content="흩어진 이야기를 가지런히 정리하는 법률사무소. 3D 모션 홈페이지 샘플입니다.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
 <style>
-:root{--ink:#14161b;--paper:#fff;--seal:#dc2a1c;--fog:#b9bdc7}
+:root{--ink:#2b333b;--ground:#d3dbe1;--seal:#a95a52;--fog:#56616b}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;overflow-x:clip}
-body{margin:0;background:var(--ink);color:#fff;font:400 17px/1.75 "Noto Sans KR",sans-serif;word-break:keep-all;overflow-x:clip}
-h1,h2,h3{font-family:"Nanum Myeongjo",serif;font-weight:800;line-height:1.24;letter-spacing:-.045em;margin:0;text-wrap:balance}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.75 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-x:clip}
+h1,h2,h3{font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-weight:800;line-height:1.24;letter-spacing:-.045em;margin:0;text-wrap:balance}
 p{margin:0}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--seal);outline-offset:4px}
 .show{position:relative}
@@ -22,41 +20,41 @@ p{margin:0}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 canvas{width:100%;height:100%;display:block}
 nav{position:absolute;z-index:3;inset:0 0 auto;display:flex;align-items:center;gap:clamp(16px,3vw,40px);padding:18px clamp(20px,5vw,72px)}
 nav a{text-decoration:none;min-height:44px;display:flex;align-items:center}
-nav a:first-child{font:800 24px/1 "Nanum Myeongjo",serif;letter-spacing:-.05em;margin-right:auto}
-nav a:last-child{background:var(--seal);padding:0 20px;border-radius:4px;font-weight:700}
+nav a:first-child{font:800 24px/1 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.05em;margin-right:auto}
+nav a:last-child{background:var(--seal);color:#fff;padding:0 20px;border-radius:4px;font-weight:700}
 .step{position:relative;z-index:2;min-height:135vh;padding:0 clamp(20px,5vw,72px);pointer-events:none}
 .step>div{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;max-width:440px}
 .step a{pointer-events:auto}
 .step h2{font-size:clamp(34px,4.6vw,64px)}
-.step p{margin-top:20px;color:#dfe1e6}
+.step p{margin-top:20px;color:#3f4a54}
 .hero{min-height:100vh}.step:last-child{min-height:210vh}
 .hero>div{max-width:760px}
 .hero h1{font-size:clamp(46px,8.2vw,124px);line-height:1.12;letter-spacing:-.07em}
-.hero p{max-width:25em;font-size:18px;color:#fff}
+.hero p{max-width:25em;font-size:18px}
 .btn{display:inline-flex;align-items:center;align-self:flex-start;min-height:54px;padding:0 28px;margin-top:32px;border:0;border-radius:4px;background:var(--seal);color:#fff;font-weight:700;text-decoration:none;transition:transform .25s,background .25s}
-.btn:hover{transform:translateY(-3px);background:#f03a2a}
+.btn:hover{transform:translateY(-3px);background:#944b44}
 .band{position:relative;z-index:4;padding:clamp(76px,10vw,150px) clamp(20px,5vw,72px)}
 .band h2{font-size:clamp(36px,5.2vw,74px)}
 .area{background:#fff;color:var(--ink)}
 .area ul{list-style:none;margin:clamp(32px,5vw,64px) 0 0;padding:0;border-top:2px solid var(--ink)}
 .area li{border-bottom:1px solid #14161b33;position:relative;overflow:hidden}
-.area li::before{content:"";position:absolute;inset:0;background:var(--ink);transform:translateY(101%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.area li::before{content:"";position:absolute;inset:0;background:#dfe6ea;transform:translateY(101%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 .area button{position:relative;width:100%;border:0;background:none;text-align:left;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) 40px;gap:24px;align-items:center;padding:24px 0;min-height:44px;transition:padding .45s cubic-bezier(.2,.8,.2,1),color .3s}
 .area h3{font-size:clamp(27px,3.4vw,48px)}
-.area i{font:400 34px/1 "Nanum Myeongjo",serif;justify-self:end;transition:transform .4s}
+.area i{font:400 34px/1 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;justify-self:end;transition:transform .4s}
 .area div{position:relative;display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1),color .3s}
 .area div>p{overflow:hidden;padding:0 28px;max-width:44em}
 .area li.on div{grid-template-rows:1fr}
 .area li.on div>p::after{content:"";display:block;height:28px}
 .area li.on i{transform:rotate(45deg)}
 .area li.on::before{transform:none}
-.area li.on,.area li.on button{color:#fff}.area li.on button{padding-left:28px;padding-right:28px}
-@media(hover:hover){.area li:hover::before{transform:none}.area li:hover button{color:#fff;padding-left:28px;padding-right:28px}}
-.fee{background:var(--seal);color:#fff}
+.area li.on button{padding-left:28px;padding-right:28px}
+@media(hover:hover){.area li:hover::before{transform:none}.area li:hover button{padding-left:28px;padding-right:28px}}
+.fee{background:#e6cfc9;color:var(--ink)}
 .fee ol{list-style:none;margin:clamp(36px,5vw,64px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
 .fee li{background:#fff;color:var(--ink);padding:26px 24px 30px;min-height:250px;display:flex;flex-direction:column;transform-origin:50% 100%;transform:rotate(var(--r));transition:transform .5s cubic-bezier(.2,.9,.3,1.3)}
 .fee ol:hover li{transform:none}
-.fee h3{font-size:30px}.fee li p{margin-top:12px}.fee b{margin-top:auto;padding-top:20px;color:#b51d11}
+.fee h3{font-size:30px}.fee li p{margin-top:12px}.fee b{margin-top:auto;padding-top:20px;color:#944b44}
 .book{padding-bottom:30px}
 .book>div{display:grid;grid-template-columns:1fr 1.1fr;gap:40px clamp(32px,7vw,110px);align-items:start}
 .book .btn{margin-top:24px}
@@ -64,11 +62,11 @@ nav a:last-child{background:var(--seal);padding:0 20px;border-radius:4px;font-we
 .book legend{font-weight:700;padding:0 0 12px}
 .book label{cursor:pointer;position:relative}
 .book input{position:absolute;opacity:0;inset:0}
-.book label span{display:flex;align-items:center;min-height:48px;padding:0 20px;border-radius:4px;background:#2a2d36;transition:background .2s,color .2s}
-.book label:hover span{background:#3c404c}
-.book :checked+span{background:#fff;color:var(--ink);font-weight:700}
+.book label span{display:flex;align-items:center;min-height:48px;padding:0 20px;border-radius:4px;background:#e6ebee;transition:background .2s,color .2s}
+.book label:hover span{background:#f3f6f7}
+.book :checked+span{background:var(--ink);color:#fff;font-weight:700}
 .book :focus-visible+span{outline:3px solid var(--seal);outline-offset:3px}
-.book dl{display:grid;grid-template-columns:auto 1fr;gap:8px 24px;margin:28px 0 0;color:#dfe1e6}.book dt{font-weight:700;color:#fff}.book dd{margin:0}
+.book dl{display:grid;grid-template-columns:auto 1fr;gap:8px 24px;margin:28px 0 0;color:#3f4a54}.book dt{font-weight:700}.book dd{margin:0}
 .book small{display:block;font-size:14px;color:var(--fog);margin-top:clamp(60px,8vw,120px)}
 @media(max-width:760px){
  body{font-size:16px}
@@ -123,17 +121,17 @@ import * as THREE from 'three';
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,canvas=document.getElementById('stage'),show=document.getElementById('show');
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(28,1,.1,80);
-scene.add(new THREE.HemisphereLight('#fff','#5b606e',1.5));
-const sun=new THREE.DirectionalLight('#fff',2.6);sun.position.set(-5,10,7);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-9,right:9,top:9,bottom:-9,near:1,far:32});sun.shadow.bias=-.0006;sun.shadow.normalBias=.02;scene.add(sun);
+scene.add(new THREE.HemisphereLight('#fff','#c9cfd6',2.3));
+const sun=new THREE.DirectionalLight('#fff',1.9);sun.position.set(-5,10,7);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-9,right:9,top:9,bottom:-9,near:1,far:32});sun.shadow.bias=-.0006;sun.shadow.normalBias=.02;scene.add(sun);
 let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 
 /* ── 서류 그림 3종: 계약서, 문자 기록, 도면 ── */
 function doc(kind){const c=document.createElement('canvas');c.width=512;c.height=724;const x=c.getContext('2d');x.fillStyle='#fffefb';x.fillRect(0,0,512,724);x.fillStyle='#23262e';
-  if(kind===0){x.font='800 46px "Nanum Myeongjo",serif';x.textAlign='center';x.fillText('계 약 서',256,100);for(let i=0;i<17;i++){x.globalAlpha=.55;x.fillRect(56,160+i*26,i%5===4?210:400-(i*37%60),7)}x.globalAlpha=1;x.fillRect(56,640,150,4);x.strokeStyle='#dc2a1c';x.lineWidth=6;x.beginPath();x.arc(420,632,32,0,7);x.stroke()}
+  if(kind===0){x.font='800 46px "Pretendard Variable"';x.textAlign='center';x.fillText('계 약 서',256,100);for(let i=0;i<17;i++){x.globalAlpha=.55;x.fillRect(56,160+i*26,i%5===4?210:400-(i*37%60),7)}x.globalAlpha=1;x.fillRect(56,640,150,4);x.strokeStyle='#b0564c';x.lineWidth=6;x.beginPath();x.arc(420,632,32,0,7);x.stroke()}
   if(kind===1){x.fillRect(0,0,512,60);for(let i=0;i<8;i++){const w=170+i*53%150,r=i%3===1;x.fillStyle=r?'#ffd9d4':'#e6e8ee';x.beginPath();x.roundRect(r?472-w:40,96+i*76,w,54,20);x.fill();x.fillStyle='#23262e';x.globalAlpha=.5;x.fillRect((r?472-w:40)+22,118+i*76,w-60,8);x.globalAlpha=1}}
-  if(kind===2){x.font='800 40px "Nanum Myeongjo",serif';x.fillText('내용증명',56,96);x.fillStyle='#dc2a1c';x.fillRect(56,120,400,5);x.fillStyle='#23262e';for(let i=0;i<6;i++){x.globalAlpha=.55;x.fillRect(56,160+i*28,400-(i*53%90),7)}x.globalAlpha=1;x.strokeStyle='#23262e';x.lineWidth=3;for(let i=0;i<6;i++)x.strokeRect(56,360+i*46,i%2?130:400,46)}
+  if(kind===2){x.font='800 40px "Pretendard Variable"';x.fillText('내용증명',56,96);x.fillStyle='#b0564c';x.fillRect(56,120,400,5);x.fillStyle='#23262e';for(let i=0;i<6;i++){x.globalAlpha=.55;x.fillRect(56,160+i*28,400-(i*53%90),7)}x.globalAlpha=1;x.strokeStyle='#23262e';x.lineWidth=3;for(let i=0;i<6;i++)x.strokeRect(56,360+i*46,i%2?130:400,46)}
   const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t}
-await Promise.race([Promise.all([document.fonts.load('800 40px "Nanum Myeongjo"','계약서내용증명가지런')]),new Promise(r=>setTimeout(r,2500))]);
+await Promise.race([Promise.all([document.fonts.load('800 40px "Pretendard Variable"','계약서내용증명가지런')]),new Promise(r=>setTimeout(r,2500))]);
 const PW=1.05,PH=1.485,N=168,geo=new THREE.PlaneGeometry(PW,PH,8,10);{const p=geo.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i);p.setZ(i,.09*x*x+.035*Math.sin(y*2.2+x))}geo.computeVertexNormals()}
 const flat=new THREE.PlaneGeometry(PW,PH,1,1);
 /* 휘어진 종이와 평평한 종이를 셰이더에서 섞음 */
@@ -155,10 +153,10 @@ const items=Array.from({length:N},(_,i)=>{
 items.forEach((it,i)=>{it.pile[0].y=-1.35+i*.0125});
 
 /* 받침대, 도장, 인영 */
-const red=new THREE.MeshStandardMaterial({color:'#dc2a1c',roughness:.35}),desk=new THREE.Group();
-const slab=new THREE.Mesh(new THREE.CylinderGeometry(1.75,1.75,.22,96),new THREE.MeshStandardMaterial({color:'#343842',roughness:.7}));slab.position.y=-1.48;slab.receiveShadow=slab.castShadow=true;desk.add(slab);scene.add(desk);
+const red=new THREE.MeshStandardMaterial({color:'#b0564c',roughness:.35}),desk=new THREE.Group();
+const slab=new THREE.Mesh(new THREE.CylinderGeometry(1.75,1.75,.22,96),new THREE.MeshStandardMaterial({color:'#eef1f2',roughness:.7}));slab.position.y=-1.48;slab.receiveShadow=slab.castShadow=true;desk.add(slab);scene.add(desk);
 const stamp=new THREE.Group();{const g=new THREE.LatheGeometry([[0,0],[.3,0],[.31,.04],[.31,.34],[.27,.44],[.17,.6],[.14,.86],[.18,1.06],[.25,1.24],[.24,1.42],[.14,1.55],[0,1.58]].map(p=>new THREE.Vector2(...p)),64);const m=new THREE.Mesh(g,red);m.castShadow=true;stamp.add(m)}scene.add(stamp);
-const sc=document.createElement('canvas');sc.width=sc.height=512;{const x=sc.getContext('2d');x.strokeStyle=x.fillStyle='#dc2a1c';x.lineWidth=26;x.beginPath();x.arc(256,256,228,0,7);x.stroke();x.font='800 172px "Nanum Myeongjo",serif';x.textAlign='center';x.textBaseline='middle';x.fillText('가',256,146);x.fillText('지런',256,322);
+const sc=document.createElement('canvas');sc.width=sc.height=512;{const x=sc.getContext('2d');x.strokeStyle=x.fillStyle='#b0564c';x.lineWidth=26;x.beginPath();x.arc(256,256,228,0,7);x.stroke();x.font='800 172px "Pretendard Variable"';x.textAlign='center';x.textBaseline='middle';x.fillText('가',256,146);x.fillText('지런',256,322);
   x.globalCompositeOperation='destination-out';for(let i=0;i<260;i++){x.globalAlpha=.7;x.beginPath();x.arc(rnd()*512,rnd()*512,rnd()*3.4,0,7);x.fill()}}
 const st=new THREE.CanvasTexture(sc);st.colorSpace=THREE.SRGBColorSpace;st.anisotropy=8;const seal=new THREE.Mesh(new THREE.PlaneGeometry(.62,.62),new THREE.MeshBasicMaterial({map:st,transparent:true,polygonOffset:true,polygonOffsetFactor:-4}));seal.rotation.x=-Math.PI/2;seal.rotation.z=.14;const topY=-1.35+N*.0125;seal.position.set(.17,topY+.012,.36);scene.add(seal);
 

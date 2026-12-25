@@ -6,15 +6,13 @@
 <meta name="claude:search" content="A fictional Korean noodle shop homepage driven by 2D motion. Noodles with real physics hang from chopsticks that follow the pointer, one long noodle draws itself down the page as you scroll, and spinning bowls show the menu. Cobalt, egg-yolk yellow and chili red. Restaurant website, motion design sample.">
 <meta name="description" content="면 한 가닥이 페이지 끝까지 이어지는 국숫집 한가닥. 모션 홈페이지 샘플입니다.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gasoek+One&family=Gothic+A1:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
 <style>
-:root{--blue:#1b3fc4;--navy:#0b1a5c;--cream:#fff1c9;--egg:#ffc928;--chili:#e8321f}
+:root{--blue:#c3cfe0;--navy:#2f3a52;--cream:#faf1dc;--egg:#eedfb4;--chili:#b56a5d}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;overflow-x:clip}
-body{margin:0;background:var(--blue);color:#fff;font:500 17px/1.7 "Gothic A1",sans-serif;word-break:keep-all;overflow-x:clip}
-h1,h2,h3{font-family:"Gasoek One","Gothic A1",sans-serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+body{margin:0;background:var(--blue);color:var(--navy);font:500 17px/1.7 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-x:clip}
+h1,h2,h3{font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-weight:700;line-height:1.1;margin:0;text-wrap:balance}
 p{margin:0}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid currentColor;outline-offset:4px}
 main{position:relative}
@@ -24,16 +22,16 @@ nav{position:relative;z-index:3;display:flex;justify-content:flex-end;align-item
 nav a{text-decoration:none;font-weight:700;min-height:44px;display:flex;align-items:center}
 nav b{margin-right:auto;display:flex;align-items:center;gap:10px;font-weight:700}
 nav b::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--egg)}
-nav b.off::before{background:#8da2f3}
-h1{position:absolute;z-index:1;top:76px;left:clamp(16px,4vw,60px);right:clamp(16px,4vw,60px);display:flex;justify-content:space-between;color:var(--egg);font-size:27vw;line-height:.86;pointer-events:none}
+nav b.off::before{background:#8595b0}
+h1{position:absolute;z-index:1;top:76px;left:clamp(16px,4vw,60px);right:clamp(16px,4vw,60px);display:flex;justify-content:space-between;color:#f7f3e8;font-size:27vw;line-height:.86;pointer-events:none}
 h1 span{display:block;transform-origin:50% 0;will-change:transform}
 .hero>div{position:absolute;z-index:3;left:clamp(20px,5vw,72px);bottom:clamp(28px,5vw,60px);max-width:290px}
 .hero>div p{font-weight:700;font-size:19px;line-height:1.55}
 .btn{display:inline-flex;align-items:center;min-height:54px;padding:0 28px;margin-top:20px;border:0;border-radius:99px;background:var(--chili);color:#fff;font-weight:800;text-decoration:none;transition:transform .25s cubic-bezier(.3,1.8,.5,1)}
 .btn:hover{transform:scale(1.07) rotate(-2deg)}.btn:active{transform:scale(.95)}
-.tape{position:relative;z-index:3;overflow:hidden;background:var(--chili);transform:rotate(-1.6deg) scale(1.03);padding:12px 0}
+.tape{position:relative;z-index:3;overflow:hidden;color:#fff;background:var(--chili);transform:rotate(-1.6deg) scale(1.03);padding:12px 0}
 .tape div{display:flex;width:max-content;animation:run 26s linear infinite}
-.tape span{font:400 clamp(24px,3.4vw,42px)/1.2 "Gasoek One",sans-serif;padding-right:1.1em;white-space:nowrap}
+.tape span{font:800 clamp(24px,3.4vw,42px)/1.2 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;padding-right:1.1em;white-space:nowrap}
 @keyframes run{to{transform:translateX(-50%)}}
 #line{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
 #line path{fill:none;stroke-linecap:round;stroke-linejoin:round}
@@ -72,9 +70,9 @@ figure svg{width:100%;height:100%;display:block}
 .come{position:relative;padding:clamp(90px,12vw,170px) clamp(20px,5vw,72px) 30px}
 .come h2{font-size:clamp(48px,10.5vw,168px);position:relative;z-index:2}
 .come dl{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:clamp(44px,6vw,80px) 0 0}
-.come dt{color:var(--egg);font-weight:800}.come dd{margin:6px 0 0;font-size:19px}
+.come dt{color:var(--navy);font-weight:800}.come dd{margin:6px 0 0;font-size:19px}
 .come .end{height:clamp(170px,24vw,330px)}
-.come small{position:relative;z-index:2;display:block;font-size:14px;color:#cdd8ff}
+.come small{position:relative;z-index:2;display:block;font-size:14px;color:#46526c}
 @media(max-width:760px){
  body{font-size:16px}
  nav a:nth-of-type(1),nav a:nth-of-type(2){display:none}
@@ -116,21 +114,21 @@ figure svg{width:100%;height:100%;display:block}
 const $=s=>document.querySelector(s),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* ── 내용 데이터 ── */
 const MENU=[
- {name:'멸치국수',won:'8,000원',desc:'남해 멸치와 다시마로 네 시간 우린 맑은 국물',c:'#1b3fc4',t:'#fff',soup:'#f3c877',top:'classic'},
- {name:'비빔국수',won:'9,000원',desc:'매콤새콤한 양념에 오이와 달걀 반쪽',c:'#e8321f',t:'#fff',soup:'#c9230f',noodle:'#ff9a5c',edge:'#b32510',top:'spicy'},
- {name:'콩국수',won:'10,000원',desc:'매일 아침 가는 진한 콩물, 여름 한정',c:'#fff',t:'#0b1a5c',soup:'#fbf3dc',top:'bean'},
- {name:'들기름 막국수',won:'10,000원',desc:'갓 짠 들기름과 김을 듬뿍, 비비지 말고 그대로',c:'#0b1a5c',t:'#fff',soup:'#6d4a2f',noodle:'#b98a62',edge:'#6b452a',top:'seaweed'},
- {name:'바지락 칼국수',won:'11,000원',desc:'손으로 썬 넓은 면에 바지락 한 주먹',c:'#ff8f6b',t:'#2b0d05',soup:'#f6dfa9',top:'clam'}];
+ {name:'멸치국수',won:'8,000원',desc:'남해 멸치와 다시마로 네 시간 우린 맑은 국물',c:'#8497b8',t:'#fff',soup:'#f3c877',top:'classic'},
+ {name:'비빔국수',won:'9,000원',desc:'매콤새콤한 양념에 오이와 달걀 반쪽',c:'#c98476',t:'#fff',soup:'#bf7a6a',noodle:'#e3ab8c',edge:'#a5604f',top:'spicy'},
+ {name:'콩국수',won:'10,000원',desc:'매일 아침 가는 진한 콩물, 여름 한정',c:'#fff',t:'#59667f',soup:'#fbf3dc',top:'bean'},
+ {name:'들기름 막국수',won:'10,000원',desc:'갓 짠 들기름과 김을 듬뿍, 비비지 말고 그대로',c:'#59667f',t:'#fff',soup:'#6d4a2f',noodle:'#b98a62',edge:'#6b452a',top:'seaweed'},
+ {name:'바지락 칼국수',won:'11,000원',desc:'손으로 썬 넓은 면에 바지락 한 주먹',c:'#e4c0b0',t:'#40332e',soup:'#f6dfa9',top:'clam'}];
 const STEPS=[
- {t:'새벽 5시',h:'치대고',p:'밀가루와 소금물만 넣고 귓불처럼 말랑해질 때까지 치댑니다.',c:'#ff8f6b',art:'dough'},
- {t:'아침 8시',h:'밀고',p:'세 시간 푹 재운 반죽을 창호지가 비칠 만큼 얇게 밉니다.',c:'#ffc928',art:'roll'},
- {t:'오전 10시',h:'썰고',p:'착착 접어서 썹니다. 끝을 이어 두기 때문에 한 그릇이 한 가닥입니다.',c:'#e8321f',art:'cut'},
- {t:'주문 받고 4분',h:'삶습니다',p:'미리 삶아 두지 않습니다. 물이 끓어오를 때 찬물을 두 번 붓습니다.',c:'#0b1a5c',art:'boil'}];
+ {t:'새벽 5시',h:'치대고',p:'밀가루와 소금물만 넣고 귓불처럼 말랑해질 때까지 치댑니다.',c:'#e4c0b0',art:'dough'},
+ {t:'아침 8시',h:'밀고',p:'세 시간 푹 재운 반죽을 창호지가 비칠 만큼 얇게 밉니다.',c:'#e6cf94',art:'roll'},
+ {t:'오전 10시',h:'썰고',p:'착착 접어서 썹니다. 끝을 이어 두기 때문에 한 그릇이 한 가닥입니다.',c:'#c98476',art:'cut'},
+ {t:'주문 받고 4분',h:'삶습니다',p:'미리 삶아 두지 않습니다. 물이 끓어오를 때 찬물을 두 번 붓습니다.',c:'#59667f',art:'boil'}];
 const ART={
  dough:`<rect y="296" width="400" height="110" fill="#b8492b"/><g class="squash"><path d="M82 300C60 190 130 120 205 122s140 74 116 178Z" fill="#fff1c9"/><path d="M321 300c10-60-6-110-40-142 14 60-10 110-90 142Z" fill="#efd592"/><path d="M130 200c14-26 36-40 62-44" stroke="#fff" stroke-width="13" stroke-linecap="round" fill="none"/></g><g fill="#fff"><circle cx="58" cy="322" r="7"/><circle cx="340" cy="338" r="9"/><circle cx="110" cy="352" r="5"/><circle cx="262" cy="326" r="5"/></g>`,
  roll:`<rect y="250" width="400" height="160" fill="#c98421"/><ellipse cx="200" cy="284" rx="176" ry="58" fill="#a96a14"/><ellipse cx="200" cy="274" rx="176" ry="58" fill="#fff1c9"/><ellipse cx="180" cy="262" rx="120" ry="30" fill="#fffaf0"/><g class="pin"><rect x="164" y="112" width="72" height="190" rx="30" fill="#8c4a22"/><rect x="164" y="112" width="26" height="190" rx="13" fill="#b46a38"/><rect x="186" y="66" width="28" height="56" rx="13" fill="#5e2e13"/><rect x="186" y="292" width="28" height="56" rx="13" fill="#5e2e13"/></g>`,
- cut:`<rect y="272" width="400" height="130" fill="#8f150a"/><g class="walk">${Array.from({length:16},(_,i)=>`<rect x="${i*32-30}" y="${i<7?216:204}" width="${i<7?24:32.5}" height="${i<7?58:70}" rx="${i<7?9:0}" fill="#fff1c9"/><path d="M${i*32-30} ${i<7?236:226}h${i<7?24:32.5}M${i*32-30} ${i<7?254:248}h${i<7?24:32.5}" stroke="#dfb65f" stroke-width="4"/>`).join('')}</g><g class="knife"><path d="M186 66h26v212c-20-6-26-30-26-60Z" fill="#dfe6f7"/><path d="M186 66h9v196c-7-10-9-26-9-44Z" fill="#fff"/><rect x="180" y="-30" width="38" height="102" rx="12" fill="#0b1a5c"/></g>`,
- boil:`<g class="sway" stroke="#8ea4ff" stroke-width="13" stroke-linecap="round" fill="none"><path d="M130 118c-22-26 22-42 0-72M200 104c-22-26 22-42 0-72M270 118c-22-26 22-42 0-72"/></g><path d="M62 190h276v128c0 40-30 62-70 62H132c-40 0-70-22-70-62Z" fill="#ffc928"/><path d="M286 190h52v128c0 40-30 62-70 62h-30c36-12 48-34 48-62Z" fill="#d99a08"/><rect x="24" y="222" width="46" height="24" rx="12" fill="#e8321f"/><rect x="330" y="222" width="46" height="24" rx="12" fill="#e8321f"/><ellipse cx="200" cy="190" rx="138" ry="40" fill="#fff"/><ellipse cx="200" cy="194" rx="122" ry="31" fill="#6fb6ea"/><g class="sway" style="animation-duration:1.1s" fill="none" stroke="#fff1c9" stroke-width="11" stroke-linecap="round"><path d="M108 194c20-22 40 18 62-2s42 20 64 0 36 14 58-2"/><path d="M140 210c18-14 36 12 54 0s34 10 60-2"/></g>${[130,176,226,268].map((x,i)=>`<circle class="bub" style="animation-delay:${-i*.5}s;transform-origin:${x}px 188px" cx="${x}" cy="188" r="${9+i%2*5}" fill="#dff1ff"/>`).join('')}`};
+ cut:`<rect y="272" width="400" height="130" fill="#8f150a"/><g class="walk">${Array.from({length:16},(_,i)=>`<rect x="${i*32-30}" y="${i<7?216:204}" width="${i<7?24:32.5}" height="${i<7?58:70}" rx="${i<7?9:0}" fill="#fff1c9"/><path d="M${i*32-30} ${i<7?236:226}h${i<7?24:32.5}M${i*32-30} ${i<7?254:248}h${i<7?24:32.5}" stroke="#dfb65f" stroke-width="4"/>`).join('')}</g><g class="knife"><path d="M186 66h26v212c-20-6-26-30-26-60Z" fill="#dfe6f7"/><path d="M186 66h9v196c-7-10-9-26-9-44Z" fill="#fff"/><rect x="180" y="-30" width="38" height="102" rx="12" fill="#59667f"/></g>`,
+ boil:`<g class="sway" stroke="#8ea4ff" stroke-width="13" stroke-linecap="round" fill="none"><path d="M130 118c-22-26 22-42 0-72M200 104c-22-26 22-42 0-72M270 118c-22-26 22-42 0-72"/></g><path d="M62 190h276v128c0 40-30 62-70 62H132c-40 0-70-22-70-62Z" fill="#e6cf94"/><path d="M286 190h52v128c0 40-30 62-70 62h-30c36-12 48-34 48-62Z" fill="#d99a08"/><rect x="24" y="222" width="46" height="24" rx="12" fill="#c98476"/><rect x="330" y="222" width="46" height="24" rx="12" fill="#c98476"/><ellipse cx="200" cy="190" rx="138" ry="40" fill="#fff"/><ellipse cx="200" cy="194" rx="122" ry="31" fill="#6fb6ea"/><g class="sway" style="animation-duration:1.1s" fill="none" stroke="#fff1c9" stroke-width="11" stroke-linecap="round"><path d="M108 194c20-22 40 18 62-2s42 20 64 0 36 14 58-2"/><path d="M140 210c18-14 36 12 54 0s34 10 60-2"/></g>${[130,176,226,268].map((x,i)=>`<circle class="bub" style="animation-delay:${-i*.5}s;transform-origin:${x}px 188px" cx="${x}" cy="188" r="${9+i%2*5}" fill="#dff1ff"/>`).join('')}`};
 
 $('#tape').innerHTML=Array(2).fill('<span>면은 끊지 마세요</span><span>국물은 남기지 마세요</span><span>후루룩 소리 대환영</span><span>곱빼기는 공짜</span>').join('').repeat(2);
 $('#steps').innerHTML=STEPS.map(s=>`<li><figure style="--c:${s.c}"><svg viewBox="0 0 400 400" aria-hidden="true">${ART[s.art]}</svg></figure><div><time>${s.t}</time><h3>${s.h}</h3><p>${s.p}</p></div></li>`).join('');
@@ -145,10 +143,10 @@ const scal=(n,s=1)=>many(n,i=>{const [x,y]=P(i*2.4+s,24+i*37%104);return `<circl
 const TOP={
  classic:()=>egg(262,150,20)+many(9,i=>`<rect x="${120+i*5}" y="${212+i%3*9}" width="56" height="8" rx="3" fill="${i%2?'#ffb52e':'#1c2b22'}" transform="rotate(${-34+i*9} 150 230)"/>`)+scal(10),
  spicy:()=>many(13,i=>`<rect x="${206+i%4*13}" y="${206+i*4}" width="68" height="9" rx="4" fill="${i%2?'#7cc04a':'#d6efaa'}" transform="rotate(${-50+i*8} 240 236)"/>`)+egg(150,152,-24)+many(26,i=>{const[x,y]=P(i*1.9,18+i*29%116);return`<ellipse cx="${x}" cy="${y}" rx="4.5" ry="3" fill="#fff3d2" transform="rotate(${i*40} ${x} ${y})"/>`}),
- bean:()=>many(12,i=>`<rect x="${168+i%4*11}" y="${156+i*3}" width="72" height="9" rx="4" fill="${i%2?'#7cc04a':'#cdeb9a'}" transform="rotate(${-60+i*10} 200 176)"/>`)+`<g transform="translate(246 250)"><circle r="33" fill="#e8321f"/><circle r="25" fill="#ff6a4d"/>${many(3,i=>`<ellipse cx="${Math.cos(i*2.1)*13}" cy="${Math.sin(i*2.1)*13}" rx="7" ry="4.5" fill="#ffd27a" transform="rotate(${i*120} ${Math.cos(i*2.1)*13} ${Math.sin(i*2.1)*13})"/>`)}</g><g fill="#fff" opacity=".85"><rect x="118" y="218" width="42" height="42" rx="9" transform="rotate(18 139 239)"/><rect x="262" y="132" width="34" height="34" rx="8" transform="rotate(-20 279 149)"/></g>`,
+ bean:()=>many(12,i=>`<rect x="${168+i%4*11}" y="${156+i*3}" width="72" height="9" rx="4" fill="${i%2?'#7cc04a':'#cdeb9a'}" transform="rotate(${-60+i*10} 200 176)"/>`)+`<g transform="translate(246 250)"><circle r="33" fill="#c98476"/><circle r="25" fill="#ff6a4d"/>${many(3,i=>`<ellipse cx="${Math.cos(i*2.1)*13}" cy="${Math.sin(i*2.1)*13}" rx="7" ry="4.5" fill="#ffd27a" transform="rotate(${i*120} ${Math.cos(i*2.1)*13} ${Math.sin(i*2.1)*13})"/>`)}</g><g fill="#fff" opacity=".85"><rect x="118" y="218" width="42" height="42" rx="9" transform="rotate(18 139 239)"/><rect x="262" y="132" width="34" height="34" rx="8" transform="rotate(-20 279 149)"/></g>`,
  seaweed:()=>many(46,i=>{const[x,y]=P(i*2.4,5+i*1.75);return`<rect x="${x-19}" y="${y-3}" width="38" height="6" rx="2" fill="${i%3?'#14231c':'#2d4a35'}" transform="rotate(${i*53} ${x} ${y})"/>`})+many(30,i=>{const[x,y]=P(i*2.1,8+i*23%122);return`<ellipse cx="${x}" cy="${y}" rx="4.5" ry="3" fill="#ffe7b0" transform="rotate(${i*35} ${x} ${y})"/>`}),
  clam:()=>many(6,i=>{const[x,y]=P(i*1.05+.3,i%2?92:62);return`<g transform="translate(${x} ${y}) rotate(${i*67})"><path d="M-34 10C-34-28 34-28 34 10 18 22-18 22-34 10Z" fill="${i%2?'#7c7f96':'#b99a7f'}"/><path d="M-24 8C-22-14 22-14 24 8M-13 9C-11-3 11-3 13 9" fill="none" stroke="#0003" stroke-width="4"/><ellipse cy="13" rx="19" ry="7" fill="#ffb27d"/></g>`})+scal(9,2)};
-const bowl=m=>`<svg viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="206" r="186" fill="#0003"/><circle cx="200" cy="200" r="186" fill="#fff"/><g fill="none" stroke="#1b3fc4" stroke-width="5">${many(24,i=>{const a=i*Math.PI/12,[x,y]=P(a,170);return`<path d="M-11 5Q0-13 11 5" transform="translate(${x} ${y}) rotate(${i*15+90})"/>`})}</g><circle cx="200" cy="200" r="153" fill="#d5dcf0"/><circle cx="200" cy="203" r="147" fill="${m.soup}"/>${swirl(m.noodle||'#fff1c9',m.edge||'#dba53a',m.top==='clam'?14:9)}${TOP[m.top]()}</svg>`;
+const bowl=m=>`<svg viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="206" r="186" fill="#0003"/><circle cx="200" cy="200" r="186" fill="#fff"/><g fill="none" stroke="#8497b8" stroke-width="5">${many(24,i=>{const a=i*Math.PI/12,[x,y]=P(a,170);return`<path d="M-11 5Q0-13 11 5" transform="translate(${x} ${y}) rotate(${i*15+90})"/>`})}</g><circle cx="200" cy="200" r="153" fill="#d5dcf0"/><circle cx="200" cy="203" r="147" fill="${m.soup}"/>${swirl(m.noodle||'#fff1c9',m.edge||'#dba53a',m.top==='clam'?14:9)}${TOP[m.top]()}</svg>`;
 $('#rail').innerHTML=MENU.map(m=>`<article style="--c:${m.c};--t:${m.t}">${bowl(m)}<h3>${m.name}</h3><p>${m.desc}</p><b>${m.won}</b></article>`).join('');
 const rail=$('#rail'),go=d=>rail.scrollBy({left:d*(rail.firstElementChild.offsetWidth+20),behavior:calm?'auto':'smooth'});
 $('#prev').onclick=()=>go(-1);$('#next').onclick=()=>go(1);
@@ -177,10 +175,10 @@ function sim(){
 const ell=(x,y,a,b,f)=>{c.beginPath();c.ellipse(x,y,a,b,0,0,7);c.fillStyle=f;c.fill()};
 function strand(r,w){c.beginPath();c.moveTo(r[0].x,r[0].y);for(let j=1;j<r.length-1;j++)c.quadraticCurveTo(r[j].x,r[j].y,(r[j].x+r[j+1].x)/2,(r[j].y+r[j+1].y)/2);c.lineTo(r.at(-1).x,r.at(-1).y);
   c.strokeStyle='#c98a1c';c.lineWidth=w+4;c.stroke();c.strokeStyle='#fff1c9';c.lineWidth=w;c.stroke();c.save();c.translate(-w*.2,0);c.strokeStyle='#fff';c.lineWidth=w*.22;c.stroke();c.restore()}
-function stick(o){const a=-.5,L=R*2.5,w=R*.055,x=cx-R*.32,y=cyy+o;c.save();c.translate(x,y);c.rotate(a*.35);c.beginPath();c.moveTo(0,-w*.5);c.lineTo(L,-w*1.15);c.lineTo(L,w*1.15);c.lineTo(0,w*.5);c.closePath();c.fillStyle='#e8321f';c.fill();c.fillStyle='#a81a0c';c.fillRect(0,w*.2,L,w*.55);c.fillStyle='#ffc928';c.fillRect(L*.62,-w*.95,w*1.1,w*1.9);c.fillRect(L*.67,-w*.95,w*.5,w*1.9);c.restore()}
+function stick(o){const a=-.5,L=R*2.5,w=R*.055,x=cx-R*.32,y=cyy+o;c.save();c.translate(x,y);c.rotate(a*.35);c.beginPath();c.moveTo(0,-w*.5);c.lineTo(L,-w*1.15);c.lineTo(L,w*1.15);c.lineTo(0,w*.5);c.closePath();c.fillStyle='#c98476';c.fill();c.fillStyle='#a96a5e';c.fillRect(0,w*.2,L,w*.55);c.fillStyle='#e6cf94';c.fillRect(L*.62,-w*.95,w*1.1,w*1.9);c.fillRect(L*.67,-w*.95,w*.5,w*1.9);c.restore()}
 function paint(){
   c.clearRect(0,0,W,H);c.lineCap=c.lineJoin='round';const w=Math.max(7,R*.046);
-  ell(bx,by+R*.8,R*.72,R*.07,'#0b1a5c');
+  ell(bx,by+R*.8,R*.72,R*.07,'#59667f');
   ell(bx,by,R*1.02,R*.33,'#fff');ell(bx,by+R*.012,R*.94,R*.285,'#cfd8f1');ell(bx,by+R*.04,R*.89,R*.25,'#f3c877');ell(bx-R*.1,by+R*.02,R*.7,R*.17,'#f9dc9c');
   for(let i=0;i<9;i++){const a=i*.7+.2;c.beginPath();c.ellipse(bx+Math.cos(a)*R*.38,by+R*.05+Math.sin(a)*R*.09,R*.3,R*.075,i*.3,0,5);c.strokeStyle='#c98a1c';c.lineWidth=w+4;c.stroke();c.strokeStyle='#fff1c9';c.lineWidth=w;c.stroke()}
   stick(-R*.045);
@@ -193,8 +191,8 @@ function paint(){
   c.beginPath();c.moveTo(bx-R*1.02,by);c.bezierCurveTo(bx-R*.98,by+R*.5,bx-R*.6,by+R*.72,bx-R*.36,by+R*.74);c.lineTo(bx+R*.36,by+R*.74);c.bezierCurveTo(bx+R*.6,by+R*.72,bx+R*.98,by+R*.5,bx+R*1.02,by);
   c.ellipse(bx,by+R*.012,R*.94,R*.285,0,0,Math.PI);c.lineTo(bx-R*1.02,by);c.closePath();c.fillStyle='#fff';c.fill();
   c.save();c.clip();c.beginPath();c.moveTo(bx+R*1.1,by-R*.1);c.bezierCurveTo(bx+R*.86,by+R*.5,bx+R*.4,by+R*.72,bx-R*.1,by+R*.8);c.lineTo(bx+R*1.1,by+R*.9);c.fillStyle='#cfd8f1';c.fill();
-  c.strokeStyle='#1b3fc4';c.lineWidth=R*.022;for(let row=0;row<2;row++)for(let i=0;i<17;i++){const a=Math.PI*(i+.5*row)/16,k=1-row*.1,x=bx+Math.cos(a)*R*.99*k,y=by+Math.sin(a)*R*.33+R*(.135+row*.1),s=Math.max(.15,Math.sin(a));for(const q of[1,.5]){c.beginPath();c.ellipse(x,y,R*.095*s*q,R*.075*q,0,Math.PI,0);c.stroke()}}
-  c.restore();ell(bx,by+R*.745,R*.36,R*.035,'#1b3fc4');
+  c.strokeStyle='#8497b8';c.lineWidth=R*.022;for(let row=0;row<2;row++)for(let i=0;i<17;i++){const a=Math.PI*(i+.5*row)/16,k=1-row*.1,x=bx+Math.cos(a)*R*.99*k,y=by+Math.sin(a)*R*.33+R*(.135+row*.1),s=Math.max(.15,Math.sin(a));for(const q of[1,.5]){c.beginPath();c.ellipse(x,y,R*.095*s*q,R*.075*q,0,Math.PI,0);c.stroke()}}
+  c.restore();ell(bx,by+R*.745,R*.36,R*.035,'#8497b8');
 }
 
 /* ── 페이지를 관통하는 한 가닥 ── */

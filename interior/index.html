@@ -6,28 +6,26 @@
 <meta name="claude:search" content="A fictional Korean interior design studio homepage with 3D rooms. Drag a divider to compare a bare concrete room with the finished one, scroll to travel sideways through a clay living room, a butter kitchen and a blue bedroom, then repaint the bedroom and pick the scope of work. Before and after slider, interior remodeling website sample.">
 <meta name="description" content="공사 전과 후를 직접 밀어 보는 인테리어 스튜디오. 3D 홈페이지 샘플입니다.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
 <style>
-:root{--ink:#34130f;--deep:#4a1a15;--clay:#e2917d;--butter:#f1c766}
+:root{--ink:#40332e;--deep:#6a5750;--clay:#e3c5b8;--butter:#e9dbb9}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;overflow-x:clip}
-body{margin:0;background:var(--clay);color:var(--ink);font:400 18px/1.75 "Gowun Dodum",sans-serif;word-break:keep-all;overflow-x:clip}
-h1,h2,h3{font-family:"Gowun Batang",serif;font-weight:700;line-height:1.22;letter-spacing:-.06em;margin:0;text-wrap:balance}
+body{margin:0;background:var(--clay);color:var(--ink);font:400 18px/1.75 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-x:clip}
+h1,h2,h3{font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-weight:700;line-height:1.22;letter-spacing:-.06em;margin:0;text-wrap:balance}
 p{margin:0}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid currentColor;outline-offset:4px}
 .show{position:relative}
 .sky{position:sticky;top:0;height:100vh;height:100lvh;margin-bottom:-100vh;margin-bottom:-100lvh;overflow:hidden}
 canvas{width:100%;height:100%;display:block;touch-action:pan-y}
 #cut{position:absolute;top:0;bottom:0;left:var(--cut,50%);width:56px;margin-left:-28px;border:0;padding:0;background:linear-gradient(#fff,#fff) center/3px 100% no-repeat;cursor:ew-resize;touch-action:none;transition:opacity .3s}
-#cut::after{content:"";position:absolute;left:0;top:62%;width:56px;height:56px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56' fill='none' stroke='%2334130f' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m21 20-8 8 8 8M35 20l8 8-8 8'/%3E%3C/svg%3E")}
+#cut::after{content:"";position:absolute;left:0;top:62%;width:56px;height:56px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56' fill='none' stroke='%2340332e' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m21 20-8 8 8 8M35 20l8 8-8 8'/%3E%3C/svg%3E")}
 .tag{position:absolute;top:calc(62% + 13px);left:var(--cut,50%);background:#fff;border-radius:99px;padding:0 16px;font-size:15px;line-height:30px;pointer-events:none;transition:opacity .3s;white-space:nowrap}
 .tag.a{transform:translateX(calc(-100% - 42px))}.tag.b{transform:translateX(42px)}
 .away #cut,.away .tag{opacity:0;pointer-events:none;visibility:hidden}
 nav{position:absolute;z-index:3;inset:0 0 auto;display:flex;align-items:center;gap:clamp(16px,3vw,40px);padding:18px clamp(20px,5vw,72px)}
 nav a{text-decoration:none;min-height:44px;display:flex;align-items:center}
-nav a:first-child{font:700 27px/1 "Gowun Batang",serif;letter-spacing:-.06em;margin-right:auto}
+nav a:first-child{font:700 27px/1 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.06em;margin-right:auto}
 .step{position:relative;z-index:2;min-height:150vh;padding:0 clamp(20px,5vw,72px);pointer-events:none}
 .step>div{position:sticky;top:0;height:100vh;height:100svh;padding-top:clamp(84px,14vh,130px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px 48px;align-content:start}
 .step h1{font-size:clamp(44px,7vw,108px);line-height:1.1;letter-spacing:-.085em}
@@ -49,18 +47,18 @@ nav a:first-child{font:700 27px/1 "Gowun Batang",serif;letter-spacing:-.06em;mar
 .tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:clamp(32px,4vw,56px) 0 0}
 .tiles button{border:0;border-radius:200px 200px 14px 14px;background:color-mix(in srgb,var(--c) 28%,#fff);aspect-ratio:3/5;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:0;padding:0 8px 22px;transition:background .35s,transform .45s cubic-bezier(.3,1.6,.5,1)}
 .tiles button[aria-pressed=true]{background:var(--c);transform:translateY(-14px)}
-.tiles b{font:700 clamp(21px,2.1vw,31px)/1.3 "Gowun Batang",serif;letter-spacing:-.05em}
+.tiles b{font:700 clamp(21px,2.1vw,31px)/1.3 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.05em}
 .tiles svg{width:min(76%,110px);margin:auto auto 6px;display:block;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
 .tiles button[aria-pressed=true] svg{transform:scale(1.14)}
 .plan{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 40px;align-items:center;margin-top:clamp(28px,4vw,52px)}
-.plan strong{font:700 clamp(56px,8vw,118px)/1 "Gowun Batang",serif;letter-spacing:-.08em;min-width:2.5em}
+.plan strong{font:700 clamp(56px,8vw,118px)/1 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.08em;min-width:2.5em}
 .plan div{display:flex;height:68px;border-radius:12px;overflow:hidden;background:#f3ebe8}
 .plan i{flex:0 0 var(--w);width:var(--w);background:var(--c);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:15px;overflow:hidden;white-space:nowrap;transition:flex-basis .5s cubic-bezier(.2,.8,.2,1)}
 .how{background:var(--butter)}
 .how ol{list-style:none;margin:clamp(32px,5vw,64px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,60px)}
 .how h3{font-size:clamp(28px,3vw,42px)}.how li p{margin-top:12px}
 .how li{border-top:3px solid var(--ink);padding-top:20px}
-.call{background:var(--deep);color:#ffe6dd;padding-bottom:30px}
+.call{background:var(--deep);color:#fbf1ec;padding-bottom:30px}
 .call a{display:inline-flex;align-items:center;min-height:56px;padding:0 30px;margin-top:30px;border-radius:99px;background:var(--clay);color:var(--ink);text-decoration:none;transition:transform .25s}
 .call a:hover{transform:scale(1.05)}
 .call dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:clamp(48px,7vw,96px) 0 0}
@@ -93,10 +91,10 @@ nav a:first-child{font:700 27px/1 "Gowun Batang",serif;letter-spacing:-.06em;mar
 <footer class="band call" id="call"><h2>줄자 하나 들고<br>찾아가겠습니다</h2><a href="mailto:hello@banggyeol.example">방문 상담 신청</a><dl><div><dt>메일</dt><dd>hello@banggyeol.example</dd></div><div><dt>전화</dt><dd>02-000-0000</dd></div><div><dt>쇼룸</dt><dd>화요일부터 토요일, 오전 11시부터 저녁 7시</dd></div></dl><small>방결은 포트폴리오용 가상 브랜드입니다. 공사 기간과 연락처는 예시입니다.</small></footer>
 <script>
 /* ── 내용 데이터 ── */
-const COLORS=[['하늘','#8ea6e0'],['쑥','#a3b18a'],['살구','#f2a98a'],['라일락','#b9a0d8'],['모래','#dcc3a1']];
-const SCOPE=[['도배',1,'#e2917d','<path d="M24 18h52v26H24zM76 30h12v22H52v14"/><path d="M46 66h12v32H46z"/>'],['바닥',1.5,'#c98d5b','<path d="M10 78 38 34h30l28 44zM53 34v44M24 56h60"/>'],['주방',2,'#f1c766','<path d="M18 46h64v44H18zM18 46h64M50 46v44M34 46V24a10 10 0 0 1 20 0v6"/>'],['욕실',2,'#8ea6e0','<path d="M12 54h76c0 22-10 32-24 32H36C22 86 12 76 12 54zM26 54V26a9 9 0 0 1 18 0M32 86v8M68 86v8"/>'],['조명',.5,'#f6a94e','<path d="M50 8v26M20 68a30 34 0 0 1 60 0zM42 68a8 8 0 0 0 16 0"/>'],['가구',1,'#a3b18a','<path d="M20 52V36a10 10 0 0 1 10-10h40a10 10 0 0 1 10 10v16M12 52h12v14h52V52h12v32H12zM20 84v8M80 84v8"/>']];
+const COLORS=[['하늘','#c0cbdb'],['쑥','#c3cdb8'],['살구','#ecccba'],['라일락','#d0c6dc'],['모래','#e2d6c4']];
+const SCOPE=[['도배',1,'#e3c5b8','<path d="M24 18h52v26H24zM76 30h12v22H52v14"/><path d="M46 66h12v32H46z"/>'],['바닥',1.5,'#d6bda4','<path d="M10 78 38 34h30l28 44zM53 34v44M24 56h60"/>'],['주방',2,'#e9dbb9','<path d="M18 46h64v44H18zM18 46h64M50 46v44M34 46V24a10 10 0 0 1 20 0v6"/>'],['욕실',2,'#c0cbdb','<path d="M12 54h76c0 22-10 32-24 32H36C22 86 12 76 12 54zM26 54V26a9 9 0 0 1 18 0M32 86v8M68 86v8"/>'],['조명',.5,'#ecd0a6','<path d="M50 8v26M20 68a30 34 0 0 1 60 0zM42 68a8 8 0 0 0 16 0"/>'],['가구',1,'#c3cdb8','<path d="M20 52V36a10 10 0 0 1 10-10h40a10 10 0 0 1 10 10v16M12 52h12v14h52V52h12v32H12zM20 84v8M80 84v8"/>']];
 const picked=new Set([0,1,4]),$=s=>document.querySelector(s);
-$('#tiles').innerHTML=SCOPE.map(([n,,c,d],i)=>`<button type="button" id="t${i}" style="--c:${c}" aria-pressed="false"><svg viewBox="0 0 100 104" fill="none" stroke="#34130f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${d}</svg><b>${n}</b></button>`).join('');
+$('#tiles').innerHTML=SCOPE.map(([n,,c,d],i)=>`<button type="button" id="t${i}" style="--c:${c}" aria-pressed="false"><svg viewBox="0 0 100 104" fill="none" stroke="#40332e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${d}</svg><b>${n}</b></button>`).join('');
 $('#bar').innerHTML=SCOPE.map(([n,,c])=>`<i style="--c:${c};--w:0%">${n}</i>`).join('');
 function plan(){let w=0;SCOPE.forEach(([,n],i)=>{const on=picked.has(i);if(on)w+=n;$('#t'+i).setAttribute('aria-pressed',on);$('#bar').children[i].style.setProperty('--w',on?n/8*100+'%':'0%')});$('#weeks').textContent=w?w+'주':'0주'}
 $('#tiles').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.id.slice(1);picked.has(i)?picked.delete(i):picked.add(i);plan()});plan();
@@ -139,7 +137,7 @@ const arch=(w,h,d)=>{const s=new THREE.Shape();s.moveTo(-w/2,0);s.lineTo(-w/2,h-
 const branch=(R,x,y,z,n,s=1)=>{for(let k=0;k<n;k++){const a=k*2.4,h=1+k%3*.35,e=[x+Math.cos(a)*.65*s,y+h*s,z+Math.sin(a)*.4*s];R.tube([[x,y,z],[x+Math.cos(a)*.12*s,y+h*.5*s,z],e],.014,wood);for(let j=0;j<6;j++){const t=.35+j*.13,l=R.add(new THREE.SphereGeometry(.15*s,16,10),leafM,x+Math.cos(a)*.65*s*t*t+(j%2?.12:-.12)*s,y+h*s*t,z+Math.sin(a)*.4*s*t);l.scale.set(1,.16,.5);l.rotation.set(j,a+j,.5*(j%2?1:-1))}}};
 
 /* 1 거실 */
-{const R=room(0,'#e2917d'),{T,add,rb,cy,sp,lathe,tube}=R;
+{const R=room(0,'#e3c5b8'),{T,add,rb,cy,sp,lathe,tube}=R;
  cy(3.3,3.3,.05,1.5,0,.9,T.lite);
  rb(5.2,.5,1.9,.2,1.4,.22,-1.5,T.main);rb(5.2,1.25,.6,.28,1.4,.5,-2.35,T.main);for(const x of[-1.35,4.15])rb(.62,1.0,1.95,.3,x,.22,-1.5,T.main);
  for(const x of[.12,1.4,2.68])rb(1.26,.34,1.45,.15,x,.68,-1.3,T.lite);const c1=rb(.95,.9,.32,.16,.1,.98,-1.72,T.dark);c1.rotation.set(-.2,.25,.1);const c2=rb(.85,.8,.3,.15,2.9,.98,-1.7,white);c2.rotation.set(-.2,-.3,-.12);
@@ -155,24 +153,24 @@ const branch=(R,x,y,z,n,s=1)=>{for(let k=0;k<n;k++){const a=k*2.4,h=1+k%3*.35,e=
  lathe([[0,0],[.4,0],[.52,.5],[.44,.95],[.46,1]],-2.35,0,-.6,T.lite);branch(R,-2.35,.9,-.6,7,1.15);
  /* 공사 전 소품 */
  const raw=new THREE.Group();R.g.add(raw);rooms[0].raw=raw;const y=M('#d9a03c');for(const s of[-1,1])for(const z of[0,1]){const l=rb(.09,3.3,.09,.02,-2.4+s*.42,0,-1.9+z*1,y,raw);l.rotation.x=z?-.15:.15;l.rotation.z=-s*.03}for(let k=0;k<6;k++)rb(.86,.07,.16,.02,-2.4,.45+k*.46,-1.86+.06*(k-3),y,raw);
- for(let k=0;k<9;k++)rb(.95,.26,.46,.02,2.2+k%3*1,k/3|0?.27*(k/3|0):0,-2.3,M(['#b9644a','#a85840','#c57155'][k%3]),raw);cy(.36,.3,.62,.35,0,-.6,M('#ece8e2'),raw);cy(.33,.33,.02,.35,.6,-.6,M('#e2917d'),raw);tube([[1,8,-1.6],[1,4.2,-1.6]],.02,M('#2d2a28'),raw);sp(.17,1,4.05,-1.6,glow,raw);
+ for(let k=0;k<9;k++)rb(.95,.26,.46,.02,2.2+k%3*1,k/3|0?.27*(k/3|0):0,-2.3,M(['#b9644a','#a85840','#c57155'][k%3]),raw);cy(.36,.3,.62,.35,0,-.6,M('#ece8e2'),raw);cy(.33,.33,.02,.35,.6,-.6,M('#e3c5b8'),raw);tube([[1,8,-1.6],[1,4.2,-1.6]],.02,M('#2d2a28'),raw);sp(.17,1,4.05,-1.6,glow,raw);
  const sheet=rb(2.2,1.7,.1,.02,5,0,-2.7,M('#ddd3c2'),raw);sheet.rotation.x=-.16}
 
 /* 2 주방 */
-{const R=room(1,'#f1c766'),{T,add,rb,cy,sp,lathe,tube}=R;
+{const R=room(1,'#e9dbb9'),{T,add,rb,cy,sp,lathe,tube}=R;
  const n=22*7,tile=new THREE.InstancedMesh(new RoundedBoxGeometry(.42,.42,.07,2,.03),T.main,n),m=new THREE.Matrix4(),col=new THREE.Color();for(let i=0;i<n;i++){tile.setMatrixAt(i,m.makeTranslation((i%22-10.5)*.45+.4,1.55+(i/22|0)*.45,-3.17));tile.setColorAt(i,col.setScalar(.93+(i*7919%13)/13*.12))}tile.receiveShadow=true;R.furn.add(tile);
  rb(10,1.2,1.25,.05,.4,0,-2.6,T.dark);for(let i=0;i<8;i++){rb(1.18,1.0,.06,.03,-3.95+i*1.243,.1,-1.96,T.main);cy(.03,.03,.3,-3.5+i*1.243,.62,-1.9,T.deep)}rb(10.1,.12,1.36,.04,.4,1.2,-2.55,white);
  cy(.62,.62,3,2.4,4.1,-2.6,T.dark);cy(.62,1,.5,2.4,3.65,-2.6,T.dark);rb(1.8,.03,.9,.01,2.4,1.32,-2.5,T.deep);cy(.36,.33,.36,2.05,1.35,-2.5,white);cy(.05,.05,.1,2.05,1.72,-2.5,T.deep);
  rb(4.4,.12,.7,.04,-1.8,3.55,-2.8,T.lite);for(let i=0;i<5;i++)lathe([[0,0],[.16,0],[.3,.2],[.32,.26]],-3.5+i*.62,3.67,-2.75,i%2?white:T.dark);for(let i=0;i<4;i++)cy(.3-.02*i,.3,.06,.0,3.67+i*.06,-2.75,white);
  tube([[-1.5,1.3,-2.8],[-1.5,2.15,-2.8],[-1.5,2.4,-2.5],[-1.5,2.25,-2.2]],.05,metal);
  rb(5.4,1.28,1.35,.62,.5,0,.7,T.main);for(let i=0;i<40;i++){const u=i/39*2-1;cy(.075,.075,1.24,.5+u*2.1,0,1.37,T.main)}rb(5.8,.14,1.75,.07,.5,1.28,.7,white);
- for(const x of[-1.1,.5,2.1]){cy(.4,.4,.14,x,.94,2.2,T.deep);cy(.035,.035,.94,x,0,2.2,T.deep);cy(.32,.36,.05,x,0,2.2,T.deep);cy(.022,.022,6,x,4.1,.7,T.deep);const d=add(new THREE.SphereGeometry(.5,48,20,0,6.3,0,Math.PI/2),T.deep.clone(),x,3.7,.7);d.material=M('#d4502c',{side:2});d.scale.y=.85;sp(.17,x,3.73,.7,glow)}
+ for(const x of[-1.1,.5,2.1]){cy(.4,.4,.14,x,.94,2.2,T.deep);cy(.035,.035,.94,x,0,2.2,T.deep);cy(.32,.36,.05,x,0,2.2,T.deep);cy(.022,.022,6,x,4.1,.7,T.deep);const d=add(new THREE.SphereGeometry(.5,48,20,0,6.3,0,Math.PI/2),T.deep.clone(),x,3.7,.7);d.material=M('#c98f7c',{side:2});d.scale.y=.85;sp(.17,x,3.73,.7,glow)}
  lathe([[0,0],[.2,.0],[.52,.2],[.62,.3]],1.6,1.42,.75,T.deep);for(let i=0;i<6;i++)sp(.17,1.6+Math.cos(i*1.05)*.24,1.72+(i==5?.16:0),.75+Math.sin(i*1.05)*.22,M('#f07a28'));
  lathe([[0,0],[.2,0],[.26,.3],[.13,.6],[.15,.7]],-1.2,1.42,.7,white);branch(R,-1.2,2.05,.7,5,.75);
  rb(1.7,4.4,1.3,.1,6.6,0,-2.5,T.lite);rb(.05,1.2,.06,.02,5.95,2.2,-1.82,T.deep)}
 
 /* 3 침실 */
-{const R=room(2,'#8ea6e0'),{T,add,rb,cy,sp,lathe,tube}=R;
+{const R=room(2,'#c0cbdb'),{T,add,rb,cy,sp,lathe,tube}=R;
  cy(3.7,3.7,.05,.9,0,1,T.lite);
  for(let i=0;i<9;i++)rb(.62,2.5-.09*Math.abs(i-4)**1.5,.4,.2,.9+(i-4)*.6,.2,-2.9,T.dark);
  rb(4.5,.45,4.2,.14,.9,.14,-.75,T.dark);rb(4.2,.5,4,.2,.9,.52,-.75,white);
@@ -197,7 +195,7 @@ addEventListener('resize',size);addEventListener('pointermove',e=>mx=e.clientX/i
 const set=v=>{want=Math.min(.97,Math.max(.03,v));knob.setAttribute('aria-valuenow',Math.round(want*100))};
 for(const el of[knob,canvas]){el.addEventListener('pointerdown',e=>{if(f>.2)return;drag=true;el.setPointerCapture(e.pointerId);if(el===canvas&&e.pointerType==='mouse')set(e.clientX/W)});el.addEventListener('pointermove',e=>{if(drag)set(e.clientX/W)});for(const n of['pointerup','pointercancel'])el.addEventListener(n,()=>drag=false)}
 knob.addEventListener('keydown',e=>{const d={ArrowLeft:-.05,ArrowRight:.05}[e.key];if(d){e.preventDefault();set(want+d)}});
-const paintNow=new THREE.Color('#8ea6e0'),paintTo=paintNow.clone();document.querySelectorAll('[name=tone]').forEach(r=>r.addEventListener('change',()=>paintTo.set(r.value)));
+const paintNow=new THREE.Color('#c0cbdb'),paintTo=paintNow.clone();document.querySelectorAll('[name=tone]').forEach(r=>r.addEventListener('change',()=>paintTo.set(r.value)));
 function prog(){let r=0;for(let i=0;i<steps.length;i++){const a=steps[i].offsetTop,n=steps[i+1]?.offsetTop??1e9;if(scrollY>=a)r=i+Math.min(1,(scrollY-a)/(n-a))}return r}
 function step(dt,T){
   const t=prog(),i=Math.floor(t);const goal=Math.min(2,i+smooth(.35,1,t-i));f+=(goal-f)*(first||calm?1:1-Math.exp(-dt*6));first=false;

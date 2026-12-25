@@ -6,25 +6,23 @@
 <meta name="claude:search" content="A fictional Korean model agency homepage. 3D figures in flowing couture walk a runway through giant black lettering, a turntable shows each model from every side, and a roster lets a casting director filter models and build a shortlist. White studio with bold colour fields. Fashion, model agency, casting website sample.">
 <meta name="description" content="글자 사이로 걸어 나오는 3D 런웨이. 모델 에이전시 홈페이지 샘플입니다.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Song+Myung&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
 <style>
-:root{--ink:#0c0c0d;--bg:#fff}
+:root{--ink:#332f30;--bg:#fff}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;overflow-x:clip}
-body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.7 "Noto Sans KR",sans-serif;word-break:keep-all;overflow-x:clip}
-h1,h2,h3{font-family:"Song Myung",serif;font-weight:400;line-height:1.1;letter-spacing:-.05em;margin:0;text-wrap:balance}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.7 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-x:clip}
+h1,h2,h3{font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-weight:700;line-height:1.1;letter-spacing:-.05em;margin:0;text-wrap:balance}
 p{margin:0}a{color:inherit}button,input{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid currentColor;outline-offset:4px}
 .show{position:relative}
 .sky{position:sticky;top:0;height:100vh;height:100lvh;margin-bottom:-100vh;margin-bottom:-100lvh;overflow:hidden;background:var(--bg)}
 .sky canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
-.word{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;padding:0 4vw;font:400 min(47vw,92vh)/1 "Song Myung",serif;letter-spacing:0;pointer-events:none;white-space:nowrap}
+.word{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;padding:0 4vw;font:800 min(47vw,92vh)/1 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:0;pointer-events:none;white-space:nowrap}
 .word span{display:block;will-change:transform}
 nav{position:absolute;z-index:3;inset:0 0 auto;display:flex;align-items:center;gap:clamp(16px,3vw,40px);padding:16px clamp(20px,4vw,60px)}
 nav a{text-decoration:none;min-height:44px;display:flex;align-items:center;font-weight:500}
-nav a:first-child{font:400 27px/1 "Song Myung",serif;margin-right:auto}
+nav a:first-child{font:800 27px/1 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;margin-right:auto}
 .pill{background:var(--ink);color:#fff;border:0;border-radius:99px;min-height:48px;padding:0 24px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;transition:transform .2s}
 .pill:hover{transform:scale(1.05)}.pill:active{transform:scale(.96)}
 .step{position:relative;z-index:2;pointer-events:none;padding:0 clamp(20px,4vw,60px)}
@@ -38,7 +36,7 @@ nav a:first-child{font:400 27px/1 "Song Myung",serif;margin-right:auto}
 .turn dl{display:grid;grid-template-columns:auto 1fr;gap:4px 22px;margin:20px 0 26px}.turn dt{font-weight:700}.turn dd{margin:0}
 .side{justify-self:end;display:grid;gap:2px;justify-items:end}
 .side p{margin-bottom:8px}
-.side button{border:0;background:none;min-height:48px;padding:0;font:400 clamp(27px,2.7vw,42px)/1 "Song Myung",serif;letter-spacing:-.04em;opacity:.55;transition:opacity .25s,transform .35s cubic-bezier(.2,.9,.3,1.3)}
+.side button{border:0;background:none;min-height:48px;padding:0;font:800 clamp(27px,2.7vw,42px)/1 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.04em;opacity:.55;transition:opacity .25s,transform .35s cubic-bezier(.2,.9,.3,1.3)}
 .side button:hover{opacity:1}.side button[aria-pressed=true]{opacity:1;transform:translateX(-14px)}
 .side button[aria-pressed=true]::before{content:"";display:inline-block;width:42px;height:3px;background:currentColor;vertical-align:.28em;margin-right:14px}
 .band{position:relative;z-index:4;padding:clamp(76px,10vw,150px) clamp(20px,4vw,60px)}
@@ -58,8 +56,8 @@ nav a:first-child{font:400 27px/1 "Song Myung",serif;margin-right:auto}
 .cards p{font-size:15px}
 .add{flex:none;border:2px solid var(--ink);background:none;border-radius:99px;min-height:46px;padding:0 18px;font-weight:700;transition:background .2s,color .2s}
 .add:hover,.add[aria-pressed=true]{background:var(--ink);color:#fff}
-.call{background:#e9281e;color:#fff;padding-bottom:28px}
-.call .pick{font:400 clamp(30px,4.4vw,70px)/1.25 "Song Myung",serif;letter-spacing:-.04em;margin:28px 0 30px;min-height:1.25em}
+.call{background:#e3cdc8;color:var(--ink);padding-bottom:28px}
+.call .pick{font:800 clamp(30px,4.4vw,70px)/1.25 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.04em;margin:28px 0 30px;min-height:1.25em}
 .call dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:clamp(56px,7vw,110px) 0 0}
 .call dt{font-weight:700}.call dd{margin:2px 0 0;font-size:19px}
 .call small{display:block;font-size:14px;margin-top:clamp(48px,6vw,90px)}
@@ -93,12 +91,12 @@ nav a:first-child{font:400 27px/1 "Song Myung",serif;margin-right:auto}
 <script>
 /* ── 내용 데이터 ── */
 const MODELS=[
- {id:'ian',name:'서이안',h:178,foot:250,work:['런웨이','화보'],look:'gown',hair:'bun',skin:'#e9b796',c:'#e9281e',bg:'#ffb9c6'},
- {id:'doha',name:'한도하',h:187,foot:280,work:['런웨이','광고'],look:'coat',hair:'short',skin:'#c98a64',c:'#1f45e0',bg:'#ffd23c'},
- {id:'maru',name:'윤마루',h:175,foot:245,work:['화보','피팅'],look:'tiers',hair:'bob',skin:'#f2cdb2',c:'#ffc51f',bg:'#2d63ec'},
- {id:'eun',name:'차은결',h:181,foot:255,work:['런웨이'],look:'column',hair:'hat',skin:'#7d4c34',c:'#141416',bg:'#ff5a36'},
- {id:'roa',name:'백로아',h:173,foot:240,work:['광고','피팅'],look:'cape',hair:'long',skin:'#efc3a4',c:'#ff7ab0',bg:'#8d1230'},
- {id:'gaon',name:'문가온',h:184,foot:270,work:['화보','광고'],look:'trumpet',hair:'curl',skin:'#a96d49',c:'#ffffff',bg:'#ff8fb8'}];
+ {id:'ian',name:'서이안',h:178,foot:250,work:['런웨이','화보'],look:'gown',hair:'bun',skin:'#e9b796',c:'#b4746c',bg:'#e9d3d6'},
+ {id:'doha',name:'한도하',h:187,foot:280,work:['런웨이','광고'],look:'coat',hair:'short',skin:'#c98a64',c:'#8c9fc0',bg:'#ede2c0'},
+ {id:'maru',name:'윤마루',h:175,foot:245,work:['화보','피팅'],look:'tiers',hair:'bob',skin:'#f2cdb2',c:'#e6cf94',bg:'#c6d1e2'},
+ {id:'eun',name:'차은결',h:181,foot:255,work:['런웨이'],look:'column',hair:'hat',skin:'#7d4c34',c:'#141416',bg:'#e9cbbd'},
+ {id:'roa',name:'백로아',h:173,foot:240,work:['광고','피팅'],look:'cape',hair:'long',skin:'#efc3a4',c:'#d6a9b8',bg:'#d9c5cf'},
+ {id:'gaon',name:'문가온',h:184,foot:270,work:['화보','광고'],look:'trumpet',hair:'curl',skin:'#a96d49',c:'#ffffff',bg:'#e6d5df'}];
 const $=s=>document.querySelector(s),saved=new Set();let star=0;
 const light=c=>{const n=parseInt(c.slice(1),16);return (n>>16)*.3+(n>>8&255)*.59+(n&255)*.11>125};
 $('#side').insertAdjacentHTML('beforeend',MODELS.map((m,i)=>`<button type="button" data-star="${i}">${m.name}</button>`).join(''));
@@ -147,7 +145,7 @@ function garment(k,m){const C=CUT[k],g=new THREE.BufferGeometry(),pos=new Float3
 
 /* ── 인형 한 명 ── */
 function figure(m){
-  const root=new THREE.Group(),body=new THREE.Group();root.add(body);const skin=mat(m.skin,{roughness:.55}),cloth=mat(m.c,{side:2,roughness:m.c==='#141416'?.42:.68}),hairM=mat(m.hair==='bob'?'#c8401f':'#17120f',{roughness:.4}),shoe=mat(m.c==='#141416'?'#e9281e':'#141416',{roughness:.3});
+  const root=new THREE.Group(),body=new THREE.Group();root.add(body);const skin=mat(m.skin,{roughness:.55}),cloth=mat(m.c,{side:2,roughness:m.c==='#141416'?.42:.68}),hairM=mat(m.hair==='bob'?'#c8401f':'#17120f',{roughness:.4}),shoe=mat(m.c==='#141416'?'#b4746c':'#141416',{roughness:.3});
   const add=(g,mt,x=0,y=0,z=0,to=body)=>{const o=new THREE.Mesh(g,mt);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;to.add(o);return o};
   const lathe=(p,mt,sz=1,to=body)=>{const o=add(new THREE.LatheGeometry(new THREE.SplineCurve(p.map(a=>new THREE.Vector2(...a))).getPoints(40),56),mt,0,0,0,to);o.scale.z=sz;return o};
   /* 목, 어깨, 쇄골 */
@@ -163,7 +161,7 @@ function figure(m){
   if(m.hair==='bob'){const g=new THREE.SphereGeometry(.135,56,40,0,TAU,0,2.05),p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i);if(y<.035&&z>0&&Math.abs(x)<.1)p.setZ(i,Math.min(z,.052+Math.max(0,y)*1.4))}g.computeVertexNormals();const h=hairM.clone();h.side=2;add(g,h,0,-.005,-.012,head).scale.set(.95,1.12,1)}
   if(m.hair==='long'){capH(1.02);const g=new THREE.SphereGeometry(1,40,30),p=g.attributes.position;for(let i=0;i<p.count;i++){const y=p.getY(i);p.setXYZ(i,p.getX(i)*.098*(1+.2*(y<0?-y:0)),y*.3-.2,p.getZ(i)*.05-.072-.05*Math.max(0,-y))}g.computeVertexNormals();add(g,hairM,0,0,0,head)}
   if(m.hair==='curl'){capH(1.04);for(let i=0;i<46;i++){const t=i*2.4,u=1-i/46*1.15,r=Math.sqrt(1-u*u);const z=Math.sin(t)*r;if(z>.45&&u<.45)continue;add(new THREE.SphereGeometry(.042,16,12),hairM,Math.cos(t)*r*.115,u*.13+.035,z*.115-.022,head)}}
-  if(m.hair==='hat'){capH(1);const h=new THREE.Group();h.position.set(0,.062,-.005);h.rotation.set(-.12,0,.16);head.add(h);const hm=mat('#141416',{roughness:.5,side:2}),g=new THREE.CylinderGeometry(.36,.34,.012,80,1),p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i);p.setY(i,p.getY(i)-x*x*.42+z*z*.12)}g.computeVertexNormals();add(g,hm,0,0,0,h);add(new THREE.CylinderGeometry(.092,.112,.11,48),hm,0,.055,0,h);add(new THREE.CylinderGeometry(.114,.116,.03,48),mat('#e9281e'),0,.02,0,h)}
+  if(m.hair==='hat'){capH(1);const h=new THREE.Group();h.position.set(0,.062,-.005);h.rotation.set(-.12,0,.16);head.add(h);const hm=mat('#141416',{roughness:.5,side:2}),g=new THREE.CylinderGeometry(.36,.34,.012,80,1),p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i);p.setY(i,p.getY(i)-x*x*.42+z*z*.12)}g.computeVertexNormals();add(g,hm,0,0,0,h);add(new THREE.CylinderGeometry(.092,.112,.11,48),hm,0,.055,0,h);add(new THREE.CylinderGeometry(.114,.116,.03,48),mat('#b4746c'),0,.02,0,h)}
   /* 팔 */
   const arms=[];const bare=!['coat','cape'].includes(m.look);
   for(const s of[-1,1]){const a=new THREE.Group();a.position.set(s*.178,1.375,0);body.add(a);arms.push(a);
@@ -191,7 +189,7 @@ canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,a:angT};canvas.setPo
 const words=[...document.querySelectorAll('.word span')];
 function step(dt,T){
   const mob=W<760,t=smooth(.35,1.35,scrollY/innerHeight);f+=(t-f)*(first||calm?1:1-Math.exp(-dt*6));first=false;cx+=(mx-cx)*.05;
-  bgB.lerp(new THREE.Color(MODELS[star].bg),first||calm?1:1-Math.exp(-dt*6));mixC.lerpColors(bgA,bgB,f);sky.style.setProperty('--bg','#'+mixC.getHexString());$('.turn').style.color=light(MODELS[star].bg)?'#0c0c0d':'#fff';show.querySelector('nav').style.color=f>.5&&!light(MODELS[star].bg)?'#fff':'';
+  bgB.lerp(new THREE.Color(MODELS[star].bg),first||calm?1:1-Math.exp(-dt*6));mixC.lerpColors(bgA,bgB,f);sky.style.setProperty('--bg','#'+mixC.getHexString());$('.turn').style.color=light(MODELS[star].bg)?'#332f30':'#fff';show.querySelector('nav').style.color=f>.5&&!light(MODELS[star].bg)?'#fff':'';
   words.forEach((w,i)=>w.style.transform=mob?`translateX(${(i?1:-1)*f*110}%)`:`translateX(${(i?1:-1)*(f*115)}%)`);
   people.forEach((p,i)=>{const u=((calm?.12:T*.034)+i/people.length)%1;way.getPointAt(u,v);p.position.copy(v);p.position.x*=mob?.55:1;p.position.y=-f*4;const q=way.getTangentAt(u);p.rotation.y=Math.atan2(q.x,q.z)*(u<.2||u>.7?1:.8);p.visible=f<.98;if(p.visible)p.pose(T*4.6+i*1.7,calm?.4:1)});
   pop=Math.min(1,pop+dt*1.6);ang+=(angT-ang)*(calm?1:1-Math.exp(-dt*4.5));stars.forEach((s,i)=>s.visible=i===star&&f>.02);
