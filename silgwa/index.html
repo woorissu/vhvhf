@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>실과 향수 브랜드</title>
-<meta name="claude:search" content="A fictional Korean perfume brand homepage with a real-time 3D glass bottle whose cap is a fruit. Scroll to turn the bottle, lift the cap and spray; pick one of three scents to recolour the whole page. Bold persimmon, yuzu and plum colour fields. Product landing page, 3D product website sample.">
+<meta name="claude:search" content="A fictional Korean perfume brand homepage with photoreal rendered glass bottles whose caps are fruits. Scroll to move the camera around the bottle, lift the cap and spray; pick one of three scents to change the whole set. Bold persimmon, yuzu and plum colour fields. Product landing page, 3D product website sample.">
 <meta name="description" content="열매 하나를 통째로 얹은 향수, 실과. 3D 제품 홈페이지 샘플입니다.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
@@ -23,26 +23,27 @@ button{font:inherit;color:inherit;cursor:pointer}
 #stage{position:fixed;inset:0;width:100%;height:100%;z-index:0}
 header,main,footer{position:relative;z-index:1}
 header{position:sticky;top:0;z-index:5;height:0}
-header nav{display:flex;align-items:center;gap:clamp(16px,3vw,40px);padding:16px clamp(20px,5vw,72px)}
-header a{transition:opacity .25s;text-decoration:none;font-weight:500;padding:10px 0}
+header nav{display:flex;align-items:center;gap:8px;padding:18px clamp(20px,5vw,72px)}
+header a{transition:opacity .25s,background .3s;text-decoration:none;font-weight:500}
+header a:not(.logo){display:grid;place-items:center;min-height:44px;padding:0 18px;border-radius:99px;background:#ffffff70;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);font-size:15px}header a:not(.logo):hover{background:#ffffffb8}
 .logo{font:600 27px/1 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.05em;margin-right:auto}
 .bag{border:0;border-radius:99px;background:var(--deep);color:var(--on);min-height:44px;padding:0 20px;font-weight:500;transition:background .8s}
 .past a{opacity:0;pointer-events:none;visibility:hidden}
 .scene{min-height:100svh;padding:96px clamp(20px,5vw,72px) 40px;display:grid;align-content:center;pointer-events:none}
 .scene>*{pointer-events:auto}
-.hero{align-content:end;grid-template-columns:1fr auto;gap:32px;align-items:end;padding-bottom:clamp(28px,5vw,60px)}
-.hero h1{font-size:clamp(44px,7.4vw,118px);line-height:1.04;letter-spacing:-.06em}
-.hero p{max-width:25em;margin-top:22px}
-.pick{display:grid;gap:4px;border:0;margin:0;padding:0}
-.pick legend{padding:0 0 8px;font-weight:500}
-.pick label{display:flex;align-items:center;gap:14px;min-height:52px;cursor:pointer;font:600 25px/1 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.04em;opacity:.78;transition:opacity .3s,transform .4s cubic-bezier(.2,.9,.3,1.3)}
+.hero h1{font-size:clamp(44px,6.5vw,108px);line-height:1.08;letter-spacing:-.055em}
+.hero p{max-width:23em;margin-top:22px}
+.pick{display:flex;flex-wrap:wrap;gap:8px;border:0;margin:34px 0 0;padding:0}
+.pick legend{padding:0 0 12px;font-weight:500}
+.pick label{display:flex;align-items:center;gap:12px;min-height:54px;padding:0 22px 0 14px;border-radius:99px;background:#ffffff66;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);cursor:pointer;font-weight:600;transition:background .35s,color .35s,transform .25s}
 .pick input{position:absolute;opacity:0}
-.pick i{width:30px;height:30px;border-radius:50%;background:var(--c);box-shadow:inset -5px -5px 0 #0002,0 0 0 2px var(--ink)}
-.pick label:has(:checked){opacity:1;transform:translateX(-10px)}
-.pick label:hover{opacity:1}
-.pick label:has(:focus-visible){outline:3px solid currentColor;outline-offset:2px}
+.pick i{width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 34% 28%,color-mix(in srgb,var(--c),#fff 55%),var(--c) 55%,color-mix(in srgb,var(--c),#3a1a10 22%))}
+.pick label:hover{background:#ffffffa8}.pick label:active{transform:scale(.96)}
+.pick label:has(:checked){background:var(--ink);color:var(--on)}
+.pick label:has(:focus-visible){outline:3px solid currentColor;outline-offset:3px}
 .text{max-width:440px}
-.right{justify-self:end}
+.right{justify-self:end;max-width:500px}
+@media(min-width:761px){#story,#story+.scene{align-content:start;padding-top:19vh}#story+.scene{padding-top:14vh}}
 .text h2,.shop h2,.kit h2{font-size:clamp(34px,4.6vw,62px)}
 .text p{margin-top:20px}
 .notes{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:18px}
@@ -59,7 +60,7 @@ header a{transition:opacity .25s;text-decoration:none;font-weight:500;padding:10
 .goods article{display:grid}
 .goods .pic{border:0;padding:0;display:block;aspect-ratio:4/5;border-radius:22px;overflow:hidden;background:var(--c);position:relative}
 .goods img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
-.goods .pic:hover img{transform:scale(1.07) rotate(-2deg)}
+.goods .pic:hover img{transform:scale(1.06)}
 .goods h3{font-size:29px;margin-top:20px}
 .goods p{margin:6px 0 16px}
 .goods div{display:flex;justify-content:space-between;align-items:center;margin-top:auto;gap:10px}
@@ -84,21 +85,20 @@ dialog form button{min-height:48px;border:0;border-radius:99px;background:#22100
 @media(max-width:760px){
  body{font-size:16px}
  header nav a:not(.logo){display:none}
- .hero{grid-template-columns:minmax(0,1fr);gap:20px}
- .hero h1{font-size:clamp(40px,12vw,64px)}
+ header nav{padding-top:12px}
+ .scene{align-content:end;padding-bottom:28px}
+ .hero h1{font-size:clamp(42px,12.4vw,64px)}
  .hero p{margin-top:12px}
- .pick{grid-template-columns:repeat(3,auto);justify-content:space-between}
- .pick legend{display:none}
- .pick label{font-size:21px;gap:8px}.pick label:has(:checked){transform:translateY(-3px)}
- .pick i{width:24px;height:24px}
- .text,.right{align-self:end;justify-self:start;max-width:none;width:100%}
- .scene{align-content:end}
+ .pick{margin-top:18px;gap:6px}.pick legend{display:none}
+ .pick label{min-height:48px;padding:0 16px 0 10px;gap:8px}.pick i{width:24px;height:24px}
+ .text,.right{justify-self:start;max-width:none;width:100%}
+ .text p{margin-top:12px}.btn{margin-top:20px}.notes{margin-top:18px;gap:12px}
  .goods{grid-template-columns:minmax(0,1fr);gap:48px}
  .kit>div{grid-template-columns:minmax(0,1fr)}
 }
+.ln{display:block;overflow:clip;overflow-clip-margin:.08em;padding-bottom:.06em;margin-bottom:-.06em}.ln>span{display:block;transform:translateY(112%);transition:transform 1s cubic-bezier(.2,.75,.15,1) var(--d)}.in .ln>span{transform:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
 </head>
 <body>
 <canvas id="stage" aria-hidden="true"></canvas>
@@ -113,16 +113,16 @@ dialog form button{min-height:48px;border:0;border-radius:99px;background:#22100
     <div>
       <h1>열매 하나를<br>통째로 얹다</h1>
       <p id="lead"></p>
-    </div>
     <fieldset class="pick"><legend>향을 골라 보세요</legend>
       <label style="--c:#d99a78"><input type="radio" name="scent" id="s-hongsi" value="hongsi" checked><i></i>홍시</label>
       <label style="--c:#e6cf86"><input type="radio" name="scent" id="s-yuja" value="yuja"><i></i>유자</label>
       <label style="--c:#a57d90"><input type="radio" name="scent" id="s-jadu" value="jadu"><i></i>자두</label>
     </fieldset>
+    </div>
   </section>
 
   <section class="scene" id="story" data-pose><div class="text">
-    <h2>뚜껑부터 열매입니다</h2>
+    <h2>뚜껑부터<br>열매입니다</h2>
     <p>손바닥에 쏙 들어오는 크기로 열매의 굴곡을 그대로 떴습니다. 여는 순간부터 과수원에 손을 뻗는 기분이 들도록요.</p>
   </div></section>
 
@@ -179,7 +179,7 @@ function drawCart(){
   $('#sum').textContent='합계 '+won(on.reduce((a,[k,n])=>a+n*goods[k].price,0));
 }
 const add=(k,q=1)=>{cart[k]=(cart[k]||0)+q;drawCart()};
-$('#goods').innerHTML=Object.entries(SCENTS).map(([k,s])=>`<article style="--c:${s.bg};--t:${s.t}"><button class="pic" type="button" data-see="${k}" aria-label="${s.name} 향으로 화면 바꾸기"><img id="img-${k}" alt="${s.name} 향수병" hidden></button><h3>${s.name}</h3><p>${s.desc}</p><div><b>${won(s.price)}</b><button class="add" type="button" data-add="${k}">담기</button></div></article>`).join('');
+$('#goods').innerHTML=Object.entries(SCENTS).map(([k,s])=>`<article style="--c:${s.bg};--t:${s.t}"><button class="pic" type="button" data-see="${k}" aria-label="${s.name} 향으로 화면 바꾸기"><img src="frames/${k}_shop.webp" width="800" height="1000" loading="lazy" alt="${s.name} 향수병"></button><h3>${s.name}</h3><p>${s.desc}</p><div><b>${won(s.price)}</b><button class="add" type="button" data-add="${k}">담기</button></div></article>`).join('');
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.add)add(b.dataset.add);
@@ -194,147 +194,52 @@ paint();drawCart();
 const past=()=>$('header').classList.toggle('past',$('#shop').getBoundingClientRect().top<70);addEventListener('scroll',past,{passive:true});past();
 </script>
 
-<script type="module">
-import * as THREE from 'three';
-import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
-const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const canvas=document.getElementById('stage');
-const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
-renderer.toneMapping=THREE.NeutralToneMapping;
-const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,.1,60);cam.position.z=12;
-scene.background=new THREE.Color(SCENTS.hongsi.bg);
-
-/* 스튜디오 조명: 향마다 배경색이 유리에 비치도록 환경맵을 따로 구움 */
-const pm=new THREE.PMREMGenerator(renderer),envs={};
-for(const [k,s] of Object.entries(SCENTS)){
-  const r=new THREE.Scene();r.background=new THREE.Color(s.bg).multiplyScalar(.75);
-  const box=(x,y,z,w,h,i)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(i,i,i),side:2}));m.position.set(x,y,z);m.lookAt(0,0,0);r.add(m)};
-  box(-6,3,3,3,7,7);box(6,1,2,1.2,8,9);box(0,8,0,7,5,5);box(2,-1,8,3,3,1.2);box(0,-7,0,9,9,.25);
-  envs[k]=pm.fromScene(r,.02).texture;
-}
-const key=new THREE.DirectionalLight('#fff',2);key.position.set(-4,6,6);scene.add(key);
-
-/* ── 열매 모델링 ── */
-function shape(fn,seg=96){const g=new THREE.SphereGeometry(1,seg,seg*.6|0),p=g.attributes.position,v=new THREE.Vector3();
-  for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);fn(v,Math.atan2(v.z,v.x));p.setXYZ(i,v.x,v.y,v.z)}
-  g.computeVertexNormals();
-  /* 이음매 노멀 정리 */
-  const n=g.attributes.normal,w=seg+1,h=(seg*.6|0)+1;for(let y=0;y<h;y++){const a=y*w,b=a+seg;for(const c of['X','Y','Z']){const m=(n['get'+c](a)+n['get'+c](b))/2;n['set'+c](a,m);n['set'+c](b,m)}}
-  return g}
-const skin=(c,o)=>new THREE.MeshPhysicalMaterial({color:c,roughness:.32,clearcoat:.7,clearcoatRoughness:.2,...o});
-const dip=(v,d,w)=>{const r=Math.hypot(v.x,v.z);if(v.y>0)v.y-=d*Math.exp(-r*r/w)};
-const G={
- hongsi:shape((v,a)=>{const e=Math.hypot(v.x,v.z),k=1+.075*Math.cos(4*a)*e;v.x*=k;v.z*=k;v.y=Math.sign(v.y)*Math.pow(Math.abs(v.y),.86)*.7;dip(v,.1,.1)}),
- yuja:shape((v,a)=>{const n=.014*Math.sin(v.x*6+v.y*5)*Math.sin(v.z*7-v.y*4)+.018*Math.sin(5*a)*Math.hypot(v.x,v.z);v.multiplyScalar(1+n);v.y*=.9;dip(v,.12,.06)},160),
- jadu:shape((v,a)=>{const d=Math.atan2(Math.sin(a-1.1),Math.cos(a-1.1));v.multiplyScalar(1-.075*Math.exp(-d*d/.03)*Math.hypot(v.x,v.z));v.y*=1.03;dip(v,.17,.07)})
-};
-/* 유자 껍질의 오돌토돌한 숨구멍 */
-const peel=document.createElement('canvas');peel.width=1024;peel.height=512;{const c=peel.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,1024,512);
-  for(let i=0;i<2600;i++){const y=Math.acos(1-2*Math.random())/Math.PI*512,x=Math.random()*1024,w=(4+Math.random()*5)/Math.max(.2,Math.sin(y/512*Math.PI));const g=c.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,'rgba(0,0,0,.8)');g.addColorStop(1,'rgba(0,0,0,0)');c.save();c.translate(x,y);c.scale(w,6);c.fillStyle=g;c.fillRect(-1,-1,2,2);c.restore()}}
-const M={
- hongsi:skin('#e39a66',{roughness:.38,clearcoat:.35,clearcoatRoughness:.35}),
- yuja:skin('#e8c868',{roughness:.45,clearcoat:.35,bumpMap:new THREE.CanvasTexture(peel),bumpScale:2.2}),
- jadu:skin('#8d6276',{roughness:.42,clearcoat:.25,sheen:1,sheenColor:new THREE.Color('#d9a3d8'),sheenRoughness:.5})
-};
-const leafM=new THREE.MeshStandardMaterial({color:'#6f7a35',roughness:.8,side:2}),stemM=new THREE.MeshStandardMaterial({color:'#5a4022',roughness:.9});
-const calyxM=new THREE.MeshStandardMaterial({color:'#7d7338',roughness:.95,side:2});
-function leaf(l,w,curl,m=leafM){const g=new THREE.PlaneGeometry(1,1,14,8),p=g.attributes.position;
-  for(let i=0;i<p.count;i++){const t=p.getX(i)+.5,s=p.getY(i)*2,b=Math.sin(Math.PI*Math.pow(t,.72))*w;p.setXYZ(i,t*l,curl*t*t+Math.abs(s)*.06*b/w,s*b)}
-  g.computeVertexNormals();return new THREE.Mesh(g,m)}
-function fruit(k){
-  const g=new THREE.Group();g.add(new THREE.Mesh(G[k],M[k]));
-  const top=k==='hongsi'?.6:k==='yuja'?.8:.88;
-  if(k==='hongsi')for(let i=0;i<4;i++){const l=leaf(.8,.36,-.13,calyxM);l.position.y=top+.07;l.rotation.y=i*Math.PI/2+.78;g.add(l)}
-  if(k==='yuja'){const l=leaf(.85,.24,.18);l.position.y=top+.12;l.rotation.y=.4;g.add(l);const c=new THREE.Mesh(new THREE.CylinderGeometry(.11,.15,.05,5),leafM);c.position.y=top+.02;g.add(c)}
-  if(k==='jadu'){const l=leaf(.95,.22,.12);l.position.y=top+.28;l.rotation.y=-.5;g.add(l)}
-  const s=new THREE.Mesh(k==='hongsi'?new THREE.CylinderGeometry(.1,.07,.13,12):new THREE.CylinderGeometry(.045,.06,k==='jadu'?.5:.24,10),stemM);s.position.y=top+(k==='jadu'?.2:.1);s.rotation.z=-.12;g.add(s);
-  return g}
-
-/* ── 향수병 ── */
-const bottle=new THREE.Group(),cap=new THREE.Group();scene.add(bottle);
-const glass=new THREE.Mesh(new RoundedBoxGeometry(1.8,2.05,1,8,.24),new THREE.MeshPhysicalMaterial({color:'#fff',roughness:.02,transmission:1,thickness:.55,ior:1.46,clearcoat:1,attenuationDistance:6,specularIntensity:1}));
-const liqM=new THREE.MeshPhysicalMaterial({color:SCENTS.hongsi.liquid,roughness:.12,emissive:SCENTS.hongsi.liquid,emissiveIntensity:.22,clearcoat:1});
-const liquid=new THREE.Mesh(new RoundedBoxGeometry(1.46,1.36,.66,6,.17),liqM);liquid.position.y=.02;
-const metal=new THREE.MeshStandardMaterial({color:'#f4ece4',metalness:1,roughness:.18});
-const cyl=(r,h,y,m=metal,r2=r)=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(r,r2,h,48),m);c.position.y=y;return c};
-const tube=cyl(.028,1.3,.1,new THREE.MeshStandardMaterial({color:'#fff'}));
-const head=new THREE.Group();head.add(cyl(.2,.24,1.36));
-const hole=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,.02,20),new THREE.MeshStandardMaterial({color:'#222'}));hole.rotation.x=Math.PI/2;hole.position.set(0,1.38,.2);head.add(hole);
-bottle.add(glass,liquid,tube,cyl(.33,.12,1.07),cyl(.25,.14,1.18),head,cap);
-const lab=document.createElement('canvas');lab.width=512;lab.height=512;const labT=new THREE.CanvasTexture(lab);labT.colorSpace=THREE.SRGBColorSpace;labT.anisotropy=8;
-const label=new THREE.Mesh(new THREE.PlaneGeometry(1.05,1.05),new THREE.MeshBasicMaterial({map:labT,transparent:true,toneMapped:false}));label.position.set(0,0,.506);bottle.add(label);
-function drawLabel(k){const c=lab.getContext('2d');c.clearRect(0,0,512,512);c.fillStyle=k==='jadu'?'#3f2934':'#43302a';c.textAlign='center';
-  c.font='600 170px "Pretendard Variable"';c.fillText(SCENTS[k].name,256,270);c.font='600 44px "Pretendard Variable"';c.fillText('실과',256,370);c.font='400 32px "Pretendard Variable"';c.fillText('50ml',256,424);labT.needsUpdate=true}
-const caps={};for(const k in SCENTS){const f=caps[k]=fruit(k);f.scale.setScalar(.68);f.visible=k==='hongsi';cap.add(f)}
-
-/* 바닥 그림자 */
-const sc=document.createElement('canvas');sc.width=sc.height=128;{const c=sc.getContext('2d'),g=c.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(30,0,0,.55)');g.addColorStop(.5,'rgba(30,0,0,.2)');g.addColorStop(1,'rgba(30,0,0,0)');c.fillStyle=g;c.fillRect(0,0,128,128)}
-const shadow=new THREE.Mesh(new THREE.PlaneGeometry(4.2,.8),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sc),transparent:true,depthWrite:false}));scene.add(shadow);
-
-/* 떠다니는 열매들: [x비율, y비율, z, 크기] */
-const spots=[[-.12,.62,-5,.8],[.93,.72,-2.5,1.05],[.98,-.32,1.2,.62],[.2,-.05,-7,.9],[-.92,.36,-7,1.2]];
-const drift=spots.map(([x,y,z,s],i)=>{const g=new THREE.Group();for(const k in SCENTS){const f=fruit(k);f.name=k;f.visible=k==='hongsi';g.add(f)}g.userData={x,y,z,s,i};scene.add(g);return g});
-
-/* 분사 입자 */
-const N=700,pos=new Float32Array(N*3).fill(99),vel=Array.from({length:N},()=>new THREE.Vector3()),pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
-const dot=document.createElement('canvas');dot.width=dot.height=32;{const c=dot.getContext('2d'),g=c.createRadialGradient(16,16,0,16,16,16);g.addColorStop(0,'#fff');g.addColorStop(1,'#fff0');c.fillStyle=g;c.fillRect(0,0,32,32)}
-const mist=new THREE.Points(pg,new THREE.PointsMaterial({map:new THREE.CanvasTexture(dot),size:.11,transparent:true,depthWrite:false,opacity:0,color:'#fff'}));mist.frustumCulled=false;scene.add(mist);
-let age=9;const w3=new THREE.Vector3(),q=new THREE.Quaternion();
-function spray(){hole.getWorldPosition(w3);bottle.getWorldQuaternion(q);age=0;
-  for(let i=0;i<N;i++){pos.set([w3.x,w3.y,w3.z],i*3);const r=Math.sqrt(Math.random())*.42,a=Math.random()*6.28,sp=2+Math.random()*6;vel[i].set(Math.cos(a)*r,Math.sin(a)*r,1).normalize().multiplyScalar(sp).applyQuaternion(q)}}
+<script>
+{
+/* ── 미리 렌더링한 촬영 장면을 스크롤에 맞춰 넘김 ── */
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,cv=document.getElementById('stage'),x=cv.getContext('2d'),shop=document.getElementById('shop'),secs=[...document.querySelectorAll('[data-pose]')];
+const N=25,PER=8,KEYS=Object.keys(SCENTS),film={};
+let dirty=true,W=1,H=1,f=0,first=true,T=0,mx=0,my=0,px=0,py=0,cur='hongsi',old='hongsi',swap=1,started=false,sprayed=false;
+const load=u=>{const i=new Image();i.decoding='async';i.onload=()=>{i.ok=1;dirty=true};i.src=u;return i};
+const url=(k,i)=>`frames/${k}${String(i).padStart(2,'0')}.webp`;
+for(const k of KEYS)film[k]=Array(N);
+const order=[];for(const st of[8,4,2,1])for(let i=0;i<N;i+=st)if(!order.includes(i))order.push(i);
+const fill=k=>order.forEach(i=>film[k][i]??=load(url(k,i)));
+film.hongsi[0]=load(url('hongsi',0));
+/* 지금 고른 향부터 받고, 나머지 향은 그다음 */
+const start=()=>{started=true;fill(cur);setTimeout(()=>KEYS.forEach(fill),1200)};
+document.readyState==='complete'?start():addEventListener('load',start);
+const near=(a,i)=>{for(let d=0;d<N;d++){if(a[i-d]?.ok)return a[i-d];if(a[i+d]?.ok)return a[i+d]}};
+addEventListener('scent',e=>{if(e.detail===cur)return;old=cur;cur=e.detail;swap=calm?1:0;if(started)fill(cur);dirty=true});
+function size(){W=cv.clientWidth;H=cv.clientHeight;const r=Math.min(devicePixelRatio,2);cv.width=W*r;cv.height=H*r;x.setTransform(r,0,0,r,0,0);x.imageSmoothingQuality='high';dirty=true}
+addEventListener('resize',size);addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+/* 휴대폰에서는 병이 있는 쪽을 가운데로 */
+const FX=[.66,.7,.3,.67],mix=(a,b,t)=>a+(b-a)*t,NOZ=[.692,.4];
+function box(){const m=W<760,i=Math.min(2,Math.floor(f)),h=m?H*.6:Math.max(H,W*9/16)*1.035,w=h*16/9;return{m,w,h,x:m?Math.min(0,Math.max(W-w,W/2-w*mix(FX[i],FX[i+1],f-i))):(W-w)/2-px*W*.014,y:m?0:(H-h)/2-py*H*.014}}
+/* 분사 안개 */
+const dot=document.createElement('canvas');dot.width=dot.height=64;{const c=dot.getContext('2d'),g=c.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'#fff');g.addColorStop(.35,'#ffffff80');g.addColorStop(1,'#fff0');c.fillStyle=g;c.fillRect(0,0,64,64)}
+let age=9;const drops=Array.from({length:420},()=>({}));
+function spray(){age=0;for(const d of drops){const a=(Math.random()+Math.random()-1)*.42,v=.35+Math.random()*1.5;Object.assign(d,{x:0,y:0,u:-Math.cos(a)*v,v:Math.sin(a)*v-.1,s:Math.random()**3,t:Math.random()*.32})}}
 addEventListener('spray',spray);
-
-/* ── 스크롤 자세: x,y는 화면 비율 / 모바일은 m ── */
-const POSES=[
- {x:.26,y:-.08,s:1.32,ry:-.42,rx:.2,rz:.06,lift:0,m:{x:0,y:.2,s:.92}},
- {x:.4,y:-.62,s:1.8,ry:.5,rx:.3,rz:-.05,lift:.5,m:{x:0,y:.02,s:1.15}},
- {x:-.42,y:-.05,s:1.5,ry:.42,rx:.05,rz:.1,lift:0,m:{x:0,y:.4,s:.78}},
- {x:.5,y:-.2,s:1.45,ry:-1.1,rx:.05,rz:0,lift:1,m:{x:.3,y:.12,s:.95}}
-].map(p=>({cx:0,...p}));
-const secs=[...document.querySelectorAll('[data-pose]')];
-let W=1,H=1,hw=1,hh=1,now={},first=true,mx=0,my=0,pop=1,cur='hongsi',sprayed=false;
-const mob=()=>W<760,lerp=THREE.MathUtils.lerp,ease=t=>t*t*(3-2*t);
-function size(){W=innerWidth;H=innerHeight;renderer.setPixelRatio(Math.min(devicePixelRatio,mob()?1.5:1.75));renderer.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();hh=Math.tan(Math.PI/12)*12;hw=hh*cam.aspect}
-addEventListener('resize',size);
-addEventListener('pointermove',e=>{mx=e.clientX/W*2-1;my=e.clientY/H*2-1},{passive:true});
-function dress(k){cur=k;for(const n in caps)caps[n].visible=n===k;for(const d of drift)for(const f of d.children)f.visible=f.name===k;scene.environment=envs[k];drawLabel(k)}
-const bgT=new THREE.Color(SCENTS.hongsi.bg),liT=new THREE.Color(SCENTS.hongsi.liquid);
-addEventListener('scent',e=>{const k=e.detail;bgT.set(SCENTS[k].bg);liT.set(SCENTS[k].liquid);dress(k);pop=calm?1:0});
-
-function target(){let f=0;for(let i=0;i<secs.length;i++){const r=secs[i].getBoundingClientRect(),d=(H/2-(r.top+r.height/2))/r.height;if(d>=0)f=i+Math.min(d,1)}
-  f=Math.min(f,secs.length-1);const i=Math.floor(f),t=ease(f-i),A=POSES[i],B=POSES[Math.min(i+1,POSES.length-1)],a=mob()?{...A,...A.m}:A,b=mob()?{...B,...B.m}:B,o={f};
-  for(const k of['x','y','s','ry','rx','rz','lift'])o[k]=lerp(a[k],b[k],t);return o}
-
-function step(dt,t){
-  const T=target(),k=first||calm?1:1-Math.exp(-dt*7);first=false;
-  for(const n in T)now[n]=lerp(now[n]??T[n],T[n],k);
-  pop=Math.min(1,pop+dt*1.5);const spin=(1-Math.pow(1-pop,3))*Math.PI*2,b=pop<1?1+Math.sin(pop*Math.PI)*.12:1,live=calm?0:1;
-  scene.background.lerp(bgT,calm?1:1-Math.exp(-dt*5));liqM.color.lerp(liT,.15);liqM.emissive.copy(liqM.color);
-  bottle.position.set(now.x*hw,now.y*hh+Math.sin(t*1.1)*.05*live,0);bottle.scale.setScalar(now.s);
-  bottle.rotation.set(now.rx+my*.06*live,now.ry+spin+mx*.22*live,now.rz+Math.sin(t*.8)*.015*live);
-  const L=now.lift;cap.position.set(-L*.75,1.62+L*1.0,L*.2);cap.rotation.set(L*.35,L*2.2,L*.35);cap.scale.setScalar(b);
-  shadow.position.set(bottle.position.x,bottle.position.y-1.42*now.s,-.6);shadow.scale.setScalar(now.s);
-  const away=Math.min(1,now.f);
-  for(const d of drift){const u=d.userData,z=1+(-u.z)/12;d.position.set(u.x*hw*z+mx*.12*(u.i-2)*live,(u.y+away*(.5+u.i*.45))*hh*z+Math.sin(t*.7+u.i*2)*.12*live,u.z);d.rotation.set(.35+Math.sin(t*.4+u.i)*.25*live,u.i+t*.18*live,.3*Math.cos(u.i*2));d.scale.setScalar(u.s*(mob()?.62:1)*(.6+.4*pop)*b)}
-  if(now.f>2.8&&!sprayed&&!calm){sprayed=true;spray()}if(now.f<2.2)sprayed=false;
-  if(age<4){age+=dt;for(let i=0;i<N;i++){const v=vel[i];v.multiplyScalar(Math.exp(-dt*2.3));v.y+=dt*.12;pos[i*3]+=v.x*dt;pos[i*3+1]+=v.y*dt;pos[i*3+2]+=v.z*dt}pg.attributes.position.needsUpdate=true;mist.material.opacity=Math.max(0,.85*(1-age/3.4));head.position.y=age<.25?-.05:0}
+function draw(){
+  const b=box(),k=Math.round(f*PER),show=(s,a)=>{const im=near(film[s],k);if(im&&a>0){x.globalAlpha=a;x.drawImage(im,b.x,b.y,b.w,b.h)}};
+  x.globalAlpha=1;x.fillStyle=SCENTS[cur].bg;x.fillRect(0,0,W,H);
+  show(swap<1?old:cur,1);if(swap<1)show(cur,swap*swap*(3-2*swap));
+  x.globalAlpha=1;
+  if(age<3){const u=b.h*.42,nx=b.x+b.w*NOZ[0],ny=b.y+b.h*NOZ[1];for(const d of drops){const q=age-d.t;if(q<0)continue;const g=1-Math.exp(-q*2.6),r=u*(.006+d.s*.03+g*(.03+.1*d.s));x.globalAlpha=Math.max(0,(.16+.3*(1-d.s))*(1-q/2.6))*Math.min(1,q*12);const X=nx+d.u*g*u*.62,Y=ny+(d.v*g*.62+q*q*.03)*u;x.drawImage(dot,X-r,Y-r,r*2,r*2)}x.globalAlpha=1}
+  if(b.m){const c=SCENTS[cur].bg,g=x.createLinearGradient(0,H*.36,0,H*.6);g.addColorStop(0,c+'00');g.addColorStop(1,c);x.fillStyle=g;x.fillRect(0,H*.36,W,H*.65)}
 }
-
-/* 제품 카드 사진도 같은 3D로 촬영 */
-function shoot(){
-  renderer.setPixelRatio(1);renderer.setSize(640,800,false);cam.aspect=.8;cam.updateProjectionMatrix();drift.forEach(d=>d.visible=false);
-  for(const k in SCENTS){dress(k);scene.background.set(SCENTS[k].bg);liqM.color.set(SCENTS[k].liquid);liqM.emissive.copy(liqM.color);
-    bottle.position.set(0,-.7,0);bottle.scale.setScalar(1.45);bottle.rotation.set(.1,-.38,.03);cap.position.set(0,1.62,0);cap.rotation.set(0,0,0);shadow.position.set(0,-2.7,-.6);shadow.scale.setScalar(1.3);
-    renderer.render(scene,cam);const im=document.getElementById('img-'+k);im.src=canvas.toDataURL('image/jpeg',.9);im.hidden=false}
-  drift.forEach(d=>d.visible=true);dress(scent);bgT.set(SCENTS[scent].bg);liT.set(SCENTS[scent].liquid);scene.background.copy(bgT);liqM.color.copy(liT);size()}
-
-await Promise.race([Promise.all(['600 40px "Pretendard Variable"','400 40px "Pretendard Variable"'].map(f=>document.fonts.load(f,'실과홍시유자자두50ml'))),new Promise(r=>setTimeout(r,2500))]);
-shoot();
-const clock=new THREE.Clock();let T=0;
-const shop=document.getElementById('shop');
-function frame(){const dt=Math.min(clock.getDelta(),.05);T+=dt;if(shop.getBoundingClientRect().top>0){step(dt,T);renderer.render(scene,cam)}}
-renderer.setAnimationLoop(frame);
-window.__film=(n=1)=>{renderer.setAnimationLoop(null);for(let i=0;i<n;i++){T+=.05;step(.05,T)}renderer.render(scene,cam)};
+const says=secs.map(e=>e.firstElementChild);
+const fade=()=>says.forEach((e,i)=>{const r=secs[i].getBoundingClientRect(),t=-r.top/innerHeight;e.style.opacity=Math.max(0,Math.min(1,1.35-t*2.2))});addEventListener('scroll',fade,{passive:true});
+const prog=()=>Math.min(3,Math.max(0,scrollY/(secs[1].offsetTop||1)));
+function step(dt){T+=dt;f+=(prog()-f)*(first||calm?1:1-Math.exp(-dt*7));first=false;px+=(mx-px)*(calm?0:.05);py+=(my-py)*(calm?0:.05);if(swap<1){swap=Math.min(1,swap+dt*1.5);dirty=true}if(age<3){age+=dt;dirty=true}
+  if(f>2.9&&!sprayed&&!calm){sprayed=true;spray()}if(f<2.4)sprayed=false}
+size();let last=0,seen='';
+const tick=n=>{const dt=Math.min((n-last)/1000,.05);last=n;if(shop.getBoundingClientRect().top>0){step(dt);const key=f.toFixed(3)+px.toFixed(3)+py.toFixed(3);if(dirty||key!==seen){draw();seen=key;dirty=false}}if(!window.__stop)requestAnimationFrame(tick)};requestAnimationFrame(tick);
+window.__film=(n=1)=>{window.__stop=1;for(let i=0;i<n;i++)step(.05);draw()};
+/* 제목이 한 줄씩 올라오는 등장 */
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&(e.target.classList.add('in'),io.unobserve(e.target))),{threshold:.25});document.querySelectorAll('main h1,main h2,footer h2').forEach(h=>{h.innerHTML=h.innerHTML.split(/<br>/).map((t,i)=>`<span class="ln"><span style="--d:${i*.09}s">${t}</span></span>`).join('');io.observe(h)});
+}
 </script>
 </body>
 </html>
