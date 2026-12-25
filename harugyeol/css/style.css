@@ -184,7 +184,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px 60px;flex-wrap:
   #top.open nav{visibility:visible;opacity:1;height:100vh;height:100dvh}nav .btn{margin-top:18px;min-height:58px;font-size:18px}
   .pan .say{top:calc(92px + env(safe-area-inset-top))}
   .say h1{font-size:clamp(42px,13vw,64px)}.pan .say h2,.pan .say.side h2{font-size:clamp(32px,9vw,46px)}.say p{margin-top:12px;max-width:19em}
-  .tally{bottom:calc(24px + env(safe-area-inset-bottom))}.switch{bottom:calc(20px + env(safe-area-inset-bottom))}
+  .tally{right:70px;bottom:calc(24px + env(safe-area-inset-bottom))}.switch{bottom:calc(20px + env(safe-area-inset-bottom))}
   .hang{display:flex;flex-direction:column}.hang a{margin-top:0!important}.hang a:nth-child(2){width:78%;align-self:flex-end}.hang a:nth-child(3){width:78%}
   .shelf span{font-size:15px;line-height:1.35}
   .meet,.prof,.rules,.work,.work.flip{grid-template-columns:1fr}.meet>div{padding-bottom:10px}.work.flip .view{order:0}.meet img{width:86%}

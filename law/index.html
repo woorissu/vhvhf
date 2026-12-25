@@ -156,5 +156,6 @@ window.__film=(n=1)=>{window.__stop=1;for(let i=0;i<n;i++)step(.05);draw()};
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&(e.target.classList.add('in'),io.unobserve(e.target))),{threshold:.25});document.querySelectorAll('h1,h2,.up').forEach(h=>{if(h.matches('h1,h2'))h.innerHTML=h.innerHTML.split(/<br>/).map((t,i)=>`<span class="ln"><span style="--d:${i*.09}s">${t}</span></span>`).join('');io.observe(h)});
 }
 </script>
+<script src="../common/updown.js"></script>
 </body>
 </html>

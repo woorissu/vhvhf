@@ -52,13 +52,12 @@ const SITES=[
  ['cheotseon','모델 아카데미','연습실에서 걸어오던 모델이 런웨이 조명 아래서 옷이 바뀌고, 카메라 플래시가 터집니다. 수강생 프로필과 오디션 신청폼까지 있습니다.','#e8533a','#14161f'],
  ['law','법률','흩어진 서류 168장이 날짜순으로 서고, 한 더미로 모여 도장이 찍힙니다.','#d3dbe1','#2b323a'],
  ['interior','인테리어 2','같은 방의 공사 전과 후를 손으로 밀어 비교하고, 침실 색을 직접 칠해 봅니다.','#e8d0c4','#40332e'],
- ['model','모델','커다란 글자 사이로 모델이 걸어 나오고, 마음에 드는 사람을 후보에 담습니다.','#e9d3d6','#0c0c0d'],
  ['byeotjari','건축','스크롤하면 땅부터 지붕까지 집이 지어지고, 아침에서 밤으로 바뀝니다.','#c9d9dc','#251a2e'],
- ['silgwa','제품','향을 고르면 향수병과 촬영 세트가 통째로 그 열매 색으로 바뀝니다.','#ecc7ae','#43302a'],
  ['hangadak','음식점','마우스를 올리면 젓가락이 국수를 들어 올리고, 면 한 가닥이 페이지 끝까지 이어집니다.','#c3cfe0','#2b323a']];
 document.getElementById('nav').innerHTML=SITES.map(([k,n])=>`<a href="#${k}">${n}</a>`).join('');
 document.getElementById('list').innerHTML=SITES.map(([k,n,d,c,t],i)=>`<a id="${k}" href="${k}/" style="--c:${c};--t:${t}"><video src="preview/${k}.mp4" poster="preview/${k}.jpg" muted loop playsinline preload="${i?'none':'auto'}" aria-hidden="true"></video><div><h2>${n}</h2><p>${d}</p><b>샘플 열기</b></div></a>`).join('');
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()),{rootMargin:'120px'});document.querySelectorAll('video').forEach(v=>io.observe(v))}
 </script>
+<script src="common/updown.js" data-stops="#list > a"></script>
 </body>
 </html>

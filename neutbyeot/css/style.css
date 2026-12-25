@@ -158,9 +158,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px 60px;flex-wrap:
   #burger{display:block;order:3;margin:-6px -12px -6px -8px}#top{gap:14px}
   nav{position:fixed;inset:0;z-index:-1;flex-direction:column;justify-content:center;align-items:flex-start;gap:8px;padding:0 var(--pad);background:var(--sand);font-size:36px;letter-spacing:-.05em;line-height:1.4;visibility:hidden;opacity:0;transition:opacity .4s,visibility .4s}
   #top.open{background:none}#top.open nav{visibility:visible;opacity:1;height:100vh;height:100dvh}
-  .say,.say.left,.say.right{left:var(--pad);right:var(--pad);margin:0;top:clamp(84px,12svh,120px)}.say h1{font-size:min(11.6vw,6.6svh)}.say h2{font-size:min(10.6vw,6svh)}.say p{margin-top:12px;max-width:20em}.say .go{margin-top:18px}#clock{bottom:24px}
+  .say,.say.left,.say.right{left:var(--pad);right:var(--pad);margin:0;top:clamp(84px,12svh,120px)}.say h1{font-size:min(11.6vw,6.6svh)}.say h2{font-size:min(10.6vw,6svh)}.say p{margin-top:12px;max-width:20em}.say .go{margin-top:18px}#clock{bottom:24px;right:70px}
   #scents{height:max(100svh,740px)}.hd2{flex-direction:column;gap:6px;padding-top:80px}.hd2 p{margin:0;max-width:none}.hours{top:34%}.hours b{font-size:31vw}
-  .trio{bottom:250px}.trio button{width:min(44vw,24svh)}.info{flex-direction:column;align-items:flex-start;gap:8px;min-height:158px;padding-block:12px 24px}.info .go{gap:18px}.info .btn{min-height:50px;padding:0 26px}#scents>.win{left:4%;height:72%}
+  .trio{bottom:250px}.trio button{width:min(44vw,24svh)}.info{flex-direction:column;align-items:flex-start;gap:8px;min-height:158px;padding-block:12px 24px}.info .btn{min-height:50px;padding:0 24px}.info .go{gap:14px}.info .more::after{display:none}#scents>.win{left:4%;height:72%}
   .step>img:nth-child(1){left:-17vw;top:8svh;width:66vw}.step>img:nth-child(2){right:-12vw;bottom:7svh;width:62vw}.step h2{font-size:17vw}.step>div{padding:0 var(--pad)}
   #mood,#engrave{grid-template-columns:1fr}#mood .ph{order:0;height:124vw;min-height:0;-webkit-mask:linear-gradient(#000 78%,#0000);mask:linear-gradient(#000 78%,#0000)}.txt,#engrave .txt{padding:40px var(--pad) 90px}
   .glassy{height:112vw;min-height:0}.glassy .bt{width:78vw;top:-36%}
