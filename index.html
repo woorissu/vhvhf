@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>업종별 홈페이지 샘플</title>
+<meta name="description" content="법률, 인테리어, 모델, 건축, 제품, 음식점까지. 3D와 모션으로 만든 업종별 홈페이지 샘플입니다.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="업종별 홈페이지 샘플">
+<meta property="og:description" content="3D와 모션으로 만든 업종별 홈페이지를 직접 움직여 보세요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:#fff;color:#111;font:400 18px/1.65 "IBM Plex Sans KR",sans-serif;word-break:keep-all}
+h1,h2{font-weight:700;letter-spacing:-.055em;line-height:1.14;margin:0;text-wrap:balance}
+p{margin:0}a{color:inherit;text-decoration:none}
+:focus-visible{outline:4px solid currentColor;outline-offset:-10px}
+header{padding:clamp(40px,6vw,88px) clamp(20px,4vw,60px) clamp(24px,3vw,44px);display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px 48px;align-items:end}
+h1{font-size:clamp(42px,7vw,112px)}
+nav{position:sticky;top:0;z-index:2;background:#fff;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:6px clamp(12px,calc(4vw - 8px),52px)}
+nav a{flex:none;min-height:46px;display:flex;align-items:center;padding:0 14px;font-weight:500;border-radius:8px}
+nav a:hover{background:#eee}nav a:focus-visible{outline-offset:-4px;outline-width:3px}
+main a{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);background:var(--c);color:var(--t);overflow:hidden}
+main a:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.75fr)}
+main a:nth-child(even) video{order:2}
+video{width:100%;height:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:var(--c)}
+main div{display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(24px,3.4vw,56px)}
+h2{font-size:clamp(40px,5.6vw,92px)}
+main p{margin-top:14px;max-width:22em}
+main b{margin-top:clamp(20px,2.4vw,36px);font-weight:700;display:flex;align-items:center;gap:12px}
+main b::after{content:"";width:44px;height:16px;background:currentColor;clip-path:polygon(0 42%,72% 42%,72% 0,100% 50%,72% 100%,72% 58%,0 58%);transition:transform .4s cubic-bezier(.2,.9,.3,1.4)}
+main a:hover b::after{transform:translateX(16px)}
+footer{padding:clamp(40px,5vw,72px) clamp(20px,4vw,60px);font-size:15px}
+@media(max-width:760px){body{font-size:16px}header,main a,main a:nth-child(even){grid-template-columns:minmax(0,1fr)}main a:nth-child(even) video{order:0}main div{padding:22px 20px 40px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><h1>업종마다 다르게<br>움직이는 홈페이지</h1><p>영상을 누르면 실제 샘플이 열립니다. 스크롤하고, 끌고, 눌러 보세요.</p></header>
+<nav id="nav" aria-label="업종"></nav>
+<main id="list"></main>
+<footer>모든 샘플은 가상의 브랜드와 인물로 만들었습니다.</footer>
+<script>
+/* 샘플을 추가하려면 한 줄만 더 쓰면 됨: 폴더, 업종, 설명, 배경색, 글자색 */
+const SITES=[
+ ['law','법률','흩어진 서류 168장이 날짜순으로 서고, 한 더미로 모여 도장이 찍힙니다.','#14161b','#fff'],
+ ['interior','인테리어','같은 방의 공사 전과 후를 손으로 밀어 비교하고, 침실 색을 직접 칠해 봅니다.','#e2917d','#34130f'],
+ ['model','모델','커다란 글자 사이로 모델이 걸어 나오고, 마음에 드는 사람을 후보에 담습니다.','#ffb9c6','#0c0c0d'],
+ ['byeotjari','건축','스크롤하면 땅부터 지붕까지 집이 지어지고, 아침에서 밤으로 바뀝니다.','#8fd3e4','#251a2e'],
+ ['silgwa','제품','향을 고르면 향수병과 화면 전체가 그 열매 색으로 물듭니다.','#e9572b','#2b0b03'],
+ ['hangadak','음식점','젓가락을 따라 국수가 출렁이고, 면 한 가닥이 페이지 끝까지 이어집니다.','#1b3fc4','#fff']];
+document.getElementById('nav').innerHTML=SITES.map(([k,n])=>`<a href="#${k}">${n}</a>`).join('');
+document.getElementById('list').innerHTML=SITES.map(([k,n,d,c,t],i)=>`<a id="${k}" href="${k}/" style="--c:${c};--t:${t}"><video src="preview/${k}.mp4" poster="preview/${k}.jpg" muted loop playsinline preload="${i?'none':'auto'}" aria-hidden="true"></video><div><h2>${n}</h2><p>${d}</p><b>샘플 열기</b></div></a>`).join('');
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()),{rootMargin:'120px'});document.querySelectorAll('video').forEach(v=>io.observe(v))}
+</script>
+</body>
+</html>

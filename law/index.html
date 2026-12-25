@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>법률사무소 가지런</title>
+<meta name="claude:search" content="A fictional Korean law office homepage. A storm of 3D paper sheets sorts itself into a timeline, a wall of evidence and finally one neat stack stamped with a red seal as you scroll. Ink black, paper white and seal red. Law firm website, attorney landing page, 3D motion sample.">
+<meta name="description" content="흩어진 이야기를 가지런히 정리하는 법률사무소. 3D 모션 홈페이지 샘플입니다.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{--ink:#14161b;--paper:#fff;--seal:#dc2a1c;--fog:#b9bdc7}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--ink);color:#fff;font:400 17px/1.75 "Noto Sans KR",sans-serif;word-break:keep-all;overflow-x:clip}
+h1,h2,h3{font-family:"Nanum Myeongjo",serif;font-weight:800;line-height:1.24;letter-spacing:-.045em;margin:0;text-wrap:balance}
+p{margin:0}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--seal);outline-offset:4px}
+.show{position:relative}
+.sky{position:sticky;top:0;height:100vh;height:100lvh;margin-bottom:-100vh;margin-bottom:-100lvh}
+canvas{width:100%;height:100%;display:block}
+nav{position:absolute;z-index:3;inset:0 0 auto;display:flex;align-items:center;gap:clamp(16px,3vw,40px);padding:18px clamp(20px,5vw,72px)}
+nav a{text-decoration:none;min-height:44px;display:flex;align-items:center}
+nav a:first-child{font:800 24px/1 "Nanum Myeongjo",serif;letter-spacing:-.05em;margin-right:auto}
+nav a:last-child{background:var(--seal);padding:0 20px;border-radius:4px;font-weight:700}
+.step{position:relative;z-index:2;min-height:135vh;padding:0 clamp(20px,5vw,72px);pointer-events:none}
+.step>div{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;max-width:440px}
+.step a{pointer-events:auto}
+.step h2{font-size:clamp(34px,4.6vw,64px)}
+.step p{margin-top:20px;color:#dfe1e6}
+.hero{min-height:100vh}.step:last-child{min-height:210vh}
+.hero>div{max-width:760px}
+.hero h1{font-size:clamp(46px,8.2vw,124px);line-height:1.12;letter-spacing:-.07em}
+.hero p{max-width:25em;font-size:18px;color:#fff}
+.btn{display:inline-flex;align-items:center;align-self:flex-start;min-height:54px;padding:0 28px;margin-top:32px;border:0;border-radius:4px;background:var(--seal);color:#fff;font-weight:700;text-decoration:none;transition:transform .25s,background .25s}
+.btn:hover{transform:translateY(-3px);background:#f03a2a}
+.band{position:relative;z-index:4;padding:clamp(76px,10vw,150px) clamp(20px,5vw,72px)}
+.band h2{font-size:clamp(36px,5.2vw,74px)}
+.area{background:#fff;color:var(--ink)}
+.area ul{list-style:none;margin:clamp(32px,5vw,64px) 0 0;padding:0;border-top:2px solid var(--ink)}
+.area li{border-bottom:1px solid #14161b33;position:relative;overflow:hidden}
+.area li::before{content:"";position:absolute;inset:0;background:var(--ink);transform:translateY(101%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.area button{position:relative;width:100%;border:0;background:none;text-align:left;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) 40px;gap:24px;align-items:center;padding:24px 0;min-height:44px;transition:padding .45s cubic-bezier(.2,.8,.2,1),color .3s}
+.area h3{font-size:clamp(27px,3.4vw,48px)}
+.area i{font:400 34px/1 "Nanum Myeongjo",serif;justify-self:end;transition:transform .4s}
+.area div{position:relative;display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1),color .3s}
+.area div>p{overflow:hidden;padding:0 28px;max-width:44em}
+.area li.on div{grid-template-rows:1fr}
+.area li.on div>p::after{content:"";display:block;height:28px}
+.area li.on i{transform:rotate(45deg)}
+.area li.on::before{transform:none}
+.area li.on,.area li.on button{color:#fff}.area li.on button{padding-left:28px;padding-right:28px}
+@media(hover:hover){.area li:hover::before{transform:none}.area li:hover button{color:#fff;padding-left:28px;padding-right:28px}}
+.fee{background:var(--seal);color:#fff}
+.fee ol{list-style:none;margin:clamp(36px,5vw,64px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.fee li{background:#fff;color:var(--ink);padding:26px 24px 30px;min-height:250px;display:flex;flex-direction:column;transform-origin:50% 100%;transform:rotate(var(--r));transition:transform .5s cubic-bezier(.2,.9,.3,1.3)}
+.fee ol:hover li{transform:none}
+.fee h3{font-size:30px}.fee li p{margin-top:12px}.fee b{margin-top:auto;padding-top:20px;color:#b51d11}
+.book{padding-bottom:30px}
+.book>div{display:grid;grid-template-columns:1fr 1.1fr;gap:40px clamp(32px,7vw,110px);align-items:start}
+.book .btn{margin-top:24px}
+.book fieldset{border:0;margin:0 0 24px;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.book legend{font-weight:700;padding:0 0 12px}
+.book label{cursor:pointer;position:relative}
+.book input{position:absolute;opacity:0;inset:0}
+.book label span{display:flex;align-items:center;min-height:48px;padding:0 20px;border-radius:4px;background:#2a2d36;transition:background .2s,color .2s}
+.book label:hover span{background:#3c404c}
+.book :checked+span{background:#fff;color:var(--ink);font-weight:700}
+.book :focus-visible+span{outline:3px solid var(--seal);outline-offset:3px}
+.book dl{display:grid;grid-template-columns:auto 1fr;gap:8px 24px;margin:28px 0 0;color:#dfe1e6}.book dt{font-weight:700;color:#fff}.book dd{margin:0}
+.book small{display:block;font-size:14px;color:var(--fog);margin-top:clamp(60px,8vw,120px)}
+@media(max-width:760px){
+ body{font-size:16px}
+ nav a:not(:first-child):not(:last-child){display:none}
+ .step>div{justify-content:flex-end;padding-bottom:36px;max-width:none}
+ .step p{margin-top:12px}.btn{margin-top:20px}
+ .area button{grid-template-columns:minmax(0,1fr) 30px;gap:4px 12px}.area button span{grid-row:2;grid-column:1/-1}.area i{grid-row:1;grid-column:2}
+ .fee ol{grid-template-columns:minmax(0,1fr)}.fee li{min-height:0;transform:none}
+ .book>div{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js"}}</script>
+</head>
+<body>
+<div class="show" id="show">
+  <nav aria-label="주 메뉴"><a href="#show">법률사무소 가지런</a><a href="#area">상담 분야</a><a href="#fee">진행과 비용</a><a href="#book">상담 예약</a></nav>
+  <div class="sky"><canvas id="stage" aria-hidden="true"></canvas></div>
+  <section class="step hero" data-step><div><h1>흩어진 일을<br>가지런히</h1><p>어디서부터 말해야 할지 몰라도 괜찮습니다. 가진 서류를 그대로 들고 오세요. 정리는 저희가 합니다.</p><a class="btn" href="#book">상담 시간 고르기</a></div></section>
+  <section class="step" data-step><div><h2>먼저, 시간 순서로<br>세웁니다</h2><p>문자 한 통, 계약서 한 장까지 날짜대로 놓으면 언제 무엇이 어긋났는지 보입니다.</p></div></section>
+  <section class="step" data-step><div><h2>주장과 증거를<br>짝지어 봅니다</h2><p>할 말마다 뒷받침할 자료를 붙입니다. 비어 있는 자리는 무엇을 더 찾아야 할지 알려 줍니다.</p></div></section>
+  <section class="step" data-step><div><h2>끝으로, 도장을<br>찍습니다</h2><p>할 수 있는 일과 어려운 일, 드는 비용까지 한 장에 적어 드립니다. 맡길지는 그걸 보고 정하세요.</p></div></section>
+</div>
+<section class="band area" id="area"><h2>이런 일을 맡습니다</h2><ul id="areas"></ul></section>
+<section class="band fee" id="fee"><h2>다음에 무엇을 할지<br>늘 알 수 있게</h2><ol id="flow"></ol></section>
+<footer class="band book" id="book"><div><div><h2>30분이면<br>윤곽이 잡힙니다</h2><dl><dt>전화</dt><dd>02-000-0000</dd><dt>오시는 곳</dt><dd>가람시 정돈로 7, 3층</dd><dt>준비물</dt><dd>신분증과 가지고 있는 서류 전부</dd></dl></div>
+  <form id="form"><fieldset id="days"><legend>요일</legend></fieldset><fieldset id="times"><legend>시간</legend></fieldset><p id="say" aria-live="polite"></p><button class="btn">이 시간으로 예약하기</button></form></div>
+  <small>법률사무소 가지런은 포트폴리오용 가상 브랜드입니다. 실제 법률 상담이나 예약은 이루어지지 않습니다.</small></footer>
+
+<script>
+{
+/* ── 내용 데이터 ── */
+const AREAS=[['이혼과 가족','재산을 나누고 아이의 일상을 지키는 일','재산분할, 양육권과 양육비, 위자료를 다룹니다. 협의로 끝낼 수 있는지부터 살피고, 소송은 그다음에 이야기합니다.'],
+ ['상속과 유언','남긴 뜻을 다툼 없이 잇는 일','유언장 작성, 상속재산 분할, 유류분, 한정승인을 돕습니다. 기한이 있는 절차가 많아 날짜부터 확인합니다.'],
+ ['집과 땅','보증금, 매매, 공사 문제','전세 보증금 반환, 매매 계약 해제, 공사 하자와 대금 분쟁을 맡습니다. 계약서와 등기부를 함께 읽어 드립니다.'],
+ ['형사','조사받기 전부터 함께하는 일','경찰 조사 동행, 고소장 작성, 합의와 재판 변호를 합니다. 첫 조사 전에 오시는 것이 가장 좋습니다.'],
+ ['회사와 계약','사장님의 일을 덜어 주는 일','계약서 검토, 근로 문제, 미수금 회수를 돕습니다. 작은 가게의 한 장짜리 계약서도 꼼꼼히 봅니다.']];
+const FLOW=[['상담','서류를 함께 펼쳐 놓고 이야기를 듣습니다.','30분'],['검토','가능한 길과 위험을 한 장으로 적어 드립니다.','사흘 안'],['계약','비용과 범위를 글로 정한 뒤에 시작합니다.','추가 비용은 미리 알림'],['진행','새 소식이 없어도 2주마다 상황을 알려 드립니다.','끝날 때까지']];
+const $=s=>document.querySelector(s);
+$('#areas').innerHTML=AREAS.map(([a,b,c],i)=>`<li><button type="button" aria-expanded="false" id="a${i}"><h3>${a}</h3><span>${b}</span><i aria-hidden="true">+</i></button><div><p>${c}</p></div></li>`).join('');
+const toggle=li=>{for(const x of document.querySelectorAll('.area li')){const on=x===li&&!x.classList.contains('on');x.classList.toggle('on',on);x.querySelector('button').setAttribute('aria-expanded',on)}};
+$('#areas').addEventListener('click',e=>{const b=e.target.closest('button');if(b)toggle(b.parentNode)});toggle($('#areas li'));
+$('#flow').innerHTML=FLOW.map(([a,b,c],i)=>`<li style="--r:${[-3,1.6,-1.4,2.6][i]}deg"><h3>${a}</h3><p>${b}</p><b>${c}</b></li>`).join('');
+const radio=(id,n,list)=>$(id).insertAdjacentHTML('beforeend',list.map((t,i)=>`<label><input type="radio" name="${n}" id="${n}${i}" value="${t}" ${i===1?'checked':''}><span>${t}</span></label>`).join(''));
+radio('#days','day',['월요일','화요일','수요일','목요일','금요일']);radio('#times','time',['오전 10시','오전 11시','오후 2시','오후 4시','저녁 7시']);
+const f=$('#form'),say=()=>$('#say').textContent=`${f.day.value} ${f.time.value}에 만나요.`;f.addEventListener('change',say);say();
+f.addEventListener('submit',e=>{e.preventDefault();$('#say').textContent=`${f.day.value} ${f.time.value}를 골랐습니다. 샘플 화면이라 실제로 예약되지는 않아요.`});
+}
+</script>
+<script type="module">
+import * as THREE from 'three';
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,canvas=document.getElementById('stage'),show=document.getElementById('show');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(28,1,.1,80);
+scene.add(new THREE.HemisphereLight('#fff','#5b606e',1.5));
+const sun=new THREE.DirectionalLight('#fff',2.6);sun.position.set(-5,10,7);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-9,right:9,top:9,bottom:-9,near:1,far:32});sun.shadow.bias=-.0006;sun.shadow.normalBias=.02;scene.add(sun);
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+
+/* ── 서류 그림 3종: 계약서, 문자 기록, 도면 ── */
+function doc(kind){const c=document.createElement('canvas');c.width=512;c.height=724;const x=c.getContext('2d');x.fillStyle='#fffefb';x.fillRect(0,0,512,724);x.fillStyle='#23262e';
+  if(kind===0){x.font='800 46px "Nanum Myeongjo",serif';x.textAlign='center';x.fillText('계 약 서',256,100);for(let i=0;i<17;i++){x.globalAlpha=.55;x.fillRect(56,160+i*26,i%5===4?210:400-(i*37%60),7)}x.globalAlpha=1;x.fillRect(56,640,150,4);x.strokeStyle='#dc2a1c';x.lineWidth=6;x.beginPath();x.arc(420,632,32,0,7);x.stroke()}
+  if(kind===1){x.fillRect(0,0,512,60);for(let i=0;i<8;i++){const w=170+i*53%150,r=i%3===1;x.fillStyle=r?'#ffd9d4':'#e6e8ee';x.beginPath();x.roundRect(r?472-w:40,96+i*76,w,54,20);x.fill();x.fillStyle='#23262e';x.globalAlpha=.5;x.fillRect((r?472-w:40)+22,118+i*76,w-60,8);x.globalAlpha=1}}
+  if(kind===2){x.font='800 40px "Nanum Myeongjo",serif';x.fillText('내용증명',56,96);x.fillStyle='#dc2a1c';x.fillRect(56,120,400,5);x.fillStyle='#23262e';for(let i=0;i<6;i++){x.globalAlpha=.55;x.fillRect(56,160+i*28,400-(i*53%90),7)}x.globalAlpha=1;x.strokeStyle='#23262e';x.lineWidth=3;for(let i=0;i<6;i++)x.strokeRect(56,360+i*46,i%2?130:400,46)}
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t}
+await Promise.race([Promise.all([document.fonts.load('800 40px "Nanum Myeongjo"','계약서내용증명가지런')]),new Promise(r=>setTimeout(r,2500))]);
+const PW=1.05,PH=1.485,N=168,geo=new THREE.PlaneGeometry(PW,PH,8,10);{const p=geo.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i);p.setZ(i,.09*x*x+.035*Math.sin(y*2.2+x))}geo.computeVertexNormals()}
+const flat=new THREE.PlaneGeometry(PW,PH,1,1);
+/* 휘어진 종이와 평평한 종이를 셰이더에서 섞음 */
+const uFlat={value:0};
+const sheets=[0,1,2].map(k=>{const m=new THREE.MeshStandardMaterial({map:doc(k),roughness:.85,side:THREE.DoubleSide});m.onBeforeCompile=s=>{s.uniforms.uFlat=uFlat;s.vertexShader='uniform float uFlat;\n'+s.vertexShader.replace('#include <begin_vertex>','vec3 transformed=vec3(position.xy,position.z*(1.-uFlat));')};
+  const im=new THREE.InstancedMesh(geo,m,N/3);im.castShadow=im.receiveShadow=true;im.frustumCulled=false;scene.add(im);return im});
+
+/* ── 대형 4가지 ── */
+const E=new THREE.Euler(),Q=(x,y,z,o='XYZ')=>new THREE.Quaternion().setFromEuler(E.set(x,y,z,o)),V=(x,y,z)=>new THREE.Vector3(x,y,z);
+const items=Array.from({length:N},(_,i)=>{
+  const a=rnd()*6.283,r=2.2+Math.pow(rnd(),.7)*6.5,h=(rnd()-.5)*9;
+  const it={i,a,r,h,sp:.4+rnd()*.6,ph:rnd()*6.28,tilt:[rnd()*6.28,rnd()*6.28,rnd()*6.28],delay:rnd()};
+  /* 시간 순서: 완만한 S자로 선 서류들 */
+  const t=i/(N-1),z=5-t*20;it.line=[V(1.9+Math.sin(t*5.2)*2.1,-.75+Math.sin(t*9)*.04,z),Q(0,-.42+Math.cos(t*5.2)*.45,0)];
+  /* 증거 벽: 좌우 두 무리 */
+  const col=i%14,row=i/14|0,gap=col>6?.75:0,hole=(i*7919%31)===3;it.wall=[V((col-6.5)*1.16*.62+gap*.8+.0,(row-5.5)*1.62*.62+.0,hole?-30:Math.sin(i*3.1)*.05-(col>6?0:.0)),Q(0,0,0)];it.wallS=hole?.001:.6;
+  /* 한 더미 */
+  it.pile=[V((rnd()-.5)*.05,-1.35+i*.0125,(rnd()-.5)*.05),Q(-Math.PI/2,0,(rnd()-.5)*.05)];return it});
+items.forEach((it,i)=>{it.pile[0].y=-1.35+i*.0125});
+
+/* 받침대, 도장, 인영 */
+const red=new THREE.MeshStandardMaterial({color:'#dc2a1c',roughness:.35}),desk=new THREE.Group();
+const slab=new THREE.Mesh(new THREE.CylinderGeometry(1.75,1.75,.22,96),new THREE.MeshStandardMaterial({color:'#343842',roughness:.7}));slab.position.y=-1.48;slab.receiveShadow=slab.castShadow=true;desk.add(slab);scene.add(desk);
+const stamp=new THREE.Group();{const g=new THREE.LatheGeometry([[0,0],[.3,0],[.31,.04],[.31,.34],[.27,.44],[.17,.6],[.14,.86],[.18,1.06],[.25,1.24],[.24,1.42],[.14,1.55],[0,1.58]].map(p=>new THREE.Vector2(...p)),64);const m=new THREE.Mesh(g,red);m.castShadow=true;stamp.add(m)}scene.add(stamp);
+const sc=document.createElement('canvas');sc.width=sc.height=512;{const x=sc.getContext('2d');x.strokeStyle=x.fillStyle='#dc2a1c';x.lineWidth=26;x.beginPath();x.arc(256,256,228,0,7);x.stroke();x.font='800 172px "Nanum Myeongjo",serif';x.textAlign='center';x.textBaseline='middle';x.fillText('가',256,146);x.fillText('지런',256,322);
+  x.globalCompositeOperation='destination-out';for(let i=0;i<260;i++){x.globalAlpha=.7;x.beginPath();x.arc(rnd()*512,rnd()*512,rnd()*3.4,0,7);x.fill()}}
+const st=new THREE.CanvasTexture(sc);st.colorSpace=THREE.SRGBColorSpace;st.anisotropy=8;const seal=new THREE.Mesh(new THREE.PlaneGeometry(.62,.62),new THREE.MeshBasicMaterial({map:st,transparent:true,polygonOffset:true,polygonOffsetFactor:-4}));seal.rotation.x=-Math.PI/2;seal.rotation.z=.14;const topY=-1.35+N*.0125;seal.position.set(.17,topY+.012,.36);scene.add(seal);
+
+const steps=[...document.querySelectorAll('[data-step]')],smooth=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)},mix=(a,b,t)=>a+(b-a)*t;
+/* 카메라: 위치, 시선, 화면 이동 */
+const POSE=[{p:[0,.4,15],l:[0,0,0],x:.2},{p:[-1.2,1.7,11.2],l:[2,-.35,-2],x:.2},{p:[-2.2,.3,21.5],l:[.4,0,0],x:.26},{p:[-1.5,3.5,8.2],l:[0,-.1,0],x:.2}];
+let W=1,H=1,f=0,first=true,mx=0,my=0,cx=0,cy=0,hit=0;
+function size(){W=canvas.clientWidth;H=canvas.clientHeight;renderer.setPixelRatio(Math.min(devicePixelRatio,W<760?1.6:2));renderer.setSize(W,H,false);cam.aspect=W/H}
+addEventListener('resize',size);addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1},{passive:true});
+function prog(){let r=0;for(let i=0;i<steps.length;i++){const a=steps[i].offsetTop,n=steps[i+1]?.offsetTop??a+steps[i].offsetHeight-innerHeight*1.0;if(scrollY>=a)r=i+Math.min(1,(scrollY-a)/(n-a))}return Math.min(r,4)}
+const m4=new THREE.Matrix4(),p=new THREE.Vector3(),q=new THREE.Quaternion(),s=new THREE.Vector3(),pa=new THREE.Vector3(),qa=new THREE.Quaternion();
+function step(dt,T){
+  const t=prog();f+=(t-f)*(first||calm?1:1-Math.exp(-dt*5.5));first=false;const mob=W<760;
+  cx+=(mx-cx)*.05;cy+=(my-cy)*.05;
+  const stage=i=>smooth(i+.3,i+1,f);
+  const g1=stage(0),g2=stage(1),g3=stage(2);uFlat.value=g3;
+  for(const it of items){
+    const e=(g,w=.55)=>smooth(it.delay*w,it.delay*w+1-w,g),a=it.a+(calm?0:T*.045*it.sp);
+    /* 흩어진 상태: 넓게 떠도는 회오리 */
+    pa.set(Math.cos(a)*it.r*(mob?.8:.5)+(mob?0:1.5),(mob?it.h*.62+1.5:it.h)+(calm?0:Math.sin(T*.5+it.ph)*.25),Math.sin(a)*it.r*.62-3);
+    qa.setFromEuler(E.set(it.tilt[0]+(calm?0:T*.16*it.sp),it.tilt[1]+(calm?0:T*.11),it.tilt[2]));let sc=1;
+    p.copy(pa);q.copy(qa);
+    let k=e(g1);if(k>0){p.lerp(it.line[0],k);q.slerp(it.line[1],k)}
+    k=e(g2);if(k>0){p.lerp(it.wall[0],k);p.z+=Math.sin(k*Math.PI)*2;q.slerp(it.wall[1],k);sc=mix(sc,it.wallS,k)}
+    const d=it.i/N*.6;k=smooth(d,d+.4,g3);if(k>0){const l=Math.sin(k*Math.PI);p.lerp(it.pile[0],k);p.y+=l*1.6;q.slerp(it.pile[1],k);sc=mix(sc,1,k)}
+    m4.compose(p,q,s.setScalar(sc));sheets[it.i%3].setMatrixAt(it.i/3|0,m4)}
+  for(const m of sheets)m.instanceMatrix.needsUpdate=true;
+  desk.visible=g3>.02;desk.scale.setScalar(Math.max(.001,smooth(0,.35,g3)));
+  /* 도장: 내려찍고 들어 올림 */
+  const u=smooth(3.12,3.32,f),v=smooth(3.42,3.7,f);stamp.visible=g3>.6;const high=1.7*(1-u*u);stamp.position.set(.17+v*1.15,topY+.02+high+v*1.0,.36-v*.25);stamp.rotation.z=-v*.5+(1-u)*.12;seal.visible=f>3.33;
+  if(u>=.999&&!hit&&!calm)hit=1;if(u<.5)hit=0;const shake=hit>0&&hit<1.6?Math.sin(hit*40)*.035*(1.6-hit):0;if(hit)hit+=dt*2.2;
+  const i=Math.min(3,Math.floor(f)),n=Math.min(3,i+1),k=smooth(.3,1,f-i),A=POSE[i],B=POSE[n],far=mob?1.35+.3*Math.max(0,1-Math.abs(f-2)):Math.max(1,1.5/cam.aspect);
+  cam.position.set(...[0,1,2].map(j=>mix(A.p[j],B.p[j],k)));p.set(...[0,1,2].map(j=>mix(A.l[j],B.l[j],k)));cam.position.sub(p).multiplyScalar(far).add(p);
+  if(!calm){cam.position.x+=cx*.5;cam.position.y-=cy*.35}cam.position.y+=shake;cam.lookAt(p);
+  cam.setViewOffset(W,H,mob?0:-mix(A.x,B.x,k)*W,mob?H*.16:0,W,H);
+}
+size();const clock=new THREE.Clock();let T=20;
+renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05);T+=dt;if(show.getBoundingClientRect().bottom>0){step(dt,T);renderer.render(scene,cam)}});
+window.__film=(n=1)=>{renderer.setAnimationLoop(null);for(let i=0;i<n;i++){T+=.05;step(.05,T)}renderer.render(scene,cam)};
+</script>
+</body>
+</html>

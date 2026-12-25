@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>방결 인테리어</title>
+<meta name="claude:search" content="A fictional Korean interior design studio homepage with 3D rooms. Drag a divider to compare a bare concrete room with the finished one, scroll to travel sideways through a clay living room, a butter kitchen and a blue bedroom, then repaint the bedroom and pick the scope of work. Before and after slider, interior remodeling website sample.">
+<meta name="description" content="공사 전과 후를 직접 밀어 보는 인테리어 스튜디오. 3D 홈페이지 샘플입니다.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap">
+<style>
+:root{--ink:#34130f;--deep:#4a1a15;--clay:#e2917d;--butter:#f1c766}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--clay);color:var(--ink);font:400 18px/1.75 "Gowun Dodum",sans-serif;word-break:keep-all;overflow-x:clip}
+h1,h2,h3{font-family:"Gowun Batang",serif;font-weight:700;line-height:1.22;letter-spacing:-.06em;margin:0;text-wrap:balance}
+p{margin:0}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.show{position:relative}
+.sky{position:sticky;top:0;height:100vh;height:100lvh;margin-bottom:-100vh;margin-bottom:-100lvh;overflow:hidden}
+canvas{width:100%;height:100%;display:block;touch-action:pan-y}
+#cut{position:absolute;top:0;bottom:0;left:var(--cut,50%);width:56px;margin-left:-28px;border:0;padding:0;background:linear-gradient(#fff,#fff) center/3px 100% no-repeat;cursor:ew-resize;touch-action:none;transition:opacity .3s}
+#cut::after{content:"";position:absolute;left:0;top:62%;width:56px;height:56px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56' fill='none' stroke='%2334130f' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m21 20-8 8 8 8M35 20l8 8-8 8'/%3E%3C/svg%3E")}
+.tag{position:absolute;top:calc(62% + 13px);left:var(--cut,50%);background:#fff;border-radius:99px;padding:0 16px;font-size:15px;line-height:30px;pointer-events:none;transition:opacity .3s;white-space:nowrap}
+.tag.a{transform:translateX(calc(-100% - 42px))}.tag.b{transform:translateX(42px)}
+.away #cut,.away .tag{opacity:0;pointer-events:none;visibility:hidden}
+nav{position:absolute;z-index:3;inset:0 0 auto;display:flex;align-items:center;gap:clamp(16px,3vw,40px);padding:18px clamp(20px,5vw,72px)}
+nav a{text-decoration:none;min-height:44px;display:flex;align-items:center}
+nav a:first-child{font:700 27px/1 "Gowun Batang",serif;letter-spacing:-.06em;margin-right:auto}
+.step{position:relative;z-index:2;min-height:150vh;padding:0 clamp(20px,5vw,72px);pointer-events:none}
+.step>div{position:sticky;top:0;height:100vh;height:100svh;padding-top:clamp(84px,14vh,130px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px 48px;align-content:start}
+.step h1{font-size:clamp(44px,7vw,108px);line-height:1.1;letter-spacing:-.085em}
+.step h2{font-size:clamp(38px,5.6vw,84px);line-height:1.14}
+.step p{max-width:23em;justify-self:end;padding-top:12px}
+.chips{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;border:0;margin:0;padding:0;pointer-events:auto;justify-self:start}
+.chips legend{padding:0 0 10px}
+.chips label{position:relative;cursor:pointer}
+.chips input{position:absolute;inset:0;opacity:0}
+.chips span{display:block;width:56px;height:56px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px #fff;transition:transform .35s cubic-bezier(.3,1.7,.5,1)}
+.chips :checked+span{transform:scale(1.2);box-shadow:0 0 0 3px #fff,0 0 0 6px var(--ink)}
+.chips label:hover span{transform:scale(1.12)}
+.chips :focus-visible+span{outline:3px solid var(--ink);outline-offset:8px}
+.chips label+label{margin-left:6px}
+.band{position:relative;z-index:4;padding:clamp(76px,10vw,150px) clamp(20px,5vw,72px)}
+.band h2{font-size:clamp(38px,5.6vw,84px)}
+.scope{background:#fff}
+.scope>p{margin-top:18px;max-width:32em}
+.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:clamp(32px,4vw,56px) 0 0}
+.tiles button{border:0;border-radius:200px 200px 14px 14px;background:color-mix(in srgb,var(--c) 28%,#fff);aspect-ratio:3/5;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:0;padding:0 8px 22px;transition:background .35s,transform .45s cubic-bezier(.3,1.6,.5,1)}
+.tiles button[aria-pressed=true]{background:var(--c);transform:translateY(-14px)}
+.tiles b{font:700 clamp(21px,2.1vw,31px)/1.3 "Gowun Batang",serif;letter-spacing:-.05em}
+.tiles svg{width:min(76%,110px);margin:auto auto 6px;display:block;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.tiles button[aria-pressed=true] svg{transform:scale(1.14)}
+.plan{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 40px;align-items:center;margin-top:clamp(28px,4vw,52px)}
+.plan strong{font:700 clamp(56px,8vw,118px)/1 "Gowun Batang",serif;letter-spacing:-.08em;min-width:2.5em}
+.plan div{display:flex;height:68px;border-radius:12px;overflow:hidden;background:#f3ebe8}
+.plan i{flex:0 0 var(--w);width:var(--w);background:var(--c);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:15px;overflow:hidden;white-space:nowrap;transition:flex-basis .5s cubic-bezier(.2,.8,.2,1)}
+.how{background:var(--butter)}
+.how ol{list-style:none;margin:clamp(32px,5vw,64px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,60px)}
+.how h3{font-size:clamp(28px,3vw,42px)}.how li p{margin-top:12px}
+.how li{border-top:3px solid var(--ink);padding-top:20px}
+.call{background:var(--deep);color:#ffe6dd;padding-bottom:30px}
+.call a{display:inline-flex;align-items:center;min-height:56px;padding:0 30px;margin-top:30px;border-radius:99px;background:var(--clay);color:var(--ink);text-decoration:none;transition:transform .25s}
+.call a:hover{transform:scale(1.05)}
+.call dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:clamp(48px,7vw,96px) 0 0}
+.call dt{color:var(--butter)}.call dd{margin:4px 0 0;font-size:20px}
+.call small{display:block;font-size:14px;margin-top:clamp(48px,7vw,96px);opacity:.85}
+@media(max-width:760px){
+ body{font-size:16px}
+ nav a:not(:first-child):not(:last-child){display:none}
+ .step>div{grid-template-columns:minmax(0,1fr);gap:12px;padding-top:88px}
+ .step p{justify-self:start;padding:0}
+ .chips span{width:46px;height:46px}
+ .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .plan,.how ol,.call dl{grid-template-columns:minmax(0,1fr)}
+ .plan i{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div class="show" id="show">
+  <nav aria-label="주 메뉴"><a href="#show">방결</a><a href="#scope">공사 범위</a><a href="#how">진행 방법</a><a href="#call">방문 상담</a></nav>
+  <div class="sky" id="sky"><canvas id="stage" role="img" aria-label="거실, 주방, 침실의 3D 모형"></canvas><button id="cut" type="button" role="slider" aria-label="공사 전후 비교" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></button><span class="tag a">공사 전</span><span class="tag b">공사 후</span></div>
+  <section class="step" data-step><div><h1>방의 결을<br>바꿉니다</h1><p>가운데 손잡이를 밀어 보세요. 같은 방, 같은 창, 같은 햇빛입니다.</p></div></section>
+  <section class="step" data-step><div><h2>부엌은<br>동선부터</h2><p>냉장고에서 도마, 불까지 세 걸음. 가구를 고르기 전에 걷는 길을 먼저 그립니다.</p></div></section>
+  <section class="step" data-step><div><h2>침실 색은<br>직접 골라 보세요</h2><p>벽과 바닥, 이불까지 한 색으로 묶으면 작은 방도 넓고 조용해집니다.</p><fieldset class="chips" id="chips"><legend>색을 누르면 방이 바로 칠해집니다</legend></fieldset></div></section>
+</div>
+<section class="band scope" id="scope"><h2>바꾸고 싶은 곳만<br>골라 보세요</h2><p>고른 만큼 공사 기간이 바로 바뀝니다. 24평 아파트 기준 예시입니다.</p><div class="tiles" id="tiles"></div><div class="plan"><strong id="weeks" aria-live="polite"></strong><div id="bar"></div></div></section>
+<section class="band how" id="how"><h2>집을 비우는 동안<br>불안하지 않게</h2><ol><li><h3>먼저 3D로 봅니다</h3><p>실제 치수로 만든 방을 화면에서 돌려 보고, 마음에 들 때까지 고친 뒤 공사를 시작합니다.</p></li><li><h3>날마다 사진을 보냅니다</h3><p>저녁 6시, 그날 한 일과 내일 할 일을 사진과 함께 알려 드립니다.</p></li><li><h3>견적은 한 번에</h3><p>자재 이름과 수량을 모두 적어 드립니다. 바뀌는 항목은 먼저 여쭙고 진행합니다.</p></li></ol></section>
+<footer class="band call" id="call"><h2>줄자 하나 들고<br>찾아가겠습니다</h2><a href="mailto:hello@banggyeol.example">방문 상담 신청</a><dl><div><dt>메일</dt><dd>hello@banggyeol.example</dd></div><div><dt>전화</dt><dd>02-000-0000</dd></div><div><dt>쇼룸</dt><dd>화요일부터 토요일, 오전 11시부터 저녁 7시</dd></div></dl><small>방결은 포트폴리오용 가상 브랜드입니다. 공사 기간과 연락처는 예시입니다.</small></footer>
+<script>
+/* ── 내용 데이터 ── */
+const COLORS=[['하늘','#8ea6e0'],['쑥','#a3b18a'],['살구','#f2a98a'],['라일락','#b9a0d8'],['모래','#dcc3a1']];
+const SCOPE=[['도배',1,'#e2917d','<path d="M24 18h52v26H24zM76 30h12v22H52v14"/><path d="M46 66h12v32H46z"/>'],['바닥',1.5,'#c98d5b','<path d="M10 78 38 34h30l28 44zM53 34v44M24 56h60"/>'],['주방',2,'#f1c766','<path d="M18 46h64v44H18zM18 46h64M50 46v44M34 46V24a10 10 0 0 1 20 0v6"/>'],['욕실',2,'#8ea6e0','<path d="M12 54h76c0 22-10 32-24 32H36C22 86 12 76 12 54zM26 54V26a9 9 0 0 1 18 0M32 86v8M68 86v8"/>'],['조명',.5,'#f6a94e','<path d="M50 8v26M20 68a30 34 0 0 1 60 0zM42 68a8 8 0 0 0 16 0"/>'],['가구',1,'#a3b18a','<path d="M20 52V36a10 10 0 0 1 10-10h40a10 10 0 0 1 10 10v16M12 52h12v14h52V52h12v32H12zM20 84v8M80 84v8"/>']];
+const picked=new Set([0,1,4]),$=s=>document.querySelector(s);
+$('#tiles').innerHTML=SCOPE.map(([n,,c,d],i)=>`<button type="button" id="t${i}" style="--c:${c}" aria-pressed="false"><svg viewBox="0 0 100 104" fill="none" stroke="#34130f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${d}</svg><b>${n}</b></button>`).join('');
+$('#bar').innerHTML=SCOPE.map(([n,,c])=>`<i style="--c:${c};--w:0%">${n}</i>`).join('');
+function plan(){let w=0;SCOPE.forEach(([,n],i)=>{const on=picked.has(i);if(on)w+=n;$('#t'+i).setAttribute('aria-pressed',on);$('#bar').children[i].style.setProperty('--w',on?n/8*100+'%':'0%')});$('#weeks').textContent=w?w+'주':'0주'}
+$('#tiles').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.id.slice(1);picked.has(i)?picked.delete(i):picked.add(i);plan()});plan();
+$('#chips').insertAdjacentHTML('beforeend',COLORS.map(([n,c],i)=>`<label style="--c:${c}"><input type="radio" name="tone" id="c${i}" value="${c}" aria-label="${n}색" ${i?'':'checked'}><span></span></label>`).join(''));
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,canvas=$('#stage'),show=$('#show'),sky=$('#sky'),knob=$('#cut');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true});renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,.5,60);
+const hemi=new THREE.HemisphereLight('#fff','#f3ddd2',2.75),sun=new THREE.DirectionalLight('#fff3e2',1.55);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-10,right:10,top:10,bottom:-10,near:1,far:40});sun.shadow.bias=-.0004;sun.shadow.normalBias=.03;sun.shadow.radius=6;scene.add(hemi,sun,sun.target);
+
+/* ── 한 색에서 여러 명도를 뽑아 방 전체를 칠함 ── */
+const hsl={};
+function tones(base){const list=[];const t=(dl,ds=0,o)=>{const m=new THREE.MeshStandardMaterial({roughness:.85,...o});list.push([m,dl,ds]);return m};
+  const paint=c=>{new THREE.Color(c).getHSL(hsl);for(const [m,dl,ds] of list)m.color.setHSL(hsl.h,Math.min(1,Math.max(0,hsl.s+ds)),Math.min(.97,Math.max(.04,hsl.l+dl)))};
+  const T={wall:t(0),floor:t(-.1,-.02),main:t(.07,.04),lite:t(.17,.04),dark:t(-.2),deep:t(-.36)};paint(base);return {T,paint}}
+const M=(c,o)=>new THREE.MeshStandardMaterial({color:c,roughness:.8,...o});
+const white=M('#fff8f0'),metal=M('#e9ddd3',{roughness:.3,metalness:.4}),glow=M('#fff6e0',{emissive:'#ffe2ac',emissiveIntensity:.75}),leafM=M('#5e7a45',{side:2}),wood=M('#a8663d');
+/* 콘크리트 */
+const cc=document.createElement('canvas');cc.width=cc.height=1024;{const x=cc.getContext('2d');x.fillStyle='#b5b0aa';x.fillRect(0,0,1024,1024);
+  for(let i=0;i<500;i++){const r=20+Math.random()*130,a=Math.random()*1024,b=Math.random()*1024,g=x.createRadialGradient(a,b,0,a,b,r),d=Math.random()>.5?'255,250,244':'92,84,78';g.addColorStop(0,`rgba(${d},.075)`);g.addColorStop(1,`rgba(${d},0)`);x.fillStyle=g;x.fillRect(a-r,b-r,2*r,2*r)}
+  x.strokeStyle='#7d757055';x.lineWidth=3;for(const v of[256,512,768]){x.beginPath();x.moveTo(v,0);x.lineTo(v,1024);x.moveTo(0,v);x.lineTo(1024,v);x.stroke()}x.fillStyle='#6f676166';for(let i=0;i<4;i++)for(let j=0;j<4;j++)for(const [a,b] of[[50,50],[206,206]]){x.beginPath();x.arc(i*256+a,j*256+b,6,0,7);x.fill()}}
+const ct=new THREE.CanvasTexture(cc);ct.colorSpace=THREE.SRGBColorSpace;ct.wrapS=ct.wrapT=THREE.RepeatWrapping;ct.repeat.set(2,1.7);ct.anisotropy=8;const concrete=new THREE.MeshStandardMaterial({map:ct,roughness:.95}),concF=new THREE.MeshStandardMaterial({map:ct,color:'#c9c4bf',roughness:.95});
+
+/* ── 부품 ── */
+const GAP=17,rooms=[];
+function room(i,base){const g=new THREE.Group();g.position.x=i*GAP;scene.add(g);const {T,paint}=tones(base),furn=new THREE.Group();
+  const add=(geo,m,x=0,y=0,z=0,to=furn)=>{const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;to.add(o);return o};
+  const rb=(w,h,d,r,x,y,z,m,to)=>add(new RoundedBoxGeometry(w,h,d,5,Math.min(r,w/2.01,h/2.01,d/2.01)),m,x,y+h/2,z,to);
+  const cy=(a,b,h,x,y,z,m,to)=>add(new THREE.CylinderGeometry(a,b,h,48),m,x,y+h/2,z,to);
+  const sp=(r,x,y,z,m,to)=>add(new THREE.SphereGeometry(r,48,32),m,x,y,z,to);
+  const lathe=(pts,x,y,z,m,to)=>add(new THREE.LatheGeometry(new THREE.SplineCurve(pts.map(p=>new THREE.Vector2(...p))).getPoints(40),56),m,x,y,z,to);
+  const tube=(pts,r,m,to)=>add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p))),60,r,12),m,0,0,0,to);
+  const wall=add(new THREE.PlaneGeometry(GAP,14),T.wall,0,7,-3.2,g),floor=add(new THREE.PlaneGeometry(GAP,16),T.floor,0,0,4.8,g);floor.rotation.x=-Math.PI/2;wall.castShadow=floor.castShadow=false;
+  add(new THREE.BoxGeometry(.5,14,5.4),T.wall,-GAP/2,7,-.6,g);
+  g.add(furn);const r={g,T,paint,furn,wall,floor};rooms.push(r);return {...r,add,rb,cy,sp,lathe,tube}}
+const arch=(w,h,d)=>{const s=new THREE.Shape();s.moveTo(-w/2,0);s.lineTo(-w/2,h-w/2);s.absarc(0,h-w/2,w/2,Math.PI,0,true);s.lineTo(w/2,0);const g=new THREE.ExtrudeGeometry(s,{depth:d,bevelEnabled:false,curveSegments:48});return g};
+const branch=(R,x,y,z,n,s=1)=>{for(let k=0;k<n;k++){const a=k*2.4,h=1+k%3*.35,e=[x+Math.cos(a)*.65*s,y+h*s,z+Math.sin(a)*.4*s];R.tube([[x,y,z],[x+Math.cos(a)*.12*s,y+h*.5*s,z],e],.014,wood);for(let j=0;j<6;j++){const t=.35+j*.13,l=R.add(new THREE.SphereGeometry(.15*s,16,10),leafM,x+Math.cos(a)*.65*s*t*t+(j%2?.12:-.12)*s,y+h*s*t,z+Math.sin(a)*.4*s*t);l.scale.set(1,.16,.5);l.rotation.set(j,a+j,.5*(j%2?1:-1))}}};
+
+/* 1 거실 */
+{const R=room(0,'#e2917d'),{T,add,rb,cy,sp,lathe,tube}=R;
+ cy(3.3,3.3,.05,1.5,0,.9,T.lite);
+ rb(5.2,.5,1.9,.2,1.4,.22,-1.5,T.main);rb(5.2,1.25,.6,.28,1.4,.5,-2.35,T.main);for(const x of[-1.35,4.15])rb(.62,1.0,1.95,.3,x,.22,-1.5,T.main);
+ for(const x of[.12,1.4,2.68])rb(1.26,.34,1.45,.15,x,.68,-1.3,T.lite);const c1=rb(.95,.9,.32,.16,.1,.98,-1.72,T.dark);c1.rotation.set(-.2,.25,.1);const c2=rb(.85,.8,.3,.15,2.9,.98,-1.7,white);c2.rotation.set(-.2,-.3,-.12);
+ cy(.95,.95,.1,1.1,.62,.95,T.dark);cy(.34,.5,.62,1.1,0,.95,T.dark);cy(.55,.55,.08,2.55,.4,1.45,white);cy(.2,.3,.4,2.55,0,1.45,white);
+ lathe([[0,0],[.2,.02],[.27,.16],[.16,.34],[.09,.42],[.12,.5]],.85,.72,.95,white);sp(.12,1.5,.84,1.15,M('#f07a28'));sp(.12,1.32,.84,1.3,M('#f07a28'));
+ /* 1인 의자 */
+ const ch=new THREE.Group();ch.position.set(5,0,.75);ch.rotation.y=-.75;R.furn.add(ch);const sh=add(new THREE.CylinderGeometry(.92,.8,1.15,48,1,true,Math.PI*.5,Math.PI),T.dark,0,.85,0,ch);sh.material=T.dark.clone();sh.material.side=2;add(new THREE.TorusGeometry(.92,.09,14,48,Math.PI),T.dark,0,1.42,0,ch).rotation.set(Math.PI/2,0,Math.PI);cy(.86,.8,.5,0,.2,0,T.main,ch);cy(.5,.6,.2,0,0,0,T.dark,ch);
+ /* 벽감 */
+ add(arch(1.9,4.2,.06),T.dark,-3.9,0,-3.2);for(const y of[1.2,2.2,3.1])rb(1.86,.08,.62,.03,-3.9,y,-2.9,T.lite);
+ lathe([[0,0],[.18,0],[.3,.22],[.18,.46],[.1,.6],[.14,.68]],-4.3,1.28,-2.85,white);lathe([[0,0],[.22,0],[.24,.12],[.12,.3],[.12,.5]],-3.5,1.28,-2.85,T.main);sp(.24,-4.2,2.52,-2.85,T.main);cy(.13,.13,.55,-3.55,2.28,-2.85,T.deep);rb(.12,.6,.42,.02,-3.8,2.28,-2.85,white);lathe([[0,0],[.12,0],[.2,.12],[.08,.36],[.08,.5]],-3.9,3.18,-2.85,T.deep);
+ /* 스탠드와 화분 */
+ cy(.42,.46,.09,4.95,0,-2.1,T.deep);tube([[4.95,.05,-2.1],[5,2.6,-2.1],[4.4,3.75,-1.9],[3.3,3.9,-1.6],[2.9,3.45,-1.5]],.035,T.deep);sp(.4,2.9,3.1,-1.5,glow);
+ lathe([[0,0],[.4,0],[.52,.5],[.44,.95],[.46,1]],-2.35,0,-.6,T.lite);branch(R,-2.35,.9,-.6,7,1.15);
+ /* 공사 전 소품 */
+ const raw=new THREE.Group();R.g.add(raw);rooms[0].raw=raw;const y=M('#d9a03c');for(const s of[-1,1])for(const z of[0,1]){const l=rb(.09,3.3,.09,.02,-2.4+s*.42,0,-1.9+z*1,y,raw);l.rotation.x=z?-.15:.15;l.rotation.z=-s*.03}for(let k=0;k<6;k++)rb(.86,.07,.16,.02,-2.4,.45+k*.46,-1.86+.06*(k-3),y,raw);
+ for(let k=0;k<9;k++)rb(.95,.26,.46,.02,2.2+k%3*1,k/3|0?.27*(k/3|0):0,-2.3,M(['#b9644a','#a85840','#c57155'][k%3]),raw);cy(.36,.3,.62,.35,0,-.6,M('#ece8e2'),raw);cy(.33,.33,.02,.35,.6,-.6,M('#e2917d'),raw);tube([[1,8,-1.6],[1,4.2,-1.6]],.02,M('#2d2a28'),raw);sp(.17,1,4.05,-1.6,glow,raw);
+ const sheet=rb(2.2,1.7,.1,.02,5,0,-2.7,M('#ddd3c2'),raw);sheet.rotation.x=-.16}
+
+/* 2 주방 */
+{const R=room(1,'#f1c766'),{T,add,rb,cy,sp,lathe,tube}=R;
+ const n=22*7,tile=new THREE.InstancedMesh(new RoundedBoxGeometry(.42,.42,.07,2,.03),T.main,n),m=new THREE.Matrix4(),col=new THREE.Color();for(let i=0;i<n;i++){tile.setMatrixAt(i,m.makeTranslation((i%22-10.5)*.45+.4,1.55+(i/22|0)*.45,-3.17));tile.setColorAt(i,col.setScalar(.93+(i*7919%13)/13*.12))}tile.receiveShadow=true;R.furn.add(tile);
+ rb(10,1.2,1.25,.05,.4,0,-2.6,T.dark);for(let i=0;i<8;i++){rb(1.18,1.0,.06,.03,-3.95+i*1.243,.1,-1.96,T.main);cy(.03,.03,.3,-3.5+i*1.243,.62,-1.9,T.deep)}rb(10.1,.12,1.36,.04,.4,1.2,-2.55,white);
+ cy(.62,.62,3,2.4,4.1,-2.6,T.dark);cy(.62,1,.5,2.4,3.65,-2.6,T.dark);rb(1.8,.03,.9,.01,2.4,1.32,-2.5,T.deep);cy(.36,.33,.36,2.05,1.35,-2.5,white);cy(.05,.05,.1,2.05,1.72,-2.5,T.deep);
+ rb(4.4,.12,.7,.04,-1.8,3.55,-2.8,T.lite);for(let i=0;i<5;i++)lathe([[0,0],[.16,0],[.3,.2],[.32,.26]],-3.5+i*.62,3.67,-2.75,i%2?white:T.dark);for(let i=0;i<4;i++)cy(.3-.02*i,.3,.06,.0,3.67+i*.06,-2.75,white);
+ tube([[-1.5,1.3,-2.8],[-1.5,2.15,-2.8],[-1.5,2.4,-2.5],[-1.5,2.25,-2.2]],.05,metal);
+ rb(5.4,1.28,1.35,.62,.5,0,.7,T.main);for(let i=0;i<40;i++){const u=i/39*2-1;cy(.075,.075,1.24,.5+u*2.1,0,1.37,T.main)}rb(5.8,.14,1.75,.07,.5,1.28,.7,white);
+ for(const x of[-1.1,.5,2.1]){cy(.4,.4,.14,x,.94,2.2,T.deep);cy(.035,.035,.94,x,0,2.2,T.deep);cy(.32,.36,.05,x,0,2.2,T.deep);cy(.022,.022,6,x,4.1,.7,T.deep);const d=add(new THREE.SphereGeometry(.5,48,20,0,6.3,0,Math.PI/2),T.deep.clone(),x,3.7,.7);d.material=M('#d4502c',{side:2});d.scale.y=.85;sp(.17,x,3.73,.7,glow)}
+ lathe([[0,0],[.2,.0],[.52,.2],[.62,.3]],1.6,1.42,.75,T.deep);for(let i=0;i<6;i++)sp(.17,1.6+Math.cos(i*1.05)*.24,1.72+(i==5?.16:0),.75+Math.sin(i*1.05)*.22,M('#f07a28'));
+ lathe([[0,0],[.2,0],[.26,.3],[.13,.6],[.15,.7]],-1.2,1.42,.7,white);branch(R,-1.2,2.05,.7,5,.75);
+ rb(1.7,4.4,1.3,.1,6.6,0,-2.5,T.lite);rb(.05,1.2,.06,.02,5.95,2.2,-1.82,T.deep)}
+
+/* 3 침실 */
+{const R=room(2,'#8ea6e0'),{T,add,rb,cy,sp,lathe,tube}=R;
+ cy(3.7,3.7,.05,.9,0,1,T.lite);
+ for(let i=0;i<9;i++)rb(.62,2.5-.09*Math.abs(i-4)**1.5,.4,.2,.9+(i-4)*.6,.2,-2.9,T.dark);
+ rb(4.5,.45,4.2,.14,.9,.14,-.75,T.dark);rb(4.2,.5,4,.2,.9,.52,-.75,white);
+ const g=new RoundedBoxGeometry(4.5,.42,2.9,14,.2),p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i);p.setY(i,p.getY(i)+Math.sin(x*2.3+z)*.035+Math.sin(z*3.1-x*1.4)*.03)}g.computeVertexNormals();add(g,T.main,.9,1.05,-.1);rb(4.5,.2,.75,.1,.9,1.16,-1.25,T.lite);
+ for(const [x,m,z,s] of[[-.15,white,-2.2,1],[1.95,white,-2.2,1],[.15,T.main,-1.85,.8],[1.65,T.main,-1.85,.8]]){const c=rb(1.75*s,.95*s,.45,.22,x,1.05,z,m);c.rotation.x=-.38}
+ cy(.55,.5,.9,4.1,0,-2.2,T.dark);cy(.6,.6,.07,4.1,.9,-2.2,white);cy(.07,.16,.55,4.1,.97,-2.2,T.deep);const d=add(new THREE.SphereGeometry(.45,48,20,0,6.3,0,Math.PI/2),glow,4.1,1.48,-2.2);d.scale.y=.75;
+ const lan=sp(.95,5.5,1.25,.3,glow);lan.scale.y=.9;for(let i=-4;i<=4;i++){const a=i/5*Math.PI/2,o=add(new THREE.TorusGeometry(.955*Math.cos(a),.012,8,80),T.lite,5.5,1.25+Math.sin(a)*.86,.3);o.rotation.x=Math.PI/2}for(let k=0;k<3;k++)tube([[5.5+Math.cos(k*2.1)*.5,.6,.3+Math.sin(k*2.1)*.5],[5.5+Math.cos(k*2.1)*.75,0,.3+Math.sin(k*2.1)*.75]],.035,T.deep);
+ const cg=new THREE.PlaneGeometry(2.6,7.4,120,1),cp=cg.attributes.position;for(let i=0;i<cp.count;i++)cp.setZ(i,Math.sin(cp.getX(i)*11)*.13);cg.computeVertexNormals();const cur=add(cg,T.lite,-5.4,3.72,-2.85);cur.material=T.main.clone();cur.material.side=2;rooms[2].cur=cur;
+ rb(3.4,.42,.85,.2,.9,.32,2.35,T.dark);for(const x of[-.4,2.2])cy(.06,.05,.34,x,0,2.35,T.deep);
+ lathe([[0,0],[.3,0],[.42,.5],[.2,1],[.24,1.1]],-3.6,0,-1.6,T.main);branch(R,-3.6,1,-1.6,7,1.2);}
+
+/* 창살과 나뭇잎 그림자 (화면에는 보이지 않음) */
+const gobo=new THREE.Group(),ghost=new THREE.MeshBasicMaterial({colorWrite:false,depthWrite:false});scene.add(gobo);
+const bar=(w,h,x,y)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,.05),ghost);o.position.set(x,y,0);o.castShadow=true;gobo.add(o)};
+for(const x of[-3.3,0,3.3])bar(.28,9,x,0);for(const y of[-3.6,0,3.6])bar(7,.28,0,y);bar(3,20,-5,0);bar(22,3,0,5.2);
+const leaves=new THREE.Group();gobo.add(leaves);for(let i=0;i<15;i++){const o=new THREE.Mesh(new THREE.CircleGeometry(.75,20),ghost);o.scale.set(1,.26,1);o.position.set(3+Math.sin(i*2.1)*1.9,2.6-i*.28,.2);o.rotation.z=i*1.3;o.castShadow=true;leaves.add(o)}ghost.side=2;
+
+const steps=[...document.querySelectorAll('[data-step]')],smooth=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
+let W=1,H=1,f=0,first=true,split=calm?.5:.96,want=.5,mx=0,cx=0,drag=false;
+function size(){W=canvas.clientWidth;H=canvas.clientHeight;renderer.setPixelRatio(Math.min(devicePixelRatio,W<760?1.6:1.75));renderer.setSize(W,H,false);cam.aspect=W/H;cam.fov=W<760?46:Math.min(30,2*Math.atan(Math.tan(15*Math.PI/180)*1.95/cam.aspect)*180/Math.PI);cam.updateProjectionMatrix()}
+addEventListener('resize',size);addEventListener('pointermove',e=>mx=e.clientX/innerWidth*2-1,{passive:true});
+const set=v=>{want=Math.min(.97,Math.max(.03,v));knob.setAttribute('aria-valuenow',Math.round(want*100))};
+for(const el of[knob,canvas]){el.addEventListener('pointerdown',e=>{if(f>.2)return;drag=true;el.setPointerCapture(e.pointerId);if(el===canvas&&e.pointerType==='mouse')set(e.clientX/W)});el.addEventListener('pointermove',e=>{if(drag)set(e.clientX/W)});for(const n of['pointerup','pointercancel'])el.addEventListener(n,()=>drag=false)}
+knob.addEventListener('keydown',e=>{const d={ArrowLeft:-.05,ArrowRight:.05}[e.key];if(d){e.preventDefault();set(want+d)}});
+const paintNow=new THREE.Color('#8ea6e0'),paintTo=paintNow.clone();document.querySelectorAll('[name=tone]').forEach(r=>r.addEventListener('change',()=>paintTo.set(r.value)));
+function prog(){let r=0;for(let i=0;i<steps.length;i++){const a=steps[i].offsetTop,n=steps[i+1]?.offsetTop??1e9;if(scrollY>=a)r=i+Math.min(1,(scrollY-a)/(n-a))}return r}
+function step(dt,T){
+  const t=prog(),i=Math.floor(t);const goal=Math.min(2,i+smooth(.35,1,t-i));f+=(goal-f)*(first||calm?1:1-Math.exp(-dt*6));first=false;
+  split+=(want-split)*(calm||drag?1:1-Math.exp(-dt*2.4));cx+=(mx-cx)*.05;
+  const close=1-smooth(.12,.34,t);rooms.now=split*close;sky.classList.toggle('away',close<.98);sky.style.setProperty('--cut',split*100+'%');
+  if(paintNow.getHex()!==paintTo.getHex()){paintNow.lerp(paintTo,calm?1:1-Math.exp(-dt*6));if(Math.abs(paintNow.r-paintTo.r)+Math.abs(paintNow.g-paintTo.g)+Math.abs(paintNow.b-paintTo.b)<.004)paintNow.copy(paintTo);rooms[2].paint(paintNow);rooms[2].cur.material.color.copy(rooms[2].T.main.color)}
+  const mob=W<760,x=f*GAP+(mob?[1.1,.6,.8][Math.round(f)]*1:.55);cam.position.set(x+(calm?0:cx*.45),3.3,mob?12.4:12.9);cam.lookAt(x,mob?3.45:2.95,-3);
+  sun.target.position.set(f*GAP+1,0,-1);sun.position.set(f*GAP-6,11.5,11);gobo.position.lerpVectors(sun.target.position,sun.position,.62);gobo.lookAt(sun.position);if(!calm)leaves.rotation.z=Math.sin(T*.7)*.05;
+}
+function draw(){
+  const s=rooms.now,r0=rooms[0],pass=raw=>{r0.furn.visible=!raw;r0.raw.visible=raw;r0.wall.material=raw?concrete:r0.T.wall;r0.floor.material=raw?concF:r0.T.floor;renderer.shadowMap.needsUpdate=true;renderer.render(scene,cam)};
+  if(s<.004){renderer.setScissorTest(false);pass(false);return}
+  renderer.setScissorTest(true);renderer.setScissor(0,0,W*s,H);pass(true);renderer.setScissor(W*s,0,W*(1-s)+1,H);pass(false);renderer.setScissorTest(false)}
+size();const clock=new THREE.Clock();let T=0;
+renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05);T+=dt;if(show.getBoundingClientRect().bottom>0){step(dt,T);draw()}});
+window.__film=(n=1)=>{renderer.setAnimationLoop(null);for(let i=0;i<n;i++){T+=.05;step(.05,T)}draw()};
+</script>
+</body>
+</html>

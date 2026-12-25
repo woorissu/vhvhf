@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>모델 에이전시 걸음</title>
+<meta name="claude:search" content="A fictional Korean model agency homepage. 3D figures in flowing couture walk a runway through giant black lettering, a turntable shows each model from every side, and a roster lets a casting director filter models and build a shortlist. White studio with bold colour fields. Fashion, model agency, casting website sample.">
+<meta name="description" content="글자 사이로 걸어 나오는 3D 런웨이. 모델 에이전시 홈페이지 샘플입니다.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Song+Myung&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{--ink:#0c0c0d;--bg:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.7 "Noto Sans KR",sans-serif;word-break:keep-all;overflow-x:clip}
+h1,h2,h3{font-family:"Song Myung",serif;font-weight:400;line-height:1.1;letter-spacing:-.05em;margin:0;text-wrap:balance}
+p{margin:0}a{color:inherit}button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.show{position:relative}
+.sky{position:sticky;top:0;height:100vh;height:100lvh;margin-bottom:-100vh;margin-bottom:-100lvh;overflow:hidden;background:var(--bg)}
+.sky canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.word{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;padding:0 4vw;font:400 min(47vw,92vh)/1 "Song Myung",serif;letter-spacing:0;pointer-events:none;white-space:nowrap}
+.word span{display:block;will-change:transform}
+nav{position:absolute;z-index:3;inset:0 0 auto;display:flex;align-items:center;gap:clamp(16px,3vw,40px);padding:16px clamp(20px,4vw,60px)}
+nav a{text-decoration:none;min-height:44px;display:flex;align-items:center;font-weight:500}
+nav a:first-child{font:400 27px/1 "Song Myung",serif;margin-right:auto}
+.pill{background:var(--ink);color:#fff;border:0;border-radius:99px;min-height:48px;padding:0 24px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;transition:transform .2s}
+.pill:hover{transform:scale(1.05)}.pill:active{transform:scale(.96)}
+.step{position:relative;z-index:2;pointer-events:none;padding:0 clamp(20px,4vw,60px)}
+.step a,.step button{pointer-events:auto}
+.hero{height:160vh}
+.hero>div{height:100vh;height:100svh;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding-bottom:clamp(24px,4vw,48px)}
+.hero p{font-weight:500;font-size:19px;line-height:1.5}
+.turn{height:190vh}
+.turn>div{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:24px;padding:90px 0 clamp(28px,4vw,56px)}
+.turn h2{font-size:clamp(64px,10.5vw,170px);line-height:.98}
+.turn dl{display:grid;grid-template-columns:auto 1fr;gap:4px 22px;margin:20px 0 26px}.turn dt{font-weight:700}.turn dd{margin:0}
+.side{justify-self:end;display:grid;gap:2px;justify-items:end}
+.side p{margin-bottom:8px}
+.side button{border:0;background:none;min-height:48px;padding:0;font:400 clamp(27px,2.7vw,42px)/1 "Song Myung",serif;letter-spacing:-.04em;opacity:.55;transition:opacity .25s,transform .35s cubic-bezier(.2,.9,.3,1.3)}
+.side button:hover{opacity:1}.side button[aria-pressed=true]{opacity:1;transform:translateX(-14px)}
+.side button[aria-pressed=true]::before{content:"";display:inline-block;width:42px;height:3px;background:currentColor;vertical-align:.28em;margin-right:14px}
+.band{position:relative;z-index:4;padding:clamp(76px,10vw,150px) clamp(20px,4vw,60px)}
+.band h2{font-size:clamp(46px,7.4vw,118px)}
+.list{background:#fff}
+.list header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{border:0;border-radius:99px;background:#efeff0;min-height:46px;padding:0 22px;font-weight:500;transition:background .2s}
+.tabs button:hover{background:#dddde0}.tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,3vw,48px) clamp(10px,1.2vw,18px);margin-top:clamp(32px,4vw,60px)}
+.cards article{position:relative}.cards article[hidden]{display:none}
+.cards .pic{display:block;width:100%;padding:0;border:0;aspect-ratio:3/4;background:var(--c);overflow:hidden}
+.cards img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.cards .pic:hover img{transform:scale(1.07)}
+.cards footer{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px}
+.cards h3{font-size:clamp(28px,2.8vw,44px)}
+.cards p{font-size:15px}
+.add{flex:none;border:2px solid var(--ink);background:none;border-radius:99px;min-height:46px;padding:0 18px;font-weight:700;transition:background .2s,color .2s}
+.add:hover,.add[aria-pressed=true]{background:var(--ink);color:#fff}
+.call{background:#e9281e;color:#fff;padding-bottom:28px}
+.call .pick{font:400 clamp(30px,4.4vw,70px)/1.25 "Song Myung",serif;letter-spacing:-.04em;margin:28px 0 30px;min-height:1.25em}
+.call dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:clamp(56px,7vw,110px) 0 0}
+.call dt{font-weight:700}.call dd{margin:2px 0 0;font-size:19px}
+.call small{display:block;font-size:14px;margin-top:clamp(48px,6vw,90px)}
+@media(max-width:760px){
+ body{font-size:16px}
+ nav a:not(:first-child):not(:last-child){display:none}
+ .word{flex-direction:column;align-items:flex-start;justify-content:center;font-size:min(88vw,42vh);line-height:.98}.word span+span{align-self:flex-end}
+ .hero>div{align-items:flex-end}.hero p{font-size:16px}
+ .turn>div{grid-template-columns:minmax(0,1fr);align-content:end;gap:8px;padding-bottom:22px}
+ .turn h2{font-size:58px}.turn dl{margin:8px 0 14px}
+ .side{order:-1;position:absolute;left:0;right:0;top:66px;grid-template-columns:repeat(3,auto);justify-content:space-between;justify-self:stretch}.side p{display:none}.side button{font-size:24px;min-height:44px}.side button[aria-pressed=true]{transform:none;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px}.side button[aria-pressed=true]::before{display:none}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr))}.cards footer{display:grid}.add{justify-self:start}
+ .call dl{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js"}}</script>
+</head>
+<body>
+<div class="show" id="show">
+  <nav aria-label="주 메뉴"><a href="#show">걸음</a><a href="#turn">모델 보기</a><a href="#list">전체 모델</a><a href="#call">섭외 문의</a></nav>
+  <div class="sky" id="sky"><div class="word" aria-hidden="true"><span>걸</span><span>음</span></div><canvas id="stage" role="img" aria-label="3D 런웨이를 걷는 모델들"></canvas></div>
+  <section class="step hero"><div><h1 style="font:inherit;letter-spacing:0"><p>옷보다 먼저<br>걸음이 보이는 사람들</p></h1><a class="pill" href="#list">모델 찾기</a></div></section>
+  <section class="step turn" id="turn"><div><div><h2 id="name"></h2><dl id="spec"></dl><button class="pill" type="button" id="starAdd"></button></div><div class="side" id="side"><p>인형을 끌면 돌아갑니다</p></div></div></section>
+</div>
+<section class="band list" id="list"><header><h2>전체 모델</h2><div class="tabs" id="tabs"></div></header><div class="cards" id="cards"></div></section>
+<footer class="band call" id="call"><h2>이 사람과 찍고 싶다면</h2><p class="pick" id="pick" aria-live="polite"></p><a class="pill" id="mail" href="mailto:casting@georeum.example">섭외 문의 보내기</a>
+  <dl><div><dt>메일</dt><dd>casting@georeum.example</dd></div><div><dt>전화</dt><dd>02-000-0000</dd></div><div><dt>모델 지원</dt><dd>매달 첫째 주 수요일, 예약 없이</dd></div></dl>
+  <small>걸음은 포트폴리오용 가상 에이전시이며 모델도 모두 가상 인물입니다. 실제 사이트에서는 3D 인형 자리에 모델 사진과 영상이 들어갑니다.</small></footer>
+
+<script>
+/* ── 내용 데이터 ── */
+const MODELS=[
+ {id:'ian',name:'서이안',h:178,foot:250,work:['런웨이','화보'],look:'gown',hair:'bun',skin:'#e9b796',c:'#e9281e',bg:'#ffb9c6'},
+ {id:'doha',name:'한도하',h:187,foot:280,work:['런웨이','광고'],look:'coat',hair:'short',skin:'#c98a64',c:'#1f45e0',bg:'#ffd23c'},
+ {id:'maru',name:'윤마루',h:175,foot:245,work:['화보','피팅'],look:'tiers',hair:'bob',skin:'#f2cdb2',c:'#ffc51f',bg:'#2d63ec'},
+ {id:'eun',name:'차은결',h:181,foot:255,work:['런웨이'],look:'column',hair:'hat',skin:'#7d4c34',c:'#141416',bg:'#ff5a36'},
+ {id:'roa',name:'백로아',h:173,foot:240,work:['광고','피팅'],look:'cape',hair:'long',skin:'#efc3a4',c:'#ff7ab0',bg:'#8d1230'},
+ {id:'gaon',name:'문가온',h:184,foot:270,work:['화보','광고'],look:'trumpet',hair:'curl',skin:'#a96d49',c:'#ffffff',bg:'#ff8fb8'}];
+const $=s=>document.querySelector(s),saved=new Set();let star=0;
+const light=c=>{const n=parseInt(c.slice(1),16);return (n>>16)*.3+(n>>8&255)*.59+(n&255)*.11>125};
+$('#side').insertAdjacentHTML('beforeend',MODELS.map((m,i)=>`<button type="button" data-star="${i}">${m.name}</button>`).join(''));
+$('#tabs').innerHTML=['전체','런웨이','화보','광고','피팅'].map((t,i)=>`<button type="button" data-tab="${t}" aria-pressed="${!i}">${t}</button>`).join('');
+$('#cards').innerHTML=MODELS.map((m,i)=>`<article data-work="${m.work}"><button class="pic" type="button" style="--c:${m.bg}" data-star="${i}" data-go="1" aria-label="${m.name} 자세히 보기"><img id="img-${m.id}" alt="" hidden></button><footer><div><h3>${m.name}</h3><p>${m.h}cm, ${m.work.join(' · ')}</p></div><button class="add" type="button" data-save="${m.id}"></button></footer></article>`).join('');
+function draw(){const m=MODELS[star];$('#name').textContent=m.name;$('#spec').innerHTML=`<dt>키</dt><dd>${m.h}cm</dd><dt>신발</dt><dd>${m.foot}mm</dd><dt>활동</dt><dd>${m.work.join(', ')}</dd>`;
+  document.querySelectorAll('#side [data-star]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.star===star));
+  $('#starAdd').dataset.save=m.id;document.querySelectorAll('[data-save]').forEach(b=>{const on=saved.has(b.dataset.save);b.setAttribute('aria-pressed',on);b.textContent=on?'후보에서 빼기':'후보에 담기'});
+  const n=MODELS.filter(m=>saved.has(m.id)).map(m=>m.name);$('#pick').textContent=n.length?n.join(', '):'마음에 드는 모델을 후보에 담아 보세요';$('#mail').textContent=n.length?`${n.length}명 섭외 문의 보내기`:'섭외 문의 보내기';$('#mail').href='mailto:casting@georeum.example?subject='+encodeURIComponent('섭외 문의'+(n.length?': '+n.join(', '):''))}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.save){saved.has(b.dataset.save)?saved.delete(b.dataset.save):saved.add(b.dataset.save);draw()}
+  if(b.dataset.star){star=+b.dataset.star;draw();dispatchEvent(new Event('star'));if(b.dataset.go)scrollTo({top:$('#turn').offsetTop+innerHeight*.45,behavior:'smooth'})}
+  if(b.dataset.tab){document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('.cards article').forEach(a=>a.hidden=b.dataset.tab!=='전체'&&!a.dataset.work.includes(b.dataset.tab))}});
+draw();
+</script>
+<script type="module">
+import * as THREE from 'three';
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,canvas=$('#stage'),sky=$('#sky'),show=$('#show');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(24,1,.1,60);
+scene.add(new THREE.HemisphereLight('#fff','#d9cfd2',1.75));const sun=new THREE.DirectionalLight('#fff',2.3);sun.position.set(-4,7,6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-7,right:7,top:6,bottom:-6,near:1,far:26});sun.shadow.bias=-.0004;sun.shadow.normalBias=.012;sun.shadow.radius=5;scene.add(sun);
+const rim=new THREE.DirectionalLight('#fff',1.1);rim.position.set(5,3,-4);scene.add(rim);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(60,60),new THREE.ShadowMaterial({opacity:.2}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+const TAU=Math.PI*2,mat=(c,o)=>new THREE.MeshStandardMaterial({color:c,roughness:.62,...o});
+
+/* ── 옷본: [높이, 좌우 반지름, 앞뒤 반지름, 주름 깊이] 아래에서 위로 ── */
+const CUT={
+ gown:{n:11,tw:1.2,p:[[.03,.74,.72,.1],[.16,.62,.6,.085],[.42,.45,.42,.06],[.7,.3,.27,.035],[.9,.2,.165,.012],[1.04,.128,.1,.002],[1.16,.142,.112,.001],[1.27,.166,.128,0],[1.345,.15,.1,0]]},
+ coat:{n:3,tw:.5,p:[[.52,.17,.16,.004],[.56,.27,.25,.008],[.72,.385,.35,.012],[.95,.42,.38,.012],[1.18,.38,.33,.01],[1.34,.29,.24,.006],[1.44,.19,.17,.002],[1.53,.135,.135,0],[1.575,.125,.125,0]]},
+ tiers:{n:15,tw:0,tier:5,p:[[.08,.5,.48,.045],[.3,.45,.43,.04],[.55,.38,.36,.035],[.8,.3,.27,.028],[1.0,.2,.17,.015],[1.1,.145,.11,.003],[1.22,.165,.125,.001],[1.33,.165,.115,0],[1.4,.12,.08,0]]},
+ column:{n:18,tw:.15,p:[[.04,.24,.22,.014],[.3,.205,.18,.012],[.6,.19,.16,.01],[.86,.185,.15,.008],[1.04,.14,.108,.004],[1.2,.16,.12,.004],[1.34,.175,.11,.003],[1.43,.12,.085,.001],[1.53,.062,.062,0]]},
+ cape:{n:8,tw:.35,p:[[.4,.66,.54,.075],[.6,.58,.47,.06],[.85,.47,.38,.045],[1.1,.35,.28,.03],[1.3,.235,.18,.012],[1.41,.15,.115,.003],[1.48,.085,.08,0],[1.55,.075,.075,0]]},
+ trumpet:{n:9,tw:.8,p:[[.02,.62,.62,.1],[.12,.46,.45,.075],[.28,.255,.24,.03],[.45,.165,.155,.008],[.68,.175,.155,.002],[.88,.185,.155,0],[1.04,.13,.102,0],[1.18,.146,.114,0],[1.28,.166,.128,0],[1.35,.15,.1,0]]}};
+const SEG=112,ROW=64;
+function garment(k,m){const C=CUT[k],g=new THREE.BufferGeometry(),pos=new Float32Array((SEG+1)*(ROW+1)*3),idx=[],base=[];
+  const curve=[1,2,3].map(j=>{const c=new THREE.CatmullRomCurve3(C.p.map(p=>new THREE.Vector3(p[0],p[j],0)),false,'centripetal');return c});
+  for(let r=0;r<=ROW;r++){const t=r/ROW,a=curve[0].getPoint(t),b=curve[1].getPoint(t),c=curve[2].getPoint(t);let s=1;if(C.tier){const q=(1.02-a.x)/.94*C.tier;if(q>0)s=.78+.36*(q%1)}base.push([a.x,a.y*s,b.y*s,Math.max(0,c.y)*s])}
+  for(let r=0;r<ROW;r++)for(let i=0;i<SEG;i++){const a=r*(SEG+1)+i;idx.push(a,a+SEG+1,a+1,a+1,a+SEG+1,a+SEG+2)}
+  g.setIndex(idx);g.setAttribute('position',new THREE.BufferAttribute(pos,3));const mesh=new THREE.Mesh(g,m);mesh.castShadow=mesh.receiveShadow=true;mesh.frustumCulled=false;
+  /* 걸음에 맞춰 출렁이는 천: 아래로 갈수록 늦게 따라옴 */
+  mesh.sway=(ph,go)=>{let o=0;for(let r=0;r<=ROW;r++){const [y,rx,rz,f]=base[r],d=Math.max(0,1.05-y),sx=Math.sin(ph-d*1.5)*.085*d*go,sz=-(.13*d*d)*go+Math.cos(ph*2-d*2)*.018*d*go;
+      for(let i=0;i<=SEG;i++){const a=i/SEG*TAU,w=f*(Math.cos(a*C.n+y*C.tw*4+Math.sin(ph-d)*.35*go)+.35*Math.cos(a*(C.n*2+1)-y*3)),kick=go*Math.max(0,Math.sin(a))*Math.max(0,.75-y)*.1*Math.sin(ph+Math.cos(a)*1.6);
+        pos[o++]=Math.cos(a)*(rx+w)+sx;pos[o++]=y+(r<3&&f>.02?Math.abs(kick)*.4:0);pos[o++]=Math.sin(a)*(rz+w+kick)+sz}}
+    g.attributes.position.needsUpdate=true;g.computeVertexNormals();const n=g.attributes.normal;for(let r=0;r<=ROW;r++){const a=r*(SEG+1),b=a+SEG;for(const c of['X','Y','Z']){const v=(n['get'+c](a)+n['get'+c](b))/2;n['set'+c](a,v);n['set'+c](b,v)}}};
+  return mesh}
+
+/* ── 인형 한 명 ── */
+function figure(m){
+  const root=new THREE.Group(),body=new THREE.Group();root.add(body);const skin=mat(m.skin,{roughness:.55}),cloth=mat(m.c,{side:2,roughness:m.c==='#141416'?.42:.68}),hairM=mat(m.hair==='bob'?'#c8401f':'#17120f',{roughness:.4}),shoe=mat(m.c==='#141416'?'#e9281e':'#141416',{roughness:.3});
+  const add=(g,mt,x=0,y=0,z=0,to=body)=>{const o=new THREE.Mesh(g,mt);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;to.add(o);return o};
+  const lathe=(p,mt,sz=1,to=body)=>{const o=add(new THREE.LatheGeometry(new THREE.SplineCurve(p.map(a=>new THREE.Vector2(...a))).getPoints(40),56),mt,0,0,0,to);o.scale.z=sz;return o};
+  /* 목, 어깨, 쇄골 */
+  lathe([[.135,1.2],[.165,1.3],[.172,1.375],[.13,1.43],[.062,1.465],[.047,1.52],[.046,1.6]],skin,.68);
+  for(const s of[-1,1])add(new THREE.SphereGeometry(.052,24,18),skin,s*.16,1.383,0);
+  /* 머리: 턱이 갸름한 얼굴 */
+  const head=new THREE.Group();head.position.set(0,1.695,.012);body.add(head);{const g=new THREE.SphereGeometry(1,56,44),p=g.attributes.position;for(let i=0;i<p.count;i++){let x=p.getX(i),y=p.getY(i),z=p.getZ(i);const d=Math.max(0,-y);x*=1-.34*d*d;z*=1-.2*d*d;if(z>0){z+=.1*d*d+.17*Math.exp(-(x*x)/.012-((y+.12)**2)/.05);z-=.06*Math.exp(-((Math.abs(x)-.36)**2)/.04-((y-.12)**2)/.03)}p.setXYZ(i,x*.082,y*.122,z*.098)}g.computeVertexNormals();add(g,skin,0,0,0,head)}
+  add(new THREE.SphereGeometry(.018,16,12),mat('#c22a35',{roughness:.35}),0,-.058,.083,head).scale.set(1.05,.42,.5);
+  /* 머리 모양 */
+  const capH=(s,y=.018,z=-.016,th=1.75)=>{const o=add(new THREE.SphereGeometry(.105*s,48,32,0,TAU,0,th),hairM,0,y,z,head);o.rotation.x=-.42;o.scale.set(.9,1.13,1.02);return o};
+  if(m.hair==='bun'){capH(1);add(new THREE.SphereGeometry(.062,32,24),hairM,0,.14,-.055,head)}
+  if(m.hair==='short'){capH(1.03);const o=add(new THREE.SphereGeometry(.075,32,24),hairM,.012,.1,.03,head);o.scale.set(1.12,.6,.95);o.rotation.z=.2}
+  if(m.hair==='bob'){const g=new THREE.SphereGeometry(.135,56,40,0,TAU,0,2.05),p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i);if(y<.035&&z>0&&Math.abs(x)<.1)p.setZ(i,Math.min(z,.052+Math.max(0,y)*1.4))}g.computeVertexNormals();const h=hairM.clone();h.side=2;add(g,h,0,-.005,-.012,head).scale.set(.95,1.12,1)}
+  if(m.hair==='long'){capH(1.02);const g=new THREE.SphereGeometry(1,40,30),p=g.attributes.position;for(let i=0;i<p.count;i++){const y=p.getY(i);p.setXYZ(i,p.getX(i)*.098*(1+.2*(y<0?-y:0)),y*.3-.2,p.getZ(i)*.05-.072-.05*Math.max(0,-y))}g.computeVertexNormals();add(g,hairM,0,0,0,head)}
+  if(m.hair==='curl'){capH(1.04);for(let i=0;i<46;i++){const t=i*2.4,u=1-i/46*1.15,r=Math.sqrt(1-u*u);const z=Math.sin(t)*r;if(z>.45&&u<.45)continue;add(new THREE.SphereGeometry(.042,16,12),hairM,Math.cos(t)*r*.115,u*.13+.035,z*.115-.022,head)}}
+  if(m.hair==='hat'){capH(1);const h=new THREE.Group();h.position.set(0,.062,-.005);h.rotation.set(-.12,0,.16);head.add(h);const hm=mat('#141416',{roughness:.5,side:2}),g=new THREE.CylinderGeometry(.36,.34,.012,80,1),p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i);p.setY(i,p.getY(i)-x*x*.42+z*z*.12)}g.computeVertexNormals();add(g,hm,0,0,0,h);add(new THREE.CylinderGeometry(.092,.112,.11,48),hm,0,.055,0,h);add(new THREE.CylinderGeometry(.114,.116,.03,48),mat('#e9281e'),0,.02,0,h)}
+  /* 팔 */
+  const arms=[];const bare=!['coat','cape'].includes(m.look);
+  for(const s of[-1,1]){const a=new THREE.Group();a.position.set(s*.178,1.375,0);body.add(a);arms.push(a);
+    if(m.look==='cape')continue;
+    const ez=m.look==='coat'?.2:0,pts=[[0,0,0],[s*.045,-.16,-.01],[s*.07,-.31,-.012],[s*.055,-.45,.03],[s*.035,-.58,.07]].map(p=>new THREE.Vector3(p[0]+s*ez*(p[1]<-.1?1:0),p[1],p[2]));
+    if(bare){const c=new THREE.CatmullRomCurve3(pts),g=new THREE.TubeGeometry(c,40,1,16),q=g.attributes.position;for(let i=0;i<=40;i++){const o=c.getPoint(i/40),r=.041-.021*(i/40);for(let j=0;j<=16;j++){const k=i*17+j;q.setXYZ(k,o.x+(q.getX(k)-o.x)*r,o.y+(q.getY(k)-o.y)*r,o.z+(q.getZ(k)-o.z)*r)}}g.computeVertexNormals();add(g,m.look==='column'?cloth:skin,0,0,0,a);
+      const h=add(new THREE.SphereGeometry(.03,20,16),skin,s*.03,-.635,.082,a);h.scale.set(.6,1.75,.95);h.rotation.x=-.2;if(m.look==='tiers'){const b=add(new THREE.SphereGeometry(.125,40,30),cloth,s*.05,-.05,0,a);b.scale.set(1,.95,1)}}
+    else{const h=add(new THREE.SphereGeometry(.03,20,16),skin,s*.2,-.68,.05,a);h.scale.set(.6,1.7,.9);const v=add(new THREE.SphereGeometry(.13,36,28),cloth,s*.165,-.36,.02,a);v.scale.set(.78,2.05,.95);v.rotation.z=s*.13}}
+  /* 다리 */
+  const legs=[];if(['coat','cape','column','tiers'].includes(m.look))for(const s of[-1,1]){const l=new THREE.Group();l.position.set(s*.075,.86,0);body.add(l);legs.push(l);const g=new THREE.LatheGeometry(new THREE.SplineCurve([[.032,-.79],[.036,-.68],[.054,-.5],[.046,-.4],[.062,-.22],[.08,0]].map(a=>new THREE.Vector2(...a))).getPoints(30),28);add(g,skin,0,0,0,l);
+    const f=add(new THREE.SphereGeometry(1,28,20),shoe,0,-.825,.045,l);f.scale.set(.04,.034,.1);add(new THREE.CylinderGeometry(.036,.034,.15,24),shoe,0,-.76,0,l);add(new THREE.CylinderGeometry(.014,.01,.07,12),shoe,0,-.83,-.035,l)}
+  const dress=garment(m.look,cloth);body.add(dress);
+  root.pose=(ph,go)=>{dress.sway(ph,go);const s=Math.sin(ph);body.position.y=Math.abs(Math.cos(ph))*.016*go;body.rotation.z=s*.022*go;body.rotation.y=s*.05*go;head.rotation.y=-s*.05*go;head.rotation.z=-s*.02*go;
+    legs.forEach((l,i)=>l.rotation.x=(i?-1:1)*s*.36*go);arms.forEach((a,i)=>{a.rotation.x=(i?1:-1)*s*.3*go})};
+  root.pose(.6,0);return root}
+const people=MODELS.map(figure),stars=MODELS.map(figure);for(const p of people)scene.add(p);const turn=new THREE.Group();scene.add(turn);stars.forEach(p=>turn.add(p));
+
+/* 런웨이 동선: 뒤에서 나와 글자 사이로 걸어와 앞에서 빠져나감 */
+const way=new THREE.CatmullRomCurve3([[-7.5,0,-9],[-3.2,0,-8.2],[-.6,0,-6],[.1,0,-3],[0,0,0],[.35,0,2],[1.9,0,3.7],[4.6,0,4.6]].map(p=>new THREE.Vector3(...p)));
+let W=1,H=1,f=0,first=true,ang=0,angT=0,drag=null,last=star,pop=1,mx=0,cx=0;const bgA=new THREE.Color('#fff'),bgB=new THREE.Color(MODELS[0].bg),mixC=new THREE.Color(),v=new THREE.Vector3(),smooth=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
+function size(){W=canvas.clientWidth;H=canvas.clientHeight;renderer.setPixelRatio(Math.min(devicePixelRatio,W<760?1.75:2));renderer.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix()}
+addEventListener('resize',size);addEventListener('pointermove',e=>mx=e.clientX/innerWidth*2-1,{passive:true});
+addEventListener('star',()=>{pop=calm?1:0;angT+=Math.PI*2});
+canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,a:angT};canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(drag)angT=drag.a+(e.clientX-drag.x)*.011});for(const n of['pointerup','pointercancel'])canvas.addEventListener(n,()=>drag=null);
+const words=[...document.querySelectorAll('.word span')];
+function step(dt,T){
+  const mob=W<760,t=smooth(.35,1.35,scrollY/innerHeight);f+=(t-f)*(first||calm?1:1-Math.exp(-dt*6));first=false;cx+=(mx-cx)*.05;
+  bgB.lerp(new THREE.Color(MODELS[star].bg),first||calm?1:1-Math.exp(-dt*6));mixC.lerpColors(bgA,bgB,f);sky.style.setProperty('--bg','#'+mixC.getHexString());$('.turn').style.color=light(MODELS[star].bg)?'#0c0c0d':'#fff';show.querySelector('nav').style.color=f>.5&&!light(MODELS[star].bg)?'#fff':'';
+  words.forEach((w,i)=>w.style.transform=mob?`translateX(${(i?1:-1)*f*110}%)`:`translateX(${(i?1:-1)*(f*115)}%)`);
+  people.forEach((p,i)=>{const u=((calm?.12:T*.034)+i/people.length)%1;way.getPointAt(u,v);p.position.copy(v);p.position.x*=mob?.55:1;p.position.y=-f*4;const q=way.getTangentAt(u);p.rotation.y=Math.atan2(q.x,q.z)*(u<.2||u>.7?1:.8);p.visible=f<.98;if(p.visible)p.pose(T*4.6+i*1.7,calm?.4:1)});
+  pop=Math.min(1,pop+dt*1.6);ang+=(angT-ang)*(calm?1:1-Math.exp(-dt*4.5));stars.forEach((s,i)=>s.visible=i===star&&f>.02);
+  const S=stars[star];if(S.visible)S.pose(T*1.5,calm?.2:.45);const spd=Math.min(1,Math.abs(angT-ang)*.25);
+  turn.position.set(mob?.12:.05,-(1-f)*4.2,1.2);turn.rotation.y=ang+(calm?.4:.35+Math.sin(T*.35)*.55);turn.scale.set(1+spd*.03,(.985+.015*pop),1+spd*.03);floor.position.y=0;floor.material.opacity=.2;
+  cam.position.set((calm?0:cx*.35)*(1-f*.6),1.35-.05*f,mob?8.6+f*2.4:7.3-f*.05);cam.lookAt(0,mob?.98-f*.36:1.0-f*.03,0);
+}
+/* 모델 카드 사진 촬영 */
+function shoot(){floor.visible=false;people.forEach(p=>p.visible=false);renderer.setPixelRatio(1);renderer.setSize(660,880,false);cam.aspect=.75;cam.updateProjectionMatrix();turn.position.set(0,0,0);
+  const V=[[.45,1.32,3.0],[-.4,1.28,3.1],[.55,1.34,2.7],[-.35,1.36,2.75],[2.6,1.2,3.4],[-.55,1.32,2.8]];
+  MODELS.forEach((m,i)=>{stars.forEach((s,j)=>s.visible=i===j);stars[i].pose(1.1,.5);turn.rotation.y=V[i][0];cam.position.set(0,V[i][1]+.08,V[i][2]);cam.lookAt(0,V[i][1],0);renderer.render(scene,cam);const im=$('#img-'+m.id);im.src=canvas.toDataURL('image/webp',.92);im.hidden=false});floor.visible=true;size()}
+shoot();const clock=new THREE.Clock();let T=10;
+renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05);T+=dt;if(show.getBoundingClientRect().bottom>0){step(dt,T);renderer.render(scene,cam)}});
+window.__film=(n=1)=>{renderer.setAnimationLoop(null);for(let i=0;i<n;i++){T+=.05;step(.05,T)}renderer.render(scene,cam)};
+</script>
+</body>
+</html>
