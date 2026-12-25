@@ -9,9 +9,9 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
 <style>
 /* 색은 향(data-scent)에 따라 통째로 바뀜 */
-:root{--bg:#e6bda4;--ink:#43302a;--deep:#5e463d;--on:#fbeee6}
-:root[data-scent=yuja]{--bg:#eadca8;--ink:#40371f;--deep:#5a4f33;--on:#faf4e1}
-:root[data-scent=jadu]{--bg:#cbb2bf;--ink:#3f2934;--deep:#5a404c;--on:#fbeef3}
+:root{--bg:#e8cebf;--ink:#43302a;--deep:#5e463d;--on:#fbeee6}
+:root[data-scent=yuja]{--bg:#e8dabd;--ink:#40371f;--deep:#5a4f33;--on:#faf4e1}
+:root[data-scent=jadu]{--bg:#d8c8cb;--ink:#3f2934;--deep:#5a404c;--on:#fbeef3}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.7 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-x:clip;transition:background .8s,color .5s}
@@ -156,11 +156,11 @@ dialog form button{min-height:48px;border:0;border-radius:99px;background:#22100
 <script>
 /* ── 내용 데이터: 문구와 가격은 여기만 고치면 됨 ── */
 const SCENTS={
- hongsi:{name:'홍시',bg:'#e6bda4',t:'#43302a',liquid:'#e3a27c',price:89000,desc:'잘 익은 감, 계피, 마른 볏짚',lead:'서리 맞은 감나무 아래, 말랑하게 익은 홍시를 반으로 가른 순간을 담았습니다.',
+ hongsi:{name:'홍시',bg:'#e8cebf',t:'#43302a',liquid:'#e3a27c',price:89000,desc:'잘 익은 감, 계피, 마른 볏짚',lead:'서리 맞은 감나무 아래, 말랑하게 익은 홍시를 반으로 가른 순간을 담았습니다.',
   notes:[['홍시 과육, 귤껍질','처음 10분',0,18],['계피, 꿀','두 시간 동안',12,44],['볏짚, 백단향','저녁까지',38,62]]},
- yuja:{name:'유자',bg:'#eadca8',t:'#40371f',liquid:'#ecd98c',price:86000,desc:'유자 껍질, 생강, 흰 나무',lead:'겨울 남쪽 마을, 유자 껍질을 손톱으로 꾹 눌렀을 때 튀어 오르는 향입니다.',
+ yuja:{name:'유자',bg:'#e8dabd',t:'#40371f',liquid:'#ecd98c',price:86000,desc:'유자 껍질, 생강, 흰 나무',lead:'겨울 남쪽 마을, 유자 껍질을 손톱으로 꾹 눌렀을 때 튀어 오르는 향입니다.',
   notes:[['유자 껍질, 청귤','처음 15분',0,24],['생강, 흰 꽃','한 시간 반',16,40],['편백, 머스크','오후까지',42,48]]},
- jadu:{name:'자두',bg:'#cbb2bf',t:'#3f2934',liquid:'#b98a9f',price:92000,desc:'검붉은 자두, 장미, 가죽',lead:'한여름 밤, 찬물에 담가 둔 자두를 베어 문 것처럼 새콤하고 짙습니다.',
+ jadu:{name:'자두',bg:'#d8c8cb',t:'#3f2934',liquid:'#b98a9f',price:92000,desc:'검붉은 자두, 장미, 가죽',lead:'한여름 밤, 찬물에 담가 둔 자두를 베어 문 것처럼 새콤하고 짙습니다.',
   notes:[['자두 껍질, 붉은 후추','처음 10분',0,16],['장미, 홍차','세 시간 동안',10,52],['가죽, 앰버','다음 날 아침까지',36,64]]}
 };
 const $=s=>document.querySelector(s),won=n=>n.toLocaleString('ko-KR')+'원';
