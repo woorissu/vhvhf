@@ -22,7 +22,7 @@
   if (gl) {
     const vs = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}', fs = `precision highp float;
 uniform sampler2D im;uniform vec2 res;uniform vec3 cam;uniform float t,amp;uniform vec4 rip[8];
-vec2 fold(vec2 u){u=abs(u);return 1.-abs(1.-mod(u,2.));}
+vec2 fold(vec2 u){float x=u.x<0.?-u.x*.22:u.x>1.?1.-(u.x-1.)*.22:u.x;return vec2(x,1.-abs(1.-mod(abs(u.y),2.)));} // 사진 밖으로 이어지는 벽과 물: 가장자리를 부드럽게 늘림
 float el(vec2 p,vec2 c,vec2 r){return length((p-c)/r);}
 void main(){
   vec2 w=cam.xy+vec2(gl_FragCoord.x,res.y-gl_FragCoord.y)/cam.z; vec2 p=vec2(w.x,w.y);
@@ -51,14 +51,14 @@ void main(){
   }
 
   let vw, vh, s, dpr, cur = 0, cam = [0, 0, 1];
-  const size = () => { vw = pin.clientWidth; vh = pin.clientHeight; s = Math.max(vw / PW, vh / PH); dpr = Math.min(devicePixelRatio || 1, 1.5, 2200 / vw); cv.width = vw * dpr; cv.height = vh * dpr; const f = Math.min(devicePixelRatio || 1, 2); fly.width = vw * f; fly.height = vh * f; };
+  const size = () => { vw = pin.clientWidth; vh = pin.clientHeight; s = Math.max(vw / PW, vh / PH); if (vw > 820) s = Math.min(s, vh / 1400); /* 옆으로 넓은 화면에서도 병이 잘리지 않게 */ dpr = Math.min(devicePixelRatio || 1, 1.5, 2200 / vw); cv.width = vw * dpr; cv.height = vh * dpr; const f = Math.min(devicePixelRatio || 1, 2); fly.width = vw * f; fly.height = vh * f; };
   const span = (p, o) => clamp((p - o.from) / (o.to - o.from)), soft = k => k * k * (3 - 2 * k), ease = k => 1 - (1 - k) ** 3, mix = (a, b, k) => a + (b - a) * k;
   const memo = new WeakMap(), set = (el, t, o) => { const k = t + '|' + o; if (memo.get(el) === k) return; memo.set(el, k); if (t !== null) el.style.transform = t; if (o !== null) { el.style.opacity = o; el.style.visibility = +o ? 'visible' : 'hidden'; } };
 
   function draw(p, time = performance.now() / 1000) {
     if (!vw) return; const wide = vw > 820;
     // 카메라: 무대 전체, 스포이드 끝, 방울을 따라 아래로, 다시 전체
-    const mid = wide ? 800 : 700, side = wide ? 170 : 0, KEY = [[0, CX - side, mid, 1], [H.lift.from + .02, CX - side, mid, 1], [H.lift.to, CX + (wide ? 90 : 0), 235, H.zoom], [H.fall.from, CX + (wide ? 90 : 0), 235, H.zoom], [H.fall.to, CX, 830, H.zoom], [H.fall.to + .05, CX, 830, H.zoom], [.82, CX + (wide ? 290 : 0), wide ? 790 : 830, wide ? .98 : .92], [1, CX + (wide ? 290 : 0), wide ? 785 : 830, wide ? 1.02 : .94]];
+    const mid = wide ? 775 : 700, side = wide ? 130 : 0, KEY = [[0, CX - side, mid, 1], [H.lift.from + .02, CX - side, mid, 1], [H.lift.to, CX + (wide ? 90 : 0), 235, H.zoom], [H.fall.from, CX + (wide ? 90 : 0), 235, H.zoom], [H.fall.to, CX, 830, H.zoom], [H.fall.to + .05, CX, 830, H.zoom], [.82, CX + (wide ? 290 : 0), wide ? 790 : 830, wide ? .98 : .92], [1, CX + (wide ? 290 : 0), wide ? 785 : 830, wide ? 1.02 : .94]];
     let i = 0; while (i < KEY.length - 2 && p > KEY[i + 1][0]) i++; const A = KEY[i], B = KEY[i + 1], k = soft(clamp((p - A[0]) / (B[0] - A[0])));
     const z = s * mix(A[3], B[3], k), x = mix(A[1], B[1], k), y = mix(A[2], B[2], k); cam = [x - vw / 2 / z, y - vh / 2 / z, z];
     world.style.transform = stage.style.transform = `translate3d(${(-cam[0] * z).toFixed(2)}px,${(-cam[1] * z).toFixed(2)}px,0) scale(${z.toFixed(5)})`;
