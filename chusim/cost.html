@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>비용안내 | 이른길 법률사무소</title>
+<meta name="description" content="채권추심 변호사 사무소 홈페이지 시안. 상담부터 재산조사, 압류, 회수까지.">
+<meta name="theme-color" content="#101c29">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+<section class="lead"><div class="scene" aria-hidden="true"><img src="images/hero-base.webp" alt=""><img class="lit" src="images/hero-light-1.webp" alt=""><img class="lit" src="images/hero-light-2.webp" alt=""><img class="lit" src="images/hero-light-3.webp" alt=""></div><div class="wrap"><h1><span><b>비용안내</b></span></h1><p>언제, 무엇에 비용이 드는지 먼저 알려드립니다.</p></div></section>
+<section class="white"><div class="wrap">
+  <div class="headrow up"><h2>비용은<br>네 가지입니다</h2><p>금액은 채권 규모와 필요한 절차에 따라 달라집니다. 상담 뒤 계약서에 적고, 적지 않은 비용은 청구하지 않습니다.</p></div>
+  <ul class="costs" data-fill="costs"></ul>
+</div></section>
+<section class="pale"><div class="wrap split">
+    <div class="up"><h2>기다린 시간도<br>받을 돈입니다</h2><p>소송을 내면 소장이 상대방에게 전달된 다음 날부터 연 12%의 지연손해금이 붙습니다. 막대를 움직여 얼마가 늘어나는지 확인해 보세요.</p><p class="fine">소송촉진 등에 관한 특례법의 법정이율로 단순 계산한 예시입니다. 실제 이율과 기간은 계약과 판결에 따라 다릅니다.</p></div>
+    <div class="calc up">
+      <label>받을 돈<output id="o-amt"></output><input type="range" min="0" max="16" value="10"></label>
+      <label>지난 기간<output id="o-mon"></output><input type="range" min="1" max="36" value="14"></label>
+      <div class="stack" aria-hidden="true"><i></i><i></i></div>
+      <p class="sum">늘어난 돈<b class="plus" aria-live="polite"></b></p>
+      <dl><div><dt>하루마다</dt><dd class="day"></dd></div><div><dt>모두 받으면</dt><dd class="all"></dd></div></dl>
+    </div>
+  </div></section>
+</main>
+<!-- 문구: js/content.js, 움직임 값: js/motion.js, 메뉴·문의폼·하단: js/site.js -->
+<script src="js/motion.js"></script>
+<script src="js/content.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
