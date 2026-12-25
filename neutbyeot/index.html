@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>늦볕 | 해가 기울면 향이 깊어집니다</title>
+<meta name="description" content="해 질 녘의 빛을 담은 향수 늦볕 (포트폴리오용 가상 브랜드)">
+<meta name="theme-color" content="#e6dfd3">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+<section id="hero" aria-label="향수 뚜껑이 열리고 향이 퍼지며 낮이 저녁으로 바뀌는 장면">
+  <div class="pin" id="pin">
+    <div id="world">
+      <img id="set" src="images/set.webp" alt="창가 볕이 드는 벽과 돌 받침" fetchpriority="high">
+      <img id="eve" src="images/dusk.webp" alt="">
+    </div>
+    <canvas id="light" aria-hidden="true"></canvas>
+    <div id="stage">
+      <img id="sb" src="images/shade-body.webp" alt=""><img id="sc" src="images/shade-cap.webp" alt="">
+      <div id="foot"></div>
+      <img id="body" src="images/body.webp" alt="늦은 볕 향수 병"><img id="bodyd" src="images/body-dusk.webp" alt="">
+      <div id="tag" class="tag" aria-hidden="true"></div>
+      <img id="cap" src="images/cap.webp" alt=""><img id="capd" src="images/cap-dusk.webp" alt="">
+    </div>
+    <canvas id="mist" aria-hidden="true"></canvas>
+  </div>
+</section>
+
+<section id="scents" aria-label="향수 고르기">
+  <div class="sky" aria-hidden="true"><i></i><i></i><i></i></div><img class="win" src="images/window.webp" alt="" loading="lazy">
+  <div class="wrap hd2"><h2 class="up">몇 시의 볕을<br>좋아하세요</h2><p class="up">해를 옮기면 그 시간의 향수가 앞으로 나옵니다.</p></div>
+  <div class="hours" aria-hidden="true"></div>
+  <div class="trio"></div>
+  <div class="sun"><label class="sr" for="sun">시간 고르기</label><input id="sun" type="range" min="0" max="2" step="0.01" value="1"><div class="marks" aria-hidden="true"></div></div>
+  <div class="wrap info" aria-live="polite"></div>
+</section>
+
+<section id="notes" aria-label="시간이 지나며 바뀌는 향"><div class="pin"><div class="air" aria-hidden="true"><i></i><i></i><i></i></div><div class="steps"></div></div></section>
+
+<section id="mood"><div class="ph"><img src="images/model.webp" alt="향수 병을 턱 가까이 든 모델" loading="lazy" decoding="async"></div><div class="warm" aria-hidden="true"></div>
+  <div class="txt"><h2 class="up" data-t="MOOD.t"></h2><p class="up" data-t="MOOD.d"></p></div></section>
+
+<section id="engrave"><div class="glassy"><div class="bt"><img src="images/bottle.webp" alt="이름을 새긴 향수 병" loading="lazy" decoding="async"><span class="tag" aria-hidden="true"><b></b><i></i></span><span class="cut" aria-hidden="true"></span></div></div>
+  <div class="txt"><h2 class="up" data-t="ENGRAVE.t"></h2><p class="up" data-t="ENGRAVE.d"></p>
+  <form class="carve up" novalidate><label class="lab" for="carve"><span>새길 글자</span><small></small></label><input id="carve" type="text" autocomplete="off"><fieldset><legend class="lab"><span>향수</span></legend><div class="pick three"></div></fieldset><button class="btn" type="submit">새겨서 담기</button></form></div></section>
+
+<section id="wear"><div class="view"><img src="images/still.webp" alt="호박빛 유리 위에 눕힌 향수 병과 꽃잎" loading="lazy" decoding="async"></div><div class="wrap"><h2 class="up" data-t="WEAR.t"></h2><ol class="spots"></ol></div></section>
+
+<section class="block" id="voices"><div class="wrap"><h2 class="up">먼저 써본 분들</h2><ul class="says"></ul><p class="note">후기는 모두 예시입니다.</p></div></section>
+</main>
+<!-- 움직임 값: js/motion.js, 문구와 가격: js/content.js, 메뉴·장바구니·신청폼·하단: js/site.js -->
+<script src="js/motion.js"></script>
+<script src="js/content.js"></script>
+<script src="js/site.js"></script>
+<script src="js/hero.js"></script>
+</body>
+</html>
