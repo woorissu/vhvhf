@@ -7,122 +7,10 @@
 <meta name="description" content="밀린 돈을 돌려받는 순서를 함께 세우는 채권추심 변호사 사무소 (포트폴리오용 가상 브랜드)">
 <meta name="theme-color" content="#c3d0da">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
-<link rel="preload" as="image" href="images/03-city.webp">
-<link rel="preload" as="image" href="images/05-walk.webp">
-<script>
-/* ───────── 움직임 값 모음: 숫자만 바꾸면 됩니다 ───────── */
-const MOTION = {
-  // [첫 화면 1] 들어올 때
-  intro: {
-    seconds: 2.6,      // 안개가 걷히고 도시가 자리 잡는 시간(초)
-    cityRise: 0.05,    // 도시가 아래에서 올라오는 거리 (화면 높이 비율)
-    zoom: 0.05         // 처음에 살짝 확대돼 있는 정도
-  },
-  // [첫 화면 2] 걷는 변호사
-  walk: {
-    stepSeconds: 1.55, // 두 걸음에 걸리는 시간(초). 클수록 느긋하게 걸음
-    start: 0.3,        // 처음 서 있는 위치 (0 왼쪽 끝, 1 오른쪽 끝)
-    rest: 2.8          // 화면 밖으로 나간 뒤 다시 들어오기까지(초)
-  },
-  // [첫 화면 3] 카메라가 옆으로 따라갈 때 레이어별 속도 (작을수록 멀리 있는 느낌)
-  depth: { sky: 0.12, city: 0.72, bridge: 1, front: 1.25 },
-  camera: { follow: 1.3, back: 0.75 },  // 따라가는 빠르기, 되돌아오는 빠르기
-  // [첫 화면 4] 안개: drift 는 좌우로 흐르는 폭(화면 너비 비율), seconds 는 한 번 오가는 시간
-  mist: [
-    { drift: 0.05, seconds: 46, opacity: 0.85 },  // 빌딩 사이
-    { drift: 0.07, seconds: 34, opacity: 0.95 },  // 다리 바로 뒤
-    { drift: 0.10, seconds: 26, opacity: 0.55 }   // 발밑
-  ],
-  // [첫 화면 5] 마우스를 움직일 때 레이어가 밀리는 폭(px). 휴대폰에서는 안 움직임
-  mouse: { sky: 4, city: 9, bridge: 16 },
-  // [첫 화면 6] 스크롤해서 다음 장면으로 넘어갈 때
-  leave: {
-    cityDown: 0.10, bridgeDown: 0.12, zoom: 0.06,  // 도시·다리가 내려가고 다가오는 정도
-    mistUp: 0.42,                                  // 안개가 차오르는 높이
-    titleUp: 0.18                                  // 제목이 위로 빠지는 거리
-  }
-};
-</script>
-<style>
-:root{--ivory:#f6f1ea;--ink:#2b323c;--soft:#59616b;--apricot:#e9b98f}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--ivory);color:var(--ink);font:400 17px/1.75 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
-a{color:inherit;text-decoration:none}
-:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:6px}
-
-/* 무대 */
-#hero{position:relative;height:215vh}
-.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#dcdedd}
-.pin img{display:block;user-select:none;-webkit-user-drag:none}
-.sky,.world,.world>*,.veil{position:absolute}
-.sky{inset:-3%;will-change:transform}
-.sky img{width:100%;height:100%;object-fit:cover;object-position:60% 0}
-.sky::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 92% 62%,#ffe2b8cc,#ffe2b800 70%);animation:glow 9s ease-in-out infinite alternate}
-@keyframes glow{from{opacity:.45}to{opacity:1}}
-.world{left:0;bottom:0;width:var(--w);height:var(--h)}
-.world>*{left:0;will-change:transform}
-.city{top:0;width:100%;transform-origin:60% 100%}
-.city img{width:100%}
-.haze{left:0!important;right:0;top:46%;height:44%;background:linear-gradient(#f3e6d800,#f1e6dabf 54%,#efe5da 62%)}
-.mist{width:124%;margin-left:-12%}
-.mist img{width:100%}
-.m0{top:52%}.m1{top:58%}.m2{top:79%}
-.bridge{top:70.52%;width:100%}
-.bridge img{width:100%}
-.bridge::after{content:"";position:absolute;inset:0;background:linear-gradient(#f5e4d23d,#f5e4d214 45%,#e8dccf66)}
-.walker{top:51.95%;height:39.2%;aspect-ratio:5/9}
-.walker i{position:absolute;left:4%;right:6%;top:92.6%;height:5.6%;border-radius:50%;background:radial-gradient(closest-side,#1f232a80,#1f232a00);transform:translateX(-4%)}
-.walker div{position:absolute;inset:0;overflow:hidden}
-.walker img{width:600%;height:400%;max-width:none;will-change:transform}
-.veil{inset:0;background:linear-gradient(#f6f1eae6,#f6f1ea 55%);opacity:0;pointer-events:none}
-
-/* 글자 */
-header{position:absolute;z-index:5;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;padding:calc(22px + env(safe-area-inset-top)) clamp(20px,5vw,72px) 22px}
-.logo{font-weight:700;font-size:20px;letter-spacing:-.03em}
-nav{display:flex;align-items:center;gap:34px;font-size:15.5px;font-weight:500}
-nav a:not(.cta){position:relative;padding:10px 0}
-nav a:not(.cta)::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-nav a:not(.cta):hover::after{transform:scaleX(1)}
-.cta{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:99px;background:var(--ink);color:#fbf7f1;font-weight:600;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.cta:hover{transform:translateY(-2px)}
-.copy{position:absolute;z-index:4;left:clamp(20px,5vw,72px);top:19.5svh;width:min(640px,calc(100% - 40px));will-change:transform}
-h1{margin:0;font-weight:700;font-size:clamp(44px,min(5.4vw,11svh),98px);line-height:1.14;letter-spacing:-.05em}
-h1 span{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
-h1 b{display:block;font-weight:inherit;transform:translateY(108%);animation:up 1.5s .35s cubic-bezier(.16,.8,.2,1) forwards}
-h1 span+span b{animation-delay:.55s}
-@keyframes up{to{transform:none}}
-.copy p{margin:22px 0 0;max-width:27em;font-size:clamp(16px,1.3vw,19px);color:#414955}
-.copy .cta{margin-top:28px;min-height:54px;padding:0 28px;font-size:16.5px}
-.copy p,.copy .cta-w{opacity:0;animation:in 1.4s 1.15s ease-out forwards}.copy .cta-w{animation-delay:1.4s}
-@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.next{position:absolute;z-index:4;inset:0;display:grid;place-content:center;text-align:center;padding:0 24px;opacity:0;pointer-events:none;will-change:transform}
-.next p{margin:0;font-size:clamp(28px,4vw,58px);font-weight:600;line-height:1.36;letter-spacing:-.045em}
-footer{padding:26px clamp(20px,5vw,72px) 34px;font-size:14px;color:var(--soft)}
-#say{position:fixed;z-index:9;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));padding:14px 22px;border-radius:99px;background:var(--ink);color:#fbf7f1;font-size:15px;white-space:nowrap;opacity:0;transform:translate(-50%,16px);transition:opacity .4s,transform .4s;pointer-events:none}
-#say.on{opacity:1;transform:translate(-50%,0)}
-
-@media(max-width:820px){
-  header{padding-top:calc(14px + env(safe-area-inset-top))}
-  nav a:not(.cta){display:none}
-  .copy{top:calc(84px + env(safe-area-inset-top))}
-  h1{font-size:clamp(38px,min(11.8vw,6.6svh),64px)}
-  .copy p{margin-top:12px;font-size:16px;line-height:1.6;max-width:19em}
-  .copy .cta-w,.pc{display:none}
-}
-/* 가로로 눕힌 휴대폰 */
-@media(max-height:480px){nav a:not(.cta){display:none}.copy{top:74px}.copy p{margin-top:8px}.copy .cta-w{display:none}}
-/* 움직임 줄이기를 켠 기기 */
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  #hero{height:auto}.pin{position:relative}
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  h1 b{transform:none}.copy p,.copy .cta-w{opacity:1}
-  .next{display:none}
-}
-</style>
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<main>
 <section id="hero" aria-label="첫 화면">
   <div class="pin">
     <div class="sky" id="sky"><img src="images/02-sky.webp" alt=""></div>
@@ -131,84 +19,51 @@ footer{padding:26px clamp(20px,5vw,72px) 34px;font-size:14px;color:var(--soft)}
       <div class="mist m0"><img src="images/04-mist-a.webp" alt=""></div>
       <div class="haze" id="haze"></div>
       <div class="mist m1"><img src="images/04-mist-b.webp" alt=""></div>
-      <div class="bridge" id="bridge"><img src="images/03-bridge.webp" alt=""></div>
+      <div class="bridge" id="bridge"></div>
       <div class="walker" id="walker"><i></i><div><img id="cells" src="images/05-walk.webp" alt="서류 가방을 들고 다리를 건너는 변호사"></div></div>
       <div class="mist m2"><img src="images/04-mist-c.webp" alt=""></div>
     </div>
     <div class="veil" id="veil"></div>
-    <header>
-      <a class="logo" href="#hero">이른길 법률사무소</a>
-      <nav aria-label="주요 메뉴">
-        <a href="#about" data-soon>변호사 소개</a><a href="#process" data-soon>진행 절차</a><a href="#cases" data-soon>성공사례</a>
-        <a class="cta" href="#contact" data-soon>상담 문의</a>
-      </nav>
-    </header>
     <div class="copy" id="copy">
       <h1><span><b>밀린 돈에도</b></span><span><b>길은 있습니다</b></span></h1>
       <p>받을 돈의 증거를 모으고, 돌려받는 순서를 세웁니다.<br class="pc"> 첫 상담부터 강제집행까지 변호사가 함께 걷습니다.</p>
-      <div class="cta-w"><a class="cta" href="#contact" data-soon>내 상황 상담하기</a></div>
+      <div class="cta-w"><a class="btn" href="#contact">내 상황 상담하기</a></div>
     </div>
     <div class="next" id="next"><p>혼자 재촉하던 시간,<br>이제 절차에 맡기세요</p></div>
   </div>
 </section>
-<footer>이른길 법률사무소는 포트폴리오용 가상 브랜드이며, 인물과 배경은 AI로 만든 이미지입니다.</footer>
-<div id="say" role="status" aria-live="polite"></div>
 
-<script>
-const $=q=>document.querySelector(q),M=MOTION,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const hero=$('#hero'),world=$('#world'),el={sky:$('#sky'),city:$('#city'),haze:$('#haze'),bridge:$('#bridge'),walker:$('#walker'),cells:$('#cells'),veil:$('#veil'),copy:$('#copy'),next:$('#next')},mist=[...document.querySelectorAll('.mist')];
-const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ease=t=>1-(1-t)**4,smooth=(a,b,v)=>{const t=clamp((v-a)/(b-a));return t*t*(3-2*t)};
-let vw,vh,W,H,size;
-function fit(){
-  vw=hero.clientWidth;vh=$('.pin').clientHeight;const tall=vw<vh*.9;
-  H=tall?vh*.86:Math.max(vh,vw*1.1*9/16);W=H*16/9;
-  world.style.setProperty('--w',W+'px');world.style.setProperty('--h',H+'px');size=H*.392*5/9;
-}
-// 걸음 하나하나가 바닥에 붙어 보이도록, 두 걸음에 나아가는 거리를 그림에서 잰 값으로 맞춤
-const STRIDE=.2128*9/16,CELLS=24;
-let time=0,x=M.walk.start,step=0,pause=0,cam=null,mx=0,my=0,tx=0,ty=0;
-function draw(dt){
-  time+=dt;
-  const top=-hero.getBoundingClientRect().top,s=calm?0:clamp(top/(hero.offsetHeight-vh)),L=M.leave,D=M.depth;
-  const half=size/2/W;
-  if(calm)x=.66;
-  else if(pause>0){if((pause-=dt)<=0)x=-half*1.2}
-  else{x+=STRIDE*dt/M.walk.stepSeconds;step+=dt/M.walk.stepSeconds;if(x>1+half*1.2)pause=M.walk.rest}
-  // 카메라: 걷는 사람을 화면 오른쪽 3분의 1쯤에 두고 천천히 따라감
-  const room=W-vw,aim=clamp(((pause>0?0:x)*W-vw*(vw<vh*.9?.5:.62))/room)*room;
-  cam=cam===null?aim:cam+(aim-cam)*(1-Math.exp(-dt*(pause>0||aim<cam?M.camera.back:M.camera.follow)));
-  const k=1-Math.exp(-dt*3);mx+=(tx-mx)*k;my+=(ty-my)*k;
-  const i=calm?1:ease(clamp(time/M.intro.seconds)),o=1-i,g=smooth(0,1,s);
-  const put=(e,px,py,z=1)=>e.style.transform=`translate3d(${px.toFixed(2)}px,${py.toFixed(2)}px,0) scale(${z.toFixed(4)})`;
-  put(el.sky,-cam*D.sky*.2-mx*M.mouse.sky,-my*M.mouse.sky-g*vh*.02,1.01+o*M.intro.zoom*.4);
-  const cy=o*M.intro.cityRise*vh+g*L.cityDown*vh-my*M.mouse.city*.4,z=1+o*M.intro.zoom+g*L.zoom;
-  put(el.city,-cam*D.city-mx*M.mouse.city,cy,z);
-  el.haze.style.transform=`translate3d(0,${cy.toFixed(2)}px,0)`;
-  const by=o*M.intro.cityRise*vh*1.6+g*L.bridgeDown*vh-my*M.mouse.bridge*.25,bx=-cam*D.bridge-mx*M.mouse.bridge;
-  put(el.bridge,bx,by);
-  put(el.walker,bx+x*W-size*.475,by);
-  const c=calm?6:Math.floor(step*CELLS)%CELLS;
-  el.cells.style.transform=`translate(${-(c%6)*100/6}%,${-Math.floor(c/6)*25}%)`;
-  mist.forEach((e,n)=>{const m=M.mist[n],d=[D.city,(D.city+1)/2,D.front][n];
-    put(e,-cam*d*.9+Math.sin(time*6.283/m.seconds+n*2.1)*m.drift*vw+(n%2?1:-1)*o*vw*.06,by*.5-g*L.mistUp*vh*[.55,.8,1][n],1+g*.5);
-    e.style.opacity=clamp(m.opacity*(1+o*.4)+g*.4)});
-  el.veil.style.opacity=calm?0:Math.max(smooth(.42,.86,s),o*.55);
-  if(!calm){
-    put(el.copy,0,-g*L.titleUp*vh);el.copy.style.opacity=1-smooth(.18,.5,s);el.copy.style.visibility=s>.52?'hidden':'';
-    const n=smooth(.62,.92,s);el.next.style.opacity=n;put(el.next,0,(1-n)*vh*.05);
-  }
-}
-let last=0,seen=true,raf=0,film=false;
-const loop=t=>{raf=0;if(!seen||document.hidden||film)return;draw(Math.min(.05,(t-last)/1000||.016));last=t;raf=requestAnimationFrame(loop)};
-const go=()=>{if(calm){draw(.016);return}if(!raf&&seen&&!document.hidden&&!film){last=performance.now();raf=requestAnimationFrame(loop)}};
-addEventListener('resize',()=>{fit();cam=null;draw(0)});
-document.addEventListener('visibilitychange',go);
-new IntersectionObserver(e=>{seen=e[0].isIntersecting;go()}).observe(hero);   // 화면에 보일 때만 움직임
-if(matchMedia('(hover:hover)').matches)addEventListener('pointermove',e=>{tx=e.clientX/innerWidth*2-1;ty=e.clientY/innerHeight*2-1},{passive:true});
-// 아직 만들지 않은 화면으로 가는 버튼
-let hush;document.querySelectorAll('[data-soon]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const t=$('#say');t.textContent='이 화면은 아직 준비 중입니다';t.classList.add('on');clearTimeout(hush);hush=setTimeout(()=>t.classList.remove('on'),2200)}));
-fit();draw(0);
-Promise.all([...document.querySelectorAll('.pin img')].map(i=>i.decode().catch(()=>{}))).then(()=>{time=0;go();window.__film=n=>{film=true;for(let i=0;i<n;i++)draw(1/60)}});
-</script>
+<section id="steps" aria-labelledby="st">
+  <div class="stage">
+    <div class="wrap steps-head"><div><h2 id="st">돈을 돌려받는<br>여섯 걸음</h2><p>모든 단계를 다 거치지는 않습니다. 상황에 맞는 곳에서 시작하고, 해결되면 멈춥니다.</p></div><div class="meter" aria-hidden="true"><span>1 / 6</span><i></i></div></div>
+    <div class="far" aria-hidden="true"><img src="images/03-city.webp" alt=""></div>
+    <div class="fog" aria-hidden="true"><img src="images/04-mist-b.webp" alt=""></div>
+    <div class="near" aria-hidden="true"></div>
+    <ol class="wrap plain"></ol>
+    <div class="man" aria-hidden="true"><i></i><div><img src="images/05-walk.webp" alt=""></div></div>
+  </div>
+</section>
+
+<section class="block" id="people">
+  <div class="wrap">
+    <div class="split"><h2 class="up">끝까지 함께<br>걷는 두 사람</h2><a class="more up" href="lawyers.html">변호사 소개 보기</a></div>
+    <div class="duo"></div>
+  </div>
+</section>
+
+<section class="block cases" id="cases">
+  <div class="wrap">
+    <div class="split"><h2 class="up">이렇게<br>돌려받았습니다</h2><a class="more up" href="cases.html">성공사례 모두 보기</a></div>
+    <div class="list"></div>
+    <p class="note">이해를 돕기 위해 지어낸 예시입니다. 결과는 사건마다 다를 수 있습니다.</p>
+  </div>
+</section>
+</main>
+<!-- 움직임 값: js/motion.js, 문구: js/content.js, 메뉴·문의폼·하단: js/site.js -->
+<script src="js/motion.js"></script>
+<script src="js/content.js"></script>
+<script src="js/site.js"></script>
+<script src="js/hero.js"></script>
+<script src="js/walk.js"></script>
 </body>
 </html>
