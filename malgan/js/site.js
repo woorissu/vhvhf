@@ -1,12 +1,21 @@
 /* 모든 페이지가 함께 쓰는 메뉴, 상담 신청서, 하단, 화면 채우기 */
 const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)];
 const M = MOTION, calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
-document.documentElement.style.cssText = `--rise:${M.reveal.distance}px;--rs:${M.reveal.seconds}s;--len:${M.hero.length}`;
+document.documentElement.style.cssText = `--rise:${M.reveal.distance}px;--rs:${M.reveal.seconds}s;--snap:${M.snap.seconds}s;--gap:${M.snap.gap}s`;
 const won = n => n.toLocaleString('ko-KR') + '원', man = n => (n / 1e4).toLocaleString('ko-KR') + '만 원';
 const jump = el => el.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
 const ITEMS = Object.fromEntries(FIELDS.flatMap(f => f.items.map(x => [x.id, { ...x, f }])));
 // 사진: small 은 좁은 화면에서 쓸 사진 이름
 const pic = (n, alt, cls = '', small) => `<picture class="pic ${cls}">${small ? `<source media="(max-width:820px)" srcset="img/${small}.jpg">` : ''}<img src="img/${n}.jpg" alt="${alt}" loading="lazy" decoding="async"></picture>`;
+
+// 폴라로이드: 화면에 들어올 때 플래시가 터지고 사진이 또렷해짐. tone 이 있으면 배경이 투명한 사진을 색 커튼 앞에 세움
+const TONE = { eye: 'cut-main.webp', nose: 'cut-side.webp', line: 'cut-laugh.webp', skin: 'cut-wink.webp', petit: 'petit.jpg' };
+const pola = (src, tone, cls = '', i = 0, alt = '') => `<div class="pola ${tone && src.endsWith('webp') ? 't-' + tone : 'full'} ${cls}" style="--n:${i}"><div class="shot"><img src="img/${src}" alt="${alt}" loading="lazy" decoding="async"></div></div>`;
+const ICON = { tel: '<path d="M6.5 3.5l3 4-2 2.2a13 13 0 0 0 6.8 6.8l2.2-2 4 3c0 2-1.6 3.5-3.5 3.5A14.5 14.5 0 0 1 3 7c0-1.900 1.500-3.500 3.500-3.500z"/>', talk: '<path d="M12 4c5 0 9 3 9 6.900s-4 6.900-9 6.900l-1.500-.1L6.500 21l.8-4C4.700 15.800 3 13.500 3 10.900 3 7 7 4 12 4z"/>', cal: '<path d="M4 6.500h16V20H4zM4 10.500h16M8.500 4v4M15.500 4v4M9 15l2.200 2.200L15.500 13"/>' };
+const icon = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[n]}</svg>`;
+// 지금 진료 중인지 (한국 시간)
+const seoul = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Seoul' })), today = seoul.getDay(), span = h => h ? `${h[0]}:00 ~ ${h[1]}:00` : '휴진';
+const state = () => { const h = SITE.week[today], t = seoul.getHours() + seoul.getMinutes() / 60; return !h ? '오늘은 휴진입니다' : t < h[0] ? `오늘 ${h[0]}시에 시작합니다` : t >= h[1] ? '오늘 진료가 끝났습니다' : today !== 6 && t >= 13 && t < 14 ? '점심시간입니다' : '지금 진료 중입니다'; };
 
 /* 메뉴 */
 const here = location.pathname.split('/').pop() || 'index.html';
@@ -19,7 +28,7 @@ const menu = on => { head.classList.toggle('open', on); burger.setAttribute('ari
 burger.onclick = () => menu(!head.classList.contains('open'));
 $('#menu').addEventListener('click', e => e.target.closest('a') && menu(false));
 addEventListener('keydown', e => e.key === 'Escape' && menu(false));
-const bar = () => { const hero = $('#hero'); head.classList.toggle('solid', scrollY > (hero ? innerHeight * .3 : 40)); };
+const bar = () => { const hero = $('#hero'); head.classList.toggle('solid', scrollY > (hero ? 120 : 40)); };
 addEventListener('scroll', bar, { passive: true }); bar();
 
 /* 담은 이벤트: 페이지를 옮겨도 남아 있음 */
@@ -42,8 +51,8 @@ document.addEventListener('click', e => {
 const opts = (name, list, type = 'radio') => list.map(v => `<label><input type="${type}" name="${name}" value="${v}"><span>${v}</span></label>`).join('');
 $('main').insertAdjacentHTML('afterend', `<section id="contact" class="block"><div class="wrap ask">
 <aside><h2>상담 예약</h2><p>영업시간 안에 전화로 시간을 정해 드립니다. 상담한 날 결정하지 않으셔도 됩니다.</p>
-<div class="ways"><button type="button" data-way="전화 상담"><b>전화 상담</b>${SITE.tel}</button><button type="button" data-way="카카오톡 상담"><b>카카오톡 상담</b>평일 10:00 ~ 18:00</button><button type="button" data-way="네이버 예약"><b>네이버 예약</b>빈 시간 바로 확인</button></div>
-<dl>${SITE.hours.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl><p class="note">${SITE.lunch}</p></aside>
+<div class="ways"><button type="button" data-way="전화 상담">${icon('tel')}<span><b>전화 상담</b>${SITE.tel}</span></button><button type="button" class="kakao" data-way="카카오톡 상담">${icon('talk')}<span><b>카카오톡 상담</b>평일 10:00 ~ 18:00</span></button><button type="button" class="naver" data-way="네이버 예약">${icon('cal')}<span><b>네이버 예약</b>빈 시간 바로 확인</span></button></div>
+${pola('cut-side.webp', 'nose', 'up', 0)}</aside>
 <form novalidate><div id="picked" aria-live="polite" hidden></div>
 <div class="pair"><div data-need="name"><label class="lab" for="f-name"><span>이름 <em>*</em></span></label><input id="f-name" name="name" type="text" autocomplete="name" placeholder="예) 홍길동" aria-describedby="e-name"><p class="err" id="e-name">이름을 적어주세요.</p></div>
 <div data-need="phone"><label class="lab" for="f-phone"><span>연락처 <em>*</em></span></label><input id="f-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="010-1234-5678" aria-describedby="e-phone"><p class="err" id="e-phone">연락받으실 번호를 끝까지 적어주세요.</p></div></div>
@@ -109,11 +118,17 @@ const deal = e => `<article class="deal in"><header><small>${FIELDS.find(f => f.
 
 /* 화면 채우기: data-fill 이름과 같은 함수가 내용을 넣음 */
 const FILL = {
-  look: e => e.outerHTML = LOOK.map(l => { const f = FIELDS.find(x => x.id === l.f); return `<div class="say"><h2>${f.t}</h2><p>${l.d}</p><ul>${l.go.map(id => `<li><a href="treatments.html#${id}"><span>${ITEMS[id].t}</span><small>${ITEMS[id].cell[0]}</small></a></li>`).join('')}</ul><a class="more" href="treatments.html#${f.id}">${f.t} 시술 전체</a></div>`; }).join(''),
-  grid: e => e.innerHTML = FIELDS.map((f, i) => `<li class="up" style="--i:${i}"><a href="treatments.html#${f.id}">${pic(f.img, '')}<div><h3>${f.t}</h3><p>${f.d}</p></div></a></li>`).join(''),
+  bar: e => { const v = EVENTS.find(x => x.main); e.innerHTML = [['#place', 'camera', state(), `${'일월화수목금토'[today]}요일 <em>${span(SITE.week[today])}</em>`], ['event.html', 'cherry', '이달의 이벤트', `${v.t} <em>${man(v.now)}</em>`], ['#cost', 'tint', '예상 비용 확인', `시술 ${Object.keys(ITEMS).length}가지 영수증`], ['#contact', 'mirror', '상담 예약', '첫 상담 약 1시간']].map(([u, p, t, d]) => `<a href="${u}"><img src="img/p-${p}.webp" alt=""><span><b>${t}</b>${d}</span></a>`).join(''); },
+  grid: e => e.innerHTML = FIELDS.map((f, i) => `<li class="snap" style="--n:${i}"><a href="treatments.html#${f.id}">${pic(f.img, '')}<div><h3>${f.t}</h3><p>${f.d}</p></div></a></li>`).join(''),
   worry: e => {
-    e.innerHTML = `<ul class="worry" role="tablist" aria-label="고민">${WORRY.map((w, i) => `<li role="presentation"><button type="button" role="tab" id="w-${i}" aria-controls="w-p" aria-selected="${!i}">${w.t}</button></li>`).join('')}</ul><div class="found" id="w-p" role="tabpanel"></div>`;
-    const bs = $$('button', e), p = $('.found', e), show = (i, move) => { bs.forEach((b, k) => b.setAttribute('aria-selected', k === i)); p.setAttribute('aria-labelledby', 'w-' + i); p.innerHTML = `<p class="lead2 in">${WORRY[i].d}</p>${WORRY[i].go.map(id => { const x = ITEMS[id]; return `<a class="in" href="treatments.html#${id}"><h3>${x.t}</h3><p>${x.one}</p><span>${x.cell[0]}<br>일상 복귀 ${x.cell[4]}</span></a>`; }).join('')}`; if (move) rise(p); };
+    e.innerHTML = `<div class="look"></div><div><ul class="worry" role="tablist" aria-label="고민">${WORRY.map((w, i) => `<li role="presentation"><button type="button" role="tab" id="w-${i}" aria-controls="w-p" aria-selected="${!i}">${w.t}</button></li>`).join('')}</ul><div class="found" id="w-p" role="tabpanel"></div></div>`;
+    const bs = $$('button', e), p = $('.found', e), look = $('.look', e); let now;
+    const show = (i, move) => {
+      const w = WORRY[i], f = ITEMS[w.go[0]].f.id; bs.forEach((b, k) => b.setAttribute('aria-selected', k === i)); p.setAttribute('aria-labelledby', 'w-' + i);
+      if (f !== now) { now = f; look.innerHTML = pola(TONE[f], f, move ? 'on' : 'up'); if (!move) return void (look.dataset.first = 1, fillIn(w)); } // 부위가 바뀌면 사진도 플래시와 함께 바뀜
+      fillIn(w); if (move) rise(p);
+    };
+    const fillIn = w => p.innerHTML = `<p class="lead2 in">${w.d}</p><div class="hits">${w.go.map(id => { const x = ITEMS[id], k = COST[id]; return `<a class="in" href="treatments.html#${id}"><h3>${x.t}</h3><p>${x.one}</p><dl><div><dt>시간</dt><dd>${x.cell[0]}</dd></div><div><dt>일상 복귀</dt><dd>${x.cell[4]}</dd></div><div><dt>비용</dt><dd>${k.unit ? k.unit + ' ' : ''}${man(k.cost * 1e4)}</dd></div></dl></a>`; }).join('')}</div>`;
     bs.forEach((b, i) => b.onclick = () => show(i, true)); show(0);
   },
   menu: e => {
@@ -128,8 +143,8 @@ const FILL = {
   deals: e => e.innerHTML = EVENTS.filter(x => x.main).map(deal).join(''),
   dealsall: e => { const l = [{ t: '전체' }, ...FIELDS.filter(f => EVENTS.some(x => x.f === f.id))]; tabs(e, l, f => `<div class="deals">${EVENTS.filter(x => !f.id || x.f === f.id).map(deal).join('')}</div>`); },
   month: e => e.textContent = `${new Date().getMonth() + 1}월 이벤트`, rules: e => e.innerHTML = EVENT_RULES.map(r => `<li>${r}</li>`).join(''),
-  minor: e => e.innerHTML = MINOR.docs.map(([t, d], i) => `<li class="up" style="--i:${i}"><h3>${t}</h3><p>${d}</p></li>`).join(''),
-  minorrows: e => e.innerHTML = MINOR.rows.map(([t, w, d]) => `<div><dt>${t}</dt><dd><b>${w}</b>${d}</dd></div>`).join(''),
+  minor: e => e.innerHTML = MINOR.rows.map(([t, w, d, c], i) => `<li class="up" style="--i:${i}"><i class="tag t-${c}">${w}</i><h3>${t}</h3><p>${d}</p></li>`).join(''),
+  papers: e => e.innerHTML = MINOR.docs.map(([t, d]) => `<li><h4>${t}</h4><p>${d}</p></li>`).join(''),
   cost: e => {
     const st = { f: 0, id: 'suture', sleep: 0, age: 0 }, radio = (n, l, v) => `<div class="pick auto">${l.map(([k, t]) => `<label><input type="radio" name="c-${n}" value="${k}"${k == v ? ' checked' : ''}><span>${t}</span></label>`).join('')}</div>`;
     e.innerHTML = '<form class="ask3" aria-label="비용 확인"></form><div class="slot"><div class="mouth" aria-hidden="true"></div><div class="feed"><div class="paper" aria-live="polite"></div></div></div>';
@@ -154,12 +169,16 @@ const FILL = {
     f.addEventListener('change', v => { const n = v.target.name.slice(2), a = v.target.value; st[n] = n === 'id' ? a : +a; if (n === 'f') st.id = FIELDS[st.f].items[0].id; if (n === 'f' || n === 'id') st.sleep = 0; if (n !== 'age') { ask(); $(`[name=c-${n}]:checked`, f)?.focus({ preventScroll: true }); } print(true); });
     ask(); print(false);
   },
-  steps: e => e.innerHTML = STEPS.map((s, i) => `<li class="up" style="--i:${i % 3}"><i>${i + 1}</i><div><h3>${s.t}</h3><p class="time">${s.time}</p></div><p>${s.d}</p></li>`).join(''),
+  steps: e => e.innerHTML = STEPS.map((s, i) => `<li>${s.bill ? `<div class="pola up t-${s.tone}" style="--n:${i % 3}"><div class="shot"><div class="bill"><b>견적서</b><span>시술비<i></i></span><span>마취<i></i></span><span>검사<i></i></span><span class="t">합계<i></i></span></div></div></div>` : pola(s.img, s.tone, 'up' + (s.prop ? ' thing' : ''), i % 3)}<p class="time">${s.time}</p><h3><i>${i + 1}</i>${s.t}</h3><p>${s.d}</p></li>`).join(''),
   ready: e => tabs(e, READY, g => `<ul class="ready">${g.list.map(([t, d]) => `<li class="in"><h3>${t}</h3><p>${d}</p></li>`).join('')}</ul>`),
   safe: e => e.innerHTML = SAFE.slice(0, +e.dataset.max || 99).map((s, i) => `<li class="up" style="--i:${i % 2}"><h3>${s.t}</h3><p>${s.d}</p></li>`).join(''),
   doctors: e => e.innerHTML = DOCTORS.map((d, i) => `<article class="up" style="--i:${i}"><h3>${d.name}</h3><p class="role">${d.role}</p><dl><div><dt>진료 분야</dt><dd>${d.area}</dd></div><div><dt>진료 요일</dt><dd>${d.day}</dd></div><div><dt>약력</dt><dd>${d.d.join('<br>')}</dd></div></dl></article>`).join(''),
-  hours: e => e.innerHTML = SITE.hours.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('') + `<div><dt>점심시간</dt><dd>${SITE.lunch.replace('점심시간 ', '')}</dd></div><div><dt>주소</dt><dd>${SITE.place}</dd></div><div><dt>오시는 길</dt><dd>${SITE.way}</dd></div>`,
-  faq: e => e.innerHTML = faq(FAQ.slice(0, 5)), faqall: e => e.innerHTML = faq(FAQ),
+  hours: e => {
+    const lo = 9, hi = 22, at = h => (h - lo) / (hi - lo) * 100;
+    e.innerHTML = `<div class="open up"><p class="now">${state()}</p><ol class="week">${[1, 2, 3, 4, 5, 6, 0].map(d => { const h = SITE.week[d]; return `<li${d === today ? ' class="today" aria-current="date"' : ''}><b>${'일월화수목금토'[d]}</b><span class="rod">${h ? `<i style="left:${at(h[0])}%;right:${100 - at(h[1])}%"></i>` : ''}</span><small>${span(h)}</small></li>`; }).join('')}</ol><p class="note">${SITE.lunch} 공휴일은 쉽니다.</p></div>
+<div class="map up" style="--i:1"><svg viewBox="0 0 640 440" role="img" aria-label="${SITE.way}"><rect width="640" height="440" fill="#e8eefb"/><g fill="#fff"><path d="M0 250h640v46H0zM232 0h40v440h-40zM470 0h28v250h-28zM0 96h232v22H0zM272 150h198v20H272zM498 120h142v20H498zM272 360h368v20H272z"/></g><g fill="#d5f0e3"><path d="M20 316h192v104H20z"/></g><g fill="#dbe3f6"><path d="M20 138h90v94h-90zM126 138h88v94h-88zM20 18h192v60H20zM290 18h162v114H290zM516 18h106v84H516zM516 158h106v74H516zM290 190h70v42h-70zM290 314h150v28H290zM460 314h162v28H460zM290 398h332v30H290z"/></g><path d="M0 273h640" stroke="#3c5bd0" stroke-width="7" stroke-dasharray="2 0" opacity=".25"/><path d="M150 273h102V160h138" fill="none" stroke="#1f3fa8" stroke-width="4" stroke-dasharray="1 10" stroke-linecap="round"/><g><rect x="82" y="254" width="104" height="38" rx="3" fill="#3c5bd0"/><text x="134" y="279" text-anchor="middle" fill="#fff" font-size="17">○○역 2번</text></g><path class="pinmark" d="M400 164c-17-22-26-34-26-47a26 26 0 1 1 52 0c0 13-9 25-26 47z" fill="#e0315a"/><circle class="pinmark" cx="400" cy="117" r="9" fill="#fff"/></svg><div><h3>${SITE.name}</h3><p>${SITE.place}<br>${SITE.way}</p></div></div>`;
+  },
+  faq: e => e.innerHTML = faq(FAQ.slice(0, 6)), faqall: e => e.innerHTML = faq(FAQ),
   alert: e => e.innerHTML = ALERT.map(a => `<li>${a}</li>`).join(''),
   plan: e => {
     const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`, day = d => `${d.getMonth() + 1}월 ${d.getDate()}일`, wk = d => '일월화수목금토'[d.getDay()];
@@ -180,7 +199,7 @@ $$('[data-pic]').forEach(e => e.outerHTML = pic(e.dataset.pic, e.dataset.alt || 
 
 /* 화면에 들어올 때 한 번만 */
 const see = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); see.unobserve(e.target); } }), { rootMargin: '0px 0px -8%' });
-$$('.up').forEach(e => see.observe(e));
+$$('.up,.snap').forEach(e => see.observe(e));
 // 다른 페이지에서 특정 위치로 들어왔을 때
 if (location.hash.length > 1 && here !== 'treatments.html') addEventListener('load', () => document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' }));
 
