@@ -12,31 +12,31 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;overflow-x:clip}
 body{margin:0;background:var(--blue);color:var(--navy);font:500 17px/1.7 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-x:clip}
-h1,h2,h3{font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-weight:700;line-height:1.1;margin:0;text-wrap:balance}
+h1,h2,h3{font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
 p{margin:0}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid currentColor;outline-offset:4px}
 main{position:relative}
 .hero{position:relative;height:100svh;min-height:620px;overflow:hidden}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2;touch-action:pan-y}
 nav{position:relative;z-index:3;display:flex;justify-content:flex-end;align-items:center;gap:clamp(16px,3vw,40px);padding:16px clamp(20px,5vw,72px)}
-nav a{text-decoration:none;font-weight:700;min-height:44px;display:flex;align-items:center}
-nav b{margin-right:auto;display:flex;align-items:center;gap:10px;font-weight:700}
+nav a{text-decoration:none;font-weight:600;min-height:44px;display:flex;align-items:center}
+nav b{margin-right:auto;display:flex;align-items:center;gap:10px;font-weight:600}
 nav b::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--egg)}
 nav b.off::before{background:#8595b0}
-h1{position:absolute;z-index:1;top:84px;left:clamp(16px,4vw,60px);right:clamp(16px,4vw,60px);display:flex;justify-content:space-between;color:#f7f3e8;font-size:27vw;line-height:.86;pointer-events:none}
+h1{position:absolute;z-index:1;top:84px;left:clamp(16px,4vw,60px);right:clamp(16px,4vw,60px);display:flex;gap:.16em;color:#f7f3e8;font-size:9vw;line-height:.86;pointer-events:none}
 h1 span{display:block;transform-origin:50% 0;will-change:transform}
 .hero>div{position:absolute;z-index:3;left:clamp(20px,5vw,72px);bottom:clamp(28px,5vw,60px);max-width:290px}
-.hero>div p{font-weight:700;font-size:19px;line-height:1.55}
-.btn{display:inline-flex;align-items:center;min-height:54px;padding:0 28px;margin-top:20px;border:0;border-radius:99px;background:var(--chili);color:#fff;font-weight:700;text-decoration:none;transition:transform .25s}
+.hero>div p{font-weight:600;font-size:19px;line-height:1.55}
+.btn{display:inline-flex;align-items:center;min-height:54px;padding:0 28px;margin-top:20px;border:0;border-radius:99px;background:var(--chili);color:#fff;font-weight:600;text-decoration:none;transition:transform .25s}
 .btn:hover{transform:translateY(-3px)}.btn:active{transform:scale(.95)}
 .tape{position:relative;z-index:3;overflow:hidden;color:#fff;background:var(--chili);transform:rotate(-1.6deg) scale(1.03);padding:12px 0}
 .tape div{display:flex;width:max-content;animation:run 26s linear infinite}
-.tape span{font:800 clamp(24px,3.4vw,42px)/1.2 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;padding-right:1.1em;white-space:nowrap}
+.tape span{font:600 clamp(24px,3.4vw,42px)/1.2 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;padding-right:1.1em;white-space:nowrap}
 @keyframes run{to{transform:translateX(-50%)}}
 #line{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
 #line path{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .make{position:relative;padding:clamp(90px,12vw,180px) clamp(20px,5vw,72px) clamp(60px,8vw,110px)}
-.make>h2{font-size:clamp(42px,7vw,104px);max-width:9em;position:relative;z-index:2}
+.make>h2{font-size:clamp(32.5px,4.02vw,59px);max-width:9em;position:relative;z-index:2}
 .make li{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(24px,7vw,110px);margin-top:clamp(60px,8vw,110px)}
 .make ol{list-style:none;margin:0;padding:0;position:relative;z-index:2}
 .make li:nth-child(even) figure{order:2}
@@ -44,12 +44,12 @@ h1 span{display:block;transform-origin:50% 0;will-change:transform}
 .make figure img{width:100%;height:112%;object-fit:cover;display:block;will-change:transform}
 .make li:nth-child(odd) div{justify-self:start}.make li:nth-child(even) div{justify-self:end}
 .make li div{max-width:370px}
-.make h3{font-size:clamp(32px,4vw,56px)}
-.make time{display:inline-block;background:var(--egg);color:var(--navy);font-weight:800;border-radius:99px;padding:4px 16px;margin-bottom:16px}
+.make h3{font-size:clamp(26.5px,2.91vw,41px)}
+.make time{display:inline-block;background:var(--egg);color:var(--navy);font-weight:600;border-radius:99px;padding:4px 16px;margin-bottom:16px}
 .make li p{margin-top:14px}
 .menu{position:relative;background:var(--egg);color:var(--navy);padding:clamp(72px,9vw,130px) 0}
 .menu>header{display:flex;justify-content:space-between;align-items:end;gap:20px;padding:0 clamp(20px,5vw,72px)}
-.menu h2{font-size:clamp(42px,7vw,104px)}
+.menu h2{font-size:clamp(32.5px,4.02vw,59px)}
 .arrows{display:flex;gap:8px}
 .arrows button{width:56px;height:56px;border:0;border-radius:50%;background:var(--navy);color:#fff;font-size:24px;line-height:1;transition:transform .2s}
 .arrows button:hover{transform:scale(1.1)}
@@ -57,19 +57,19 @@ h1 span{display:block;transform-origin:50% 0;will-change:transform}
 .rail::-webkit-scrollbar{display:none}
 .rail article{flex:0 0 clamp(268px,29vw,390px);scroll-snap-align:start;background:var(--c);color:var(--t);border-radius:32px;padding:22px 26px 28px;overflow:hidden}
 .rail img{width:108%;aspect-ratio:1;margin:0 -4% 14px;display:block;will-change:transform}
-.rail h3{font-size:clamp(30px,3vw,42px)}
+.rail h3{font-size:clamp(25px,2.31vw,32.5px)}
 .rail p{margin:10px 0 18px;min-height:3.4em}
-.rail b{font-size:22px;font-weight:800}
+.rail b{font-size:20.5px;font-weight:600}
 .come{position:relative;padding:clamp(90px,12vw,170px) clamp(20px,5vw,72px) 30px}
-.come h2{font-size:clamp(48px,10.5vw,168px);position:relative;z-index:2}
+.come h2{font-size:clamp(36px,5.28vw,82px);position:relative;z-index:2}
 .come dl{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:clamp(44px,6vw,80px) 0 0}
-.come dt{color:var(--navy);font-weight:800}.come dd{margin:6px 0 0;font-size:19px}
+.come dt{color:var(--navy);font-weight:600}.come dd{margin:6px 0 0;font-size:19px}
 .come .end{height:clamp(170px,24vw,330px)}
 .come small{position:relative;z-index:2;display:block;font-size:14px;color:#46526c}
 @media(max-width:760px){
  body{font-size:16px}
  nav a:nth-of-type(1),nav a:nth-of-type(2){display:none}
- h1{font-size:30vw;top:74px}
+ h1{font-size:16.74vw;top:74px}
  .hero>div{right:20px;max-width:none}
  .make li{grid-template-columns:minmax(0,1fr);gap:26px}
  .make li:nth-child(even) figure{order:0}
