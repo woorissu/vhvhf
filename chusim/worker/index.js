@@ -103,14 +103,23 @@ async function upload(req, env) {
   return json({ url: `files/${id}` });
 }
 
+/* 새 문의 알림 메일: 홈페이지 주인이 메일만 보고 바로 연락할 수 있게 모두 적음 */
+function mail(a, env, admin) {
+  const rows = [['이름', a.name], ['연락처', a.phone], ['채권 금액', a.amount], ['문의 분야', a.field], ['알게 된 경로', a.route]], one = s => s.replace(/\s+/g, ' ');
+  return {
+    to: env.NOTIFY_TO, from: { email: env.NOTIFY_FROM, name: '홈페이지 상담 문의' }, subject: `[새 상담 문의] ${one(a.name)}님, ${one(a.amount)}`,
+    text: `홈페이지에 새 상담 문의가 들어왔습니다.\n\n${rows.map(r => r.join(': ')).join('\n')}\n\n상담 내용\n${a.text}\n\n관리자에서 보기: ${admin}`,
+    html: `<div style="max-width:560px;margin:0 auto;padding:24px 16px;font-family:'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:16px;line-height:1.7;color:#17222d"><p style="margin:0 0 6px;font-size:21px;font-weight:bold">새 상담 문의가 들어왔습니다</p><p style="margin:0 0 20px;font-size:23px;font-weight:bold"><a href="tel:${esc(a.phone)}" style="color:#2f5d86">${esc(a.phone)}</a></p><table style="width:100%;border-collapse:collapse;border-top:1px solid #dde3e9">${rows.map(([k, v]) => `<tr><td style="padding:9px 0;width:110px;color:#5b6875;border-bottom:1px solid #dde3e9">${k}</td><td style="padding:9px 0;border-bottom:1px solid #dde3e9">${esc(v)}</td></tr>`).join('')}</table><p style="margin:22px 0 6px;font-weight:bold">상담 내용</p><p style="margin:0 0 26px">${esc(a.text).replace(/\n/g, '<br>')}</p><a href="${esc(admin)}" style="display:inline-block;padding:13px 24px;border-radius:10px;background:#17222d;color:#ffffff;text-decoration:none;font-weight:bold">관리자에서 보기</a></div>`
+  };
+}
+
 async function ask(req, env, ctx, d) {
   if (d.website) return json({ ok: true }); // 사람 눈에 안 보이는 칸을 채운 자동 프로그램
   const a = { name: text(d.name, 40), phone: text(d.phone, 13), amount: text(d.amount, 40), field: (Array.isArray(d.field) ? d.field : []).slice(0, 3).map(f => text(f, 30)).filter(Boolean).join(', '), route: text(d.route, 40), text: text(d.text, 500) };
   if (a.name.length < 2 || !/^0\d{1,2}-\d{3,4}-\d{4}$/.test(a.phone) || !a.text || d.agree !== true) throw new Stop(400, '빠진 칸이 있습니다. 다시 확인해 주세요.');
   await limit(req, env, 'ask', 5, 10 * MIN);
   await env.DB.prepare(`INSERT INTO asks (name, phone, amount, field, route, text, at) VALUES (?, ?, ?, ?, ?, ?, ?)`).bind(a.name, a.phone, a.amount, a.field, a.route, a.text, Date.now()).run();
-  // 메일에는 이름과 연락처를 넣지 않고, 로그인해야 볼 수 있게 함
-  if (env.NOTIFY_TO && env.NOTIFY_FROM) ctx.waitUntil(env.EMAIL.send({ to: env.NOTIFY_TO, from: env.NOTIFY_FROM, subject: '새 상담 문의가 들어왔습니다', text: `홈페이지에 새 상담 문의가 들어왔습니다.\n\n채권 금액: ${a.amount}\n문의 분야: ${a.field}\n\n이름과 연락처는 관리자 화면에서 확인해 주세요.\n${new URL('/admin/', req.url)}` }).catch(e => console.error(JSON.stringify({ event: 'notify_failed', code: e.code, message: e.message }))));
+  if (env.NOTIFY_TO && env.NOTIFY_FROM) ctx.waitUntil(env.EMAIL.send(mail(a, env, new URL('/admin/', req.url).href)).catch(e => console.error(JSON.stringify({ event: 'notify_failed', code: e.code, message: e.message }))));
   return json({ ok: true });
 }
 
