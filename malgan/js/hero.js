@@ -49,12 +49,18 @@
   // 그림자는 처음에 한 번만 흐리게 만들어 두고 계속 씀
   const shade = (w, h, blur, a, put) => { const p = blur * 2, o = canvas(w + p * 2, h + p * 2, g => { g.shadowColor = `rgba(38,30,78,${a})`; g.shadowBlur = blur; g.shadowOffsetX = 4000; g.translate(-4000, 0); put(g, p); }); o.pad = p; return o; };
 
+  /* 배경과 빛은 픽셀로 직접 만듦. 브라우저의 어두운 화면 기능이 캔버스 그라데이션 색을 뒤집어 글자가 안 보이는 일이 있어서 createLinearGradient 를 쓰지 않음 */
+  const RGB = a => [1, 3, 5].map(i => parseInt(a.slice(i, i + 2), 16));
+  const pixels = (w, h, f, o = canvas(w, h, () => { })) => { const g = o.getContext('2d'), d = g.createImageData(w, h); for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i += 4) { const p = f((x + .5) / w, (y + .5) / h); d.data[i] = p[0]; d.data[i + 1] = p[1]; d.data[i + 2] = p[2]; d.data[i + 3] = p[3] ?? 255; } g.putImageData(d, 0, 0); return o; };
+  const slope = (w, h, a, b, dx, dy, from = 0) => { const X = dx * dx, Y = dy * dy; return pixels(w, h, (x, y) => { const t = clamp(((x * X + y * Y) / (X + Y) - from) / (1 - from)); return a.map((v, i) => mix(v, b[i], t)); }); }; // dx, dy: 색이 흐르는 방향
+  const GLOW = pixels(128, 128, (x, y) => [255, 255, 255, 255 * (1 - clamp(Math.hypot(x - .5, y - .5) * 2))]);
+  const glow = (g, x, y, r, a) => { const k = g.globalAlpha; g.globalAlpha = k * a; g.drawImage(GLOW, x - r, y - r, r * 2, r * 2); g.globalAlpha = k; };
+
   let W, Hh, dpr, tall, AR, s = -1, goal = 0, mx = 0, my = 0, tx = 0, ty = 0, on = false, last = 0, ready = false, clock = 0, now = -1;
-  const fit = () => { W = cv.clientWidth; Hh = cv.clientHeight; tall = W / Hh < .95; AR = tall ? .96 : 1.16; dpr = Math.min(devicePixelRatio || 1, tall ? 2.2 : 1.75); cv.width = W * dpr | 0; cv.height = Hh * dpr | 0; for (const k in cache) if (k.startsWith('bg')) delete cache[k]; if (ready) draw(0); };
+  const fit = () => { W = cv.clientWidth; Hh = cv.clientHeight; tall = W / Hh < .95; AR = tall ? .96 : 1.16; dpr = Math.min(devicePixelRatio || 1, tall ? 2.2 : 1.75); cv.width = W * dpr | 0; cv.height = Hh * dpr | 0; for (const k in cache) if (k.startsWith('bg')) delete cache[k]; sky.key = null; if (ready) draw(0); };
   const scene = v => { const n = Math.floor(v), f = v - n; return n + step(.5 - H.move / 2, .5 + H.move / 2, f); };
   const list = (a, at) => { const n = clamp(Math.floor(at), 0, a.length - 2), t = clamp(at - n); return a[n].map((v, i) => mix(v, a[n + 1][i], t)); };
-  const hex = (a, b, t) => { const f = (h, i) => parseInt(h.slice(i, i + 2), 16); return `rgb(${[1, 3, 5].map(i => Math.round(mix(f(a, i), f(b, i), t)))})`; };
-  const back = i => cache['bg' + i] ||= canvas(600, Math.round(600 / AR), (g, w, h) => { const l = g.createLinearGradient(0, 0, w * .5, h); l.addColorStop(0, CARDS[i].tone[0]); l.addColorStop(1, CARDS[i].tone[1]); g.fillStyle = l; g.fillRect(0, 0, w, h); g.globalCompositeOperation = 'multiply'; g.globalAlpha = .9; g.drawImage(img['curtain.jpg'], 0, 0, w, h); g.globalCompositeOperation = 'screen'; g.globalAlpha = 1; const r = g.createRadialGradient(w * .5, h * .4, 0, w * .5, h * .4, w * .6); r.addColorStop(0, '#ffffff66'); r.addColorStop(1, '#ffffff00'); g.fillStyle = r; g.fillRect(0, 0, w, h); });
+  const back = i => cache['bg' + i] ||= canvas(600, Math.round(600 / AR), (g, w, h) => { g.drawImage(slope(120, 104, RGB(CARDS[i].tone[0]), RGB(CARDS[i].tone[1]), .58, 1), 0, 0, w, h); g.globalCompositeOperation = 'multiply'; g.globalAlpha = .9; g.drawImage(img['curtain.jpg'], 0, 0, w, h); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; glow(g, w * .5, h * .4, w * .6, .4); });
 
   /* 카드 자리: 장면마다 [가운데 x, 가운데 y, 사진 높이, 기울기] */
   const place = (i, at) => {
@@ -76,7 +82,7 @@
 
   function card(i, at) {
     const [x, y, h, r] = place(i, at), w = h * AR, b = h * .042; if (y - h * .9 > Hh || y + h * .9 < 0) return;
-    const d = CARDS[i], im = img[d.src], own = i + 1, lone = 1 - step(4.4, 4.95, at), A = tall ? Math.max(1 - step(.04, .4, at - own), step(4.78, 4.98, at)) : 1; if (A < .01) return; // own: 이 카드가 주인공인 장면, A: 좁은 화면에서는 지나간 컷이 글을 가리지 않게 사라짐
+    const d = CARDS[i], im = img[d.src], own = i + 1, lone = 1 - step(4.4, 4.95, at), A = tall && i < 3 ? Math.max(1 - step(.04, .4, at - own), step(4.78, 4.98, at)) : 1; if (A < .01) return; // own: 이 카드가 주인공인 장면, A: 좁은 화면에서는 지나간 컷이 글을 가리지 않게 사라짐
     const v = i ? list(d.view, at < own ? 0 : at <= 4 ? 1 : 1 + (at - 4)) : list(d.view, at <= 1 ? at : at < 4 ? 1 : 1 + (at - 4));
     const k = tall ? .93 : 1, ph = v[0] * k * h, pw = ph * .75, near = i ? 1 - clamp(Math.abs(at - own) * 2.2) : 1 - clamp(at * 1.6), pop = v[5] * near;
     c.save(); c.globalAlpha = A; c.translate(x + mx * W * .004, y + my * Hh * .004); c.rotate(r);
@@ -89,7 +95,7 @@
     if (!i && !calm) { const g = wink(at); if (g > 0) { c.globalAlpha = g * A; c.drawImage(img['wink.webp'], px + EYE[0] * pw, py + EYE[1] * ph, (EYE[2] - EYE[0]) * pw, (EYE[3] - EYE[1]) * ph); c.globalAlpha = A; } }
     // 플래시: 컷이 자리 잡기 직전에 가장 밝고, 서서히 또렷해짐
     const q = at - own + (i ? 0 : 1) - (i ? 0 : .5), f = calm ? 0 : H.flash * (i || at < 1 ? step(i ? -.62 : -.49, -.22, q) * (1 - step(-.20, .0, q)) : 0) * (at > 4.2 && i < 4 ? 0 : 1);
-    if (f > .01) { const g = c.createRadialGradient(-w * .1, -h * .05, 0, 0, 0, w * .85); g.addColorStop(0, `rgba(255,255,255,${f})`); g.addColorStop(1, `rgba(255,252,246,${f * .72})`); c.fillStyle = g; c.fillRect(-w / 2, -h / 2 - h * .2, w, h * 1.2); }
+    if (f > .01) { c.fillStyle = `rgba(255,253,248,${f * .78})`; c.fillRect(-w / 2, -h / 2 - h * .2, w, h * 1.2); glow(c, -w * .1, -h * .05, w * .8, f); }
     // 흰 펜 낙서
     for (const [n, who, lines] of PEN) { if (who !== i) continue; const g = step(n - .22, n + .04, s), o = 1 - step(n + .30, n + .46, s); if (g <= 0 || o <= 0) continue; c.strokeStyle = '#fff'; c.lineWidth = Math.max(2, h * .0062); c.lineCap = c.lineJoin = 'round'; c.globalAlpha = o * A; for (const l of lines) { const p = l.map(([a, e]) => [-w / 2 + a * w, -h / 2 + e * h]), len = p.reduce((t, e, j) => t + (j ? Math.hypot(e[0] - p[j - 1][0], e[1] - p[j - 1][1]) : 0), 0) * 1.1; c.setLineDash([len * g, len * 2]); c.beginPath(); c.moveTo(...p[0]); if (p.length === 2) c.lineTo(...p[1]); else { for (let j = 1; j < p.length - 1; j++) c.quadraticCurveTo(...p[j], (p[j][0] + p[j + 1][0]) / 2, (p[j][1] + p[j + 1][1]) / 2); c.lineTo(...p.at(-1)); } c.stroke(); } c.setLineDash([]); }
     c.restore();
@@ -99,14 +105,15 @@
     const a = PROPS[tall ? 'tall' : 'wide'][n], [x, y, z, r] = list(a, at); if (x > 1.18 || y < -.2) return; const im = img[`p-${n}.webp`], sh = cache[`p-${n}.webp`], m = Hh * z / Math.max(im.width, im.height), t = clock * .8 + k * 1.7, fl = calm ? 0 : H.float, dep = .010 + k * .003;
     c.save(); c.translate(x * W + mx * W * dep * H.mouse, y * Hh + Math.sin(t) * Hh * .006 * fl + my * Hh * dep * H.mouse); c.rotate(r + Math.sin(t * .7 + 1) * .03 * fl);
     const q = im.width / sh.base; c.globalAlpha = .5; c.drawImage(sh, (-im.width / 2 - sh.pad * q) * m + Hh * .006, (-im.height / 2 - sh.pad * q) * m + Hh * .022, sh.width * q * m, sh.height * q * m); c.globalAlpha = 1; c.drawImage(im, -im.width / 2 * m, -im.height / 2 * m, im.width * m, im.height * m);
-    if (n === 'camera' && !calm && H.flash) { const e = at % 1, f = at < 4 ? step(.30, .62, e) * (1 - step(.64, .92, e)) : 0; if (f > .01) { const X = (-.18) * im.width * m, Y = -.33 * im.height * m, R = Hh * z * (.35 + .5 * f), g = c.createRadialGradient(X, Y, 0, X, Y, R); g.addColorStop(0, `rgba(255,255,255,${f})`); g.addColorStop(.25, `rgba(255,253,244,${f * .6})`); g.addColorStop(1, 'rgba(255,253,244,0)'); c.fillStyle = g; c.beginPath(); c.arc(X, Y, R, 0, 7); c.fill(); } }
+    if (n === 'camera' && !calm && H.flash) { const e = at % 1, f = at < 4 ? step(.30, .62, e) * (1 - step(.64, .92, e)) : 0; if (f > .01) { const X = (-.18) * im.width * m, Y = -.33 * im.height * m, R = Hh * z * (.35 + .5 * f); glow(c, X, Y, R, f * .75); glow(c, X, Y, R * .45, f); } }
     c.restore();
   }
 
+  const sky = {};
   function draw(dt) {
     const at = scene(clamp(s, 0, 5)), n = clamp(Math.floor(at), 0, 4), t = at - n; clock += dt; mx += (tx - mx) * (1 - Math.exp(-dt * 4)); my += (ty - my) * (1 - Math.exp(-dt * 4));
-    c.setTransform(dpr, 0, 0, dpr, 0, 0); const l = c.createLinearGradient(0, 0, W, Hh); l.addColorStop(.05, hex(BACK[n][0], BACK[n + 1][0], t)); l.addColorStop(1, hex(BACK[n][1], BACK[n + 1][1], t)); c.fillStyle = l; c.fillRect(0, 0, W, Hh);
-    const g = c.createRadialGradient(W * (tall ? .5 : .7), Hh * .5, 0, W * (tall ? .5 : .7), Hh * .5, Math.max(W, Hh) * .5); g.addColorStop(0, '#ffffffb0'); g.addColorStop(1, '#ffffff00'); c.fillStyle = g; c.fillRect(0, 0, W, Hh);
+    c.setTransform(dpr, 0, 0, dpr, 0, 0); const col = k => { const a = RGB(BACK[n][k]), b = RGB(BACK[n + 1][k]); return a.map((v, i) => mix(v, b[i], t)); }, key = n + t; // 배경은 색이 바뀔 때만 다시 만듦
+    if (sky.key !== key) { sky.key = key; sky.im = slope(128, 80, col(0), col(1), 1, Hh / W, .05); } c.drawImage(sky.im, 0, 0, W, Hh); glow(c, W * (tall ? .5 : .7), Hh * .5, Math.max(W, Hh) * .5, .69);
     ['mirror', 'clips'].forEach((p, k) => prop(p, at, k));
     paper(at); const top = clamp(Math.round(at) - 1, 0, 3); [0, 1, 2, 3].sort((a, b) => Math.abs(b - top) - Math.abs(a - top)).forEach(i => card(i, at));
     ['tint', 'cherry', 'bow', 'camera'].forEach((p, k) => prop(p, at, k + 2));
