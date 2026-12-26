@@ -24,7 +24,7 @@ top_.addEventListener('focusin', () => top_.classList.remove('away'));
 /* 공통 문의폼 */
 const opts = (name, list, type) => list.map(v => `<label><input type="${type}" name="${name}" value="${v}"><span>${v}</span></label>`).join('');
 $('main').insertAdjacentHTML('afterend', `<section class="block" id="contact"><div class="wrap ask">
-<aside><h2>먼저<br>써보고 정하세요</h2><p>피부 타입에 맞춰 3일 분량의 체험분을 보내드립니다. 제품이 궁금하신 분도 편하게 남겨주세요.</p>
+<aside><h2>체험분<br>신청</h2><p>피부 타입에 맞는 3일 분량을 보내드립니다. 팔 안쪽에 먼저 발라 24시간 뒤 이상이 없는지 확인하고 쓰세요.</p>
 <dl><div><dt>전화</dt><dd>${SITE.tel}</dd></div><div><dt>상담 시간</dt><dd>${SITE.hours}</dd></div><div><dt>이메일</dt><dd>${SITE.mail}</dd></div></dl></aside>
 <form novalidate>
 <div data-need="name"><label class="lab" for="f-name"><span>이름 <em>*</em></span></label><input id="f-name" name="name" type="text" autocomplete="name" placeholder="예) 홍길동" aria-describedby="e-name"><p class="err" id="e-name">이름을 적어주세요.</p></div>

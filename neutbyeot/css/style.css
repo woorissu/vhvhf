@@ -42,7 +42,7 @@ nav a{position:relative;padding:10px 0}nav a::after{content:"";position:absolute
 .say{position:absolute;top:50%;opacity:0;visibility:hidden;will-change:transform,opacity;margin-top:-15svh}
 .say.left{left:var(--pad)}.say.right{left:57vw;right:var(--pad);color:var(--cream)}
 .say h1{font-size:min(6vw,13.4svh)}.say h2{font-size:min(5vw,11.4svh)}.say p{margin-top:24px;max-width:22em;font-size:clamp(16.5px,1.2vw,20px);color:#4d3a2b}.say.right p{color:#f5dfc4}.say .go{margin-top:34px}
-#clock{position:absolute;right:var(--pad);bottom:calc(30px + env(safe-area-inset-bottom));font-size:18px;font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums;transition:color .8s}.eve #clock{color:var(--cream)}
+#clock{position:absolute;right:max(var(--pad),92px);bottom:calc(30px + env(safe-area-inset-bottom));font-size:18px;font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums;transition:color .8s}.eve #clock{color:var(--cream)}
 
 /* ───── 병과 이름표 ───── */
 .bt{position:relative;display:block;container-type:inline-size}.bt img{display:block;width:100%;height:auto}

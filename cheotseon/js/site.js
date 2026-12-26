@@ -23,7 +23,7 @@ top_.addEventListener('focusin', () => top_.classList.remove('away'));
 /* 공통 문의폼 */
 const opts = (name, list, type) => list.map(v => `<label><input type="${type}" name="${name}" value="${v}"><span>${v}</span></label>`).join('');
 $('main').insertAdjacentHTML('afterend', `<section class="block" id="contact"><div class="wrap ask">
-<aside><h2>오디션,<br>상담 신청</h2><p>경험이 없어도 괜찮습니다. 남겨주시면 원장이 직접 읽고 연락드리겠습니다.</p>
+<aside><h2>오디션과<br>상담 신청</h2><p>나이대와 배우고 싶은 과목을 적어주시면 원장이 영업일 하루 안에 연락드립니다. 경력이 없어도 지원하실 수 있습니다.</p>
 <dl><div><dt>전화</dt><dd>${SITE.tel}</dd></div><div><dt>상담 시간</dt><dd>${SITE.hours}</dd></div><div><dt>오시는 길</dt><dd>${SITE.place}</dd></div></dl></aside>
 <form novalidate>
 <div data-need="name"><label class="lab" for="f-name"><span>이름 <em>*</em></span></label><input id="f-name" name="name" type="text" autocomplete="name" placeholder="예) 홍길동" aria-describedby="e-name"><p class="err" id="e-name">이름을 적어주세요.</p></div>

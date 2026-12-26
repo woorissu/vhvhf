@@ -28,10 +28,11 @@ nav a:first-child{font:700 24px/1 "Pretendard Variable",Pretendard,"Apple SD Got
 .step.r>div{margin-left:auto}
 .step h2{font-size:clamp(34px,4.4vw,60px)}
 .step p{margin-top:18px}
+.step:not(.hero):not(#try) :is(h2,p,dl){text-shadow:0 0 10px #eaded6,0 0 22px #eaded6,0 0 34px #eaded6}
 .step a,.step button,.step input,.step label{pointer-events:auto}
 .hero{min-height:100vh}
 .step.hero>div{max-width:620px}
-@media(min-width:761px){.step>div{justify-content:flex-start;padding-top:13vh}.step.hero h1{font-size:clamp(42px,4.7vw,78px)}.step.hero p{max-width:15em}.step:not(.hero):not(#try)>div{max-width:320px;padding-top:11vh}.step.r:not(#try)>div{max-width:400px}.step.r p{max-width:19em}}
+@media(min-width:761px){.step>div{justify-content:flex-start;padding-top:13vh}.step.hero h1{font-size:clamp(42px,4.7vw,78px)}.step.hero p{max-width:15em}.step:not(.hero):not(#try)>div{max-width:320px;padding-top:11vh}.step.r:not(#try)>div{max-width:400px}.step.r p{max-width:21em}}
 .hero h1{font-size:clamp(42px,5.9vw,94px);line-height:1.1;letter-spacing:-.06em}
 .hero p{max-width:21em}
 .sun{display:grid;grid-template-columns:auto auto;gap:6px 28px;margin:26px 0 0}
@@ -73,7 +74,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
  body{font-size:16px}
  nav a:not(:first-child):not(:last-child){display:none}
  .step>div,.step.r>div{justify-content:flex-end;padding-bottom:32px;max-width:none;margin:0}
- .step p{margin-top:12px}
+ .step p{margin-top:12px;padding-right:56px}
  .ctl{margin-top:16px;gap:8px}.ctl output{font-size:32px}
  .works ul,.call dl{grid-template-columns:minmax(0,1fr)}
  .works ul{gap:36px}.works li:first-child figure{min-height:380px}
@@ -88,31 +89,31 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
 <div class="show" id="show">
   <nav aria-label="주 메뉴"><a href="#show">볕자리</a><a href="#works">지은 집</a><a href="#time">짓는 순서</a><a href="#call">상담 예약</a></nav>
   <div class="sky"><canvas id="model" role="img" aria-label="마당을 품은 집의 나무 모형"></canvas></div>
-  <section class="step hero" data-step><div><h1>볕이 먼저<br>자리를 잡는 집</h1><p>땅에 드는 볕을 하루 종일 지켜본 다음에야 첫 선을 긋습니다.</p></div></section>
-  <section class="step" data-step><div><h2>집을 치우고<br>땅부터 봅니다</h2><p>해가 어디서 떠서 어느 산 뒤로 지는지, 바람은 어느 틈으로 드는지 적어 둡니다.</p>
+  <section class="step hero" data-step><div><h1>일조를 분석해<br>설계하는 집</h1><p>대지의 방위와 계절별 태양 고도를 계산해 배치를 정합니다. 설계, 인허가, 감리를 건축사가 직접 맡습니다.</p></div></section>
+  <section class="step" data-step><div><h2>대지 분석부터<br>시작합니다</h2><p>용도지역, 건폐율, 용적률, 접한 도로를 검토해 지을 수 있는 규모를 확인하고 일조와 바람길을 조사합니다.</p>
     <dl class="sun"><dt>동지 한낮 해 높이</dt><dd>약 29도</dd><dt>하지 한낮 해 높이</dt><dd>약 76도</dd></dl></div></section>
-  <section class="step r" data-step><div><h2>나무 뼈대를<br>세웁니다</h2><p>기둥 간격은 가구 크기에서 나옵니다. 식탁 하나, 침대 하나가 기둥 사이에 꼭 맞게 들어갑니다.</p></div></section>
-  <section class="step" data-step><div><h2>벽은 북쪽에,<br>창은 남쪽에</h2><p>찬 바람은 두꺼운 벽이 막고, 마당 쪽은 바닥까지 유리로 엽니다. 겨울 볕이 거실 안쪽까지 들어옵니다.</p></div></section>
-  <section class="step r" data-step><div><h2>처마는 여름 볕만<br>가립니다</h2><p>한 뼘 더 뺀 지붕 끝이 높은 여름 해는 막고, 낮은 겨울 해는 들여보냅니다.</p></div></section>
-  <section class="step" data-step id="try"><div><h2>직접 하루를<br>살아 보세요</h2>
+  <section class="step r" data-step><div><h2>중목구조<br>골조 공사</h2><p>3.6m 간격으로 기둥을 세우고, 접합부는 내진 설계 기준에 맞춰 철물로 보강합니다.</p></div></section>
+  <section class="step" data-step><div><h2>벽은 북쪽에,<br>창은 남쪽에</h2><p>북쪽 벽은 단열재를 두껍게 넣고, 마당 쪽은 로이 삼중유리로 엽니다. 겨울 한낮의 볕이 거실 안쪽까지 들어와 난방을 돕습니다.</p></div></section>
+  <section class="step r" data-step><div><h2>처마는 여름 볕만<br>가립니다</h2><p>처마를 900mm 내밀어 고도 76도의 여름 해는 막고, 29도의 겨울 해는 들입니다.</p></div></section>
+  <section class="step" data-step id="try"><div><h2>시간대별 일조<br>확인하기</h2>
     <div class="ctl"><label for="hour"><output id="clock" for="hour">저녁 8:30</output>시간을 밀어 보세요</label><input type="range" id="hour" min="6" max="22" step="0.1" value="20.5"><button class="btn" id="roof" type="button" aria-pressed="false">지붕 열기</button></div></div></section>
 </div>
 
-<section class="band works" id="works"><h2>볕을 따라 지은 집</h2><ul id="list"></ul></section>
+<section class="band works" id="works"><h2>설계 사례</h2><ul id="list"></ul></section>
 
-<section class="band time" id="time"><h2>첫 만남부터 이사까지 열네 달</h2><p>30평 단층집 기준입니다. 땅과 계절에 따라 한두 달 달라질 수 있어요.</p><ol id="plan"></ol></section>
+<section class="band time" id="time"><h2>상담부터 입주까지 14개월</h2><p>30평 단층 주택 기준입니다. 인허가 조건과 겨울 공사 여부에 따라 한두 달 달라집니다.</p><ol id="plan"></ol></section>
 
-<footer class="band call" id="call"><h2>땅만 있어도<br>괜찮습니다</h2><a class="btn" href="mailto:hello@byeotjari.example">메일로 상담 예약</a>
+<footer class="band call" id="call"><h2>대지 검토와<br>설계 상담</h2><a class="btn" href="mailto:hello@byeotjari.example">메일로 상담 예약</a>
   <dl><div><dt>메일</dt><dd>hello@byeotjari.example</dd></div><div><dt>전화</dt><dd>02-000-0000</dd></div><div><dt>상담 시간</dt><dd>평일 오전 10시부터 오후 6시</dd></div></dl>
   <small>볕자리 건축사무소는 포트폴리오용 가상 브랜드입니다. 소개한 집과 일정도 예시입니다.</small></footer>
 
 <script>
 /* ── 내용 데이터 ── */
 const WORKS=[
- {k:'h17',p:'66%',c:'#eedccd',name:'감나무 마당집',info:'마당을 안은 ㄱ자 단층집, 32평'},
- {k:'w_tower',p:'50%',c:'#c9dbdf',name:'열두 평 탑집',info:'좁은 땅에 세운 3층 집'},
- {k:'w_long',p:'50%',c:'#e6cdca',name:'수평선 스테이',info:'바다를 마주 보는 긴 숙소'}];
-const PLAN=[['땅 살피기','한 달',0,7.2],['설계','넉 달',7.2,28.5],['허가와 견적','두 달',35.7,14.3],['시공','일곱 달',50,50]];
+ {k:'h17',p:'66%',c:'#eedccd',name:'감나무 마당집',info:'단층 중목구조, 연면적 106㎡(32평), 중정형 배치'},
+ {k:'w_tower',p:'50%',c:'#c9dbdf',name:'열두 평 탑집',info:'3층 협소주택, 대지 66㎡, 계단실 중심 평면'},
+ {k:'w_long',p:'50%',c:'#e6cdca',name:'수평선 스테이',info:'단층 숙박시설, 객실 4개, 전 객실 바다 방향'}];
+const PLAN=[['대지 분석','한 달',0,7.2],['계획, 실시설계','넉 달',7.2,28.5],['건축허가, 견적','두 달',35.7,14.3],['시공, 감리','일곱 달',50,50]];
 document.getElementById('list').innerHTML=WORKS.map(w=>`<li style="--c:${w.c};--p:${w.p}"><figure><img src="frames/${w.k}.webp" alt="${w.name} 나무 모형" loading="lazy"></figure><h3>${w.name}</h3><p>${w.info}</p></li>`).join('');
 document.getElementById('plan').innerHTML=PLAN.map(([n,t,a,w])=>`<li><b>${n}</b><i style="--a:${a}%;--w:${w}%">${t}</i></li>`).join('');
 </script>

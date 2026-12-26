@@ -193,7 +193,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px 60px;flex-wrap:
   .tell:not(.night) p{top:auto}.tell.first p{bottom:calc(30px + env(safe-area-inset-bottom));width:min(17em,70vw)}
   .say :is(h2){font-size:min(20vw,15svh)}.say h2 span:first-child{left:calc(var(--pad) - .06em);right:auto;top:10.5svh}.say h2 span:last-child{left:auto;right:var(--pad);top:calc(10.5svh + min(20vw,15svh)*1.05)}
   .say.bye h2{font-size:14.6vw}.say.bye h2 span:last-child{top:10.5svh}
-  .tell p,.tell .btn{left:var(--pad);top:auto;bottom:calc(34px + env(safe-area-inset-bottom));width:auto;right:var(--pad)}
+  .tell p,.tell .btn{left:var(--pad);top:auto;bottom:calc(34px + env(safe-area-inset-bottom));width:auto;right:var(--pad)}.tell p{padding-right:52px}
   .tell.night::before{content:"";position:absolute;inset:auto 0 0;height:34svh;background:linear-gradient(#10121900,#101219d9)}
   .crowd{height:32svh}.crowd.r{height:29svh}.crowd.l{left:-22vw}.crowd.r{right:-18vw}
   #cover{height:auto;min-height:0}.sheets{bottom:auto;height:112vw}.sheet b{font-size:37vw;top:7%;transform:translateX(-51.5%)}.sheet img{height:80%}

@@ -23,7 +23,7 @@ top_.addEventListener('focusin', () => top_.classList.remove('away'));
 /* 공통 문의폼 */
 const opts = (name, list, type) => list.map(v => `<label><input type="${type}" name="${name}" value="${v}"><span>${v}</span></label>`).join('');
 $('main').insertAdjacentHTML('afterend', `<section class="block" id="contact"><div class="wrap ask">
-<aside><h2>${SITE.short}과<br>상담하기</h2><p>공간의 크기와 바꾸고 싶은 곳을 알려주세요. 디자이너가 직접 읽고 연락드리겠습니다.</p>
+<aside><h2>${SITE.short}과<br>상담하기</h2><p>면적과 공사 범위, 희망 입주일을 알려주세요. 디자이너가 영업일 하루 안에 방문 실측 일정을 안내합니다.</p>
 <dl><div><dt>전화</dt><dd>${SITE.tel}</dd></div><div><dt>상담 시간</dt><dd>${SITE.hours}</dd></div><div><dt>오시는 길</dt><dd>${SITE.place}</dd></div></dl></aside>
 <form novalidate>
 <div data-need="name"><label class="lab" for="f-name"><span>이름 <em>*</em></span></label><input id="f-name" name="name" type="text" autocomplete="name" placeholder="예) 홍길동" aria-describedby="e-name"><p class="err" id="e-name">이름을 적어주세요.</p></div>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>한가닥 국수</title>
 <meta name="claude:search" content="A fictional Korean noodle shop homepage with a photoreal bowl. Chopsticks lift the noodles with the pointer, one long noodle draws itself down the page as you scroll, and bowls shot from above turn as the menu slides. Soft blue, cream and dusty red. Restaurant website, motion design sample.">
-<meta name="description" content="면 한 가닥이 페이지 끝까지 이어지는 국숫집 한가닥. 모션 홈페이지 샘플입니다.">
+<meta name="description" content="매일 새벽 면을 뽑고 멸치 육수를 4시간 우리는 국숫집 한가닥. 모션 홈페이지 샘플입니다.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
 <style>
@@ -88,16 +88,16 @@ h1 span{display:block;transform-origin:50% 0;will-change:transform}
     <nav aria-label="주 메뉴"><b id="open">영업 시간 확인 중</b><a href="#make">면 뽑는 법</a><a href="#menu">차림표</a><a href="#come">오시는 길</a></nav>
     <h1 aria-label="한가닥"><span>한</span><span>가</span><span>닥</span></h1>
     <canvas id="bowl" role="img" aria-label="젓가락으로 국수를 들어 올리는 그림"></canvas>
-    <div><p>끊지 않고 길게 뽑은 면,<br>멸치로 진하게 우린 국물</p><a class="btn" href="#menu">오늘 뭐 먹지?</a></div>
+    <div><p>매일 새벽 반죽한 생면,<br>남해 멸치로 4시간 우린 육수</p><a class="btn" href="#menu">차림표 보기</a></div>
   </section>
   <div class="tape" aria-hidden="true"><div id="tape"></div></div>
 
-  <section class="make" id="make"><h2>한 그릇에<br>딱 한 가닥</h2><ol id="steps"></ol></section>
+  <section class="make" id="make"><h2>매일 새벽<br>직접 뽑는 생면</h2><ol id="steps"></ol></section>
 
   <section class="menu" id="menu"><header><h2>차림표</h2><div class="arrows"><button type="button" id="prev" aria-label="이전 메뉴">←</button><button type="button" id="next" aria-label="다음 메뉴">→</button></div></header><div class="rail" id="rail" tabindex="0" aria-label="메뉴 목록"></div></section>
 
-  <section class="come" id="come"><h2>후루룩<br>하러 오세요</h2>
-    <dl><div><dt>여는 시간</dt><dd>오전 11시부터 저녁 8시</dd><dd>월요일은 면도 쉽니다</dd></div><div><dt>오시는 길</dt><dd>가락시 국수로 1길 11</dd><dd>파란 대문 집</dd></div><div><dt>포장과 단체</dt><dd>02-000-0000</dd><dd>면과 국물은 따로 담아 드려요</dd></div></dl>
+  <section class="come" id="come"><h2>영업시간과<br>오시는 길</h2>
+    <dl><div><dt>여는 시간</dt><dd>오전 11시부터 저녁 8시</dd><dd>마지막 주문 저녁 7시 30분, 월요일 휴무</dd></div><div><dt>오시는 길</dt><dd>가락시 국수로 1길 11</dd><dd>파란 대문 집</dd></div><div><dt>포장과 단체</dt><dd>02-000-0000</dd><dd>포장은 면과 육수를 따로 담습니다</dd></div></dl>
     <div class="end" id="end"></div>
     <small>한가닥은 포트폴리오용 가상 브랜드입니다. 주소와 전화번호는 예시입니다.</small></section>
   <svg id="line" aria-hidden="true"><path id="l1" stroke="#dcc79c"/><path id="l2" stroke="#f5e6c2"/><path id="l3" stroke="#fffaf0"/></svg>
@@ -108,17 +108,17 @@ h1 span{display:block;transform-origin:50% 0;will-change:transform}
 const $=s=>document.querySelector(s),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* ── 내용 데이터 ── */
 const MENU=[
- {name:'멸치국수',won:'8,000원',desc:'남해 멸치와 다시마로 네 시간 우린 맑은 국물',c:'#dfe5ee',t:'#2f3a52',k:'anchovy'},
- {name:'비빔국수',won:'9,000원',desc:'매콤새콤한 양념에 오이와 달걀 반쪽',c:'#dcb3a8',t:'#40281f',k:'spicy'},
- {name:'콩국수',won:'10,000원',desc:'매일 아침 가는 진한 콩물, 여름 한정',c:'#fbf7ec',t:'#2f3a52',k:'soy'},
- {name:'들기름 막국수',won:'10,000원',desc:'갓 짠 들기름과 김을 듬뿍, 비비지 말고 그대로',c:'#c9c0b2',t:'#33291f',k:'perilla'},
- {name:'바지락 칼국수',won:'11,000원',desc:'손으로 썬 넓은 면에 바지락 한 주먹',c:'#c3cfe0',t:'#2f3a52',k:'clam'}];
+ {name:'멸치국수',won:'8,000원',desc:'남해 멸치와 다시마를 4시간 우린 맑은 육수',c:'#dfe5ee',t:'#2f3a52',k:'anchovy'},
+ {name:'비빔국수',won:'9,000원',desc:'2주 숙성한 고추장 양념, 오이와 달걀 반쪽',c:'#dcb3a8',t:'#40281f',k:'spicy'},
+ {name:'콩국수',won:'10,000원',desc:'국산 백태를 매일 아침 간 콩물, 6월부터 8월까지',c:'#fbf7ec',t:'#2f3a52',k:'soy'},
+ {name:'들기름 막국수',won:'10,000원',desc:'저온에서 짠 들기름과 김, 비비지 않고 그대로',c:'#c9c0b2',t:'#33291f',k:'perilla'},
+ {name:'바지락 칼국수',won:'11,000원',desc:'해감한 바지락 250g, 손으로 썬 5mm 넓은 면',c:'#c3cfe0',t:'#2f3a52',k:'clam'}];
 const STEPS=[
- {t:'새벽 5시',h:'치대고',p:'밀가루와 소금물만 넣고 귓불처럼 말랑해질 때까지 치댑니다.',c:'#e4c9bb',k:'dough'},
- {t:'아침 8시',h:'밀고',p:'세 시간 푹 재운 반죽을 창호지가 비칠 만큼 얇게 밉니다.',c:'#e6d6a8',k:'roll'},
- {t:'오전 10시',h:'썰고',p:'착착 접어서 썹니다. 끝을 이어 두기 때문에 한 그릇이 한 가닥입니다.',c:'#d3a99f',k:'cut'},
- {t:'주문 받고 4분',h:'삶습니다',p:'미리 삶아 두지 않습니다. 물이 끓어오를 때 찬물을 두 번 붓습니다.',c:'#a9b6c9',k:'boil'}];
-$('#tape').innerHTML=Array(2).fill('<span>면은 끊지 마세요</span><span>국물은 남기지 마세요</span><span>후루룩 소리 대환영</span><span>곱빼기는 공짜</span>').join('').repeat(2);
+ {t:'새벽 5시',h:'치대고',p:'밀가루와 천일염, 물만 넣습니다. 그날의 습도에 맞춰 물의 양을 조절해 20분 동안 치댑니다.',c:'#e4c9bb',k:'dough'},
+ {t:'아침 8시',h:'밀고',p:'3시간 숙성한 반죽을 2mm 두께로 밉니다. 숙성하면 글루텐이 풀려 면이 쫄깃해집니다.',c:'#e6d6a8',k:'roll'},
+ {t:'오전 10시',h:'썰고',p:'폭 3mm로 이어서 썹니다. 끊지 않고 썰어 한 그릇이 한 가닥입니다.',c:'#d3a99f',k:'cut'},
+ {t:'주문 받고 4분',h:'삶습니다',p:'미리 삶아 두지 않습니다. 끓어오를 때 찬물을 두 번 부어 속까지 고르게 익힙니다.',c:'#a9b6c9',k:'boil'}];
+$('#tape').innerHTML=Array(2).fill('<span>매일 새벽 뽑는 생면</span><span>육수 4시간</span><span>반죽 숙성 3시간</span><span>곱빼기 무료</span>').join('').repeat(2);
 $('#steps').innerHTML=STEPS.map(s=>`<li><figure style="--c:${s.c}"><img src="frames/s_${s.k}.webp" alt="" loading="lazy"></figure><div><time>${s.t}</time><h3>${s.h}</h3><p>${s.p}</p></div></li>`).join('');
 
 $('#rail').innerHTML=MENU.map(m=>`<article style="--c:${m.c};--t:${m.t}"><img src="frames/m_${m.k}.webp" alt="" loading="lazy"><h3>${m.name}</h3><p>${m.desc}</p><b>${m.won}</b></article>`).join('');
