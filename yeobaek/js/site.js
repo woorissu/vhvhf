@@ -112,6 +112,7 @@ const FILL = {
     const bs = $$('button', e), p = $('.found', e), show = (i, move) => { bs.forEach((b, k) => b.setAttribute('aria-selected', k === i)); p.setAttribute('aria-labelledby', 'w-' + i); p.innerHTML = `<p class="lead2 in">${WORRY[i].d}</p>${WORRY[i].go.map(id => { const x = ITEMS[id]; return `<a class="in" href="treatments.html#${id}"><h3>${x.t}</h3><p>${x.one}</p><span>${x.cell[0]}<br>일상 복귀 ${x.cell[4]}</span></a>`; }).join('')}`; if (move) rise(p); };
     bs.forEach((b, i) => b.onclick = () => show(i, true)); show(0);
   },
+  days: e => e.innerHTML = DAYS.map((d, i) => `<li class="up" style="--i:${i}">${pic(d.img, d.alt)}<h3>${d.t}</h3><p>${d.d}</p><ul>${d.go.map(id => `<li><a href="treatments.html#${id}"><span>${ITEMS[id].t}</span><small>${ITEMS[id].cell[4]}</small></a></li>`).join('')}</ul></li>`).join(''),
   menu: e => {
     const find = h => { const f = FIELDS.findIndex(x => x.id === h || x.items.some(i => i.id === h)); return f < 0 ? 0 : f; };
     const id = () => decodeURIComponent(location.hash.slice(1)), body = f => `<div class="book">${pic(f.img + '-t', '', 'tall', f.img)}<div>${f.items.map(x => `<details class="op in" id="${x.id}"${x.id === id() ? ' open' : ''}><summary><h3>${x.t}</h3><p>${x.one}</p><span>${x.cell[0]}</span></summary>${sheet(x)}</details>`).join('')}</div></div>`;

@@ -95,6 +95,13 @@ const WORRY = [
   { t: '잡티와 모공이 고민이에요', d: '색소의 깊이와 피부 두께를 확인하고 횟수를 정합니다.', go: ['pigment', 'pore'] }
 ];
 
+/* 쉴 수 있는 날짜로 찾기: 사진 세 칸. go 는 시술 id, 옆에 일상 복귀 기간이 함께 나옴 */
+const DAYS = [
+  { t: '주말 전후', d: '붓기가 적거나 화장으로 가릴 수 있는 시술입니다.', img: 'day-short', alt: '흰 니트를 입고 입가에 손을 댄 여성', go: ['hair', 'device', 'filler', 'thread'] },
+  { t: '휴가 일주일', d: '큰 붓기가 가라앉고 실밥이나 부목을 떼는 기간입니다.', img: 'day-week', alt: '창가에 앉아 미소 짓는 여성', go: ['suture', 'ptosis', 'bridge', 'tip'] },
+  { t: '2주 이상', d: '뼈나 근막을 다루는 수술은 긴 일정을 먼저 비워 두세요.', img: 'day-long', alt: '검은 민소매를 입은 단발머리 여성', go: ['noseagain', 'jaw', 'zygoma', 'facelift'] }
+];
+
 /* 이벤트. 금액은 원, 부가세 포함. parts 가 있으면 묶음 할인이라 항목별 원래 금액을 함께 보여줌
    기간은 이번 달 1일부터 자동으로 계산. months: 몇 달 동안 하는지 */
 const EVENTS = [

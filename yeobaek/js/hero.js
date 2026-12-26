@@ -47,10 +47,10 @@
   const load = (n, i) => new Promise((ok, no) => { const im = new Image(); im.onload = () => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im); if (two) gl.generateMipmap(gl.TEXTURE_2D); [[gl.TEXTURE_MIN_FILTER, two ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(x => gl.texParameteri(gl.TEXTURE_2D, ...x)); gl.uniform1i(U['ABCS'[i]], i); ok(); }; im.onerror = no; im.src = `img/${n}.webp`; });
 
   /* 카메라: [사진의 어느 점(가로, 세로)을] [화면의 어디에(가로, 세로)] [얼마나 크게] */
-  const CAM = { wide: [[.5, .35, .69, .505, 1.3], [.5, .345, .69, .48, 1.78], [.19, .41, .585, .50, 1.5], [.30, .53, .625, .53, 1.72]], tall: [[.5, .35, .5, .665, .86], [.5, .345, .5, .70, .98], [.19, .41, .25, .70, .94], [.30, .53, .33, .79, .97]] };
+  const CAM = { wide: [[.5, .37, .69, .505, 1.3], [.5, .363, .69, .48, 1.78], [.19, .42, .585, .50, 1.5], [.30, .565, .625, .53, 1.66]], tall: [[.5, .37, .5, .665, .86], [.5, .363, .5, .70, .98], [.19, .42, .25, .745, .9], [.30, .56, .33, .86, .9]] };
   const LINES = { // 가는 선: [장면, 사진, 점들, 곡선으로 이을지]
-    lidL: [1, [[.348, .349], [.372, .333], [.402, .3265], [.428, .334], [.4445, .353]]], lidR: [1, [[.657, .349], [.632, .333], [.602, .3265], [.576, .334], [.5605, .353]]], eyes: [1, [[.255, .3455], [.745, .3455]]],
-    nose: [2, [[.232, .235], [.221, .27], [.2125, .305], [.2165, .335], [.210, .36], [.194, .385], [.177, .405], [.1745, .418], [.183, .431]]], jaw: [3, [[.2392, .515], [.2443, .525], [.2443, .54], [.2477, .555], [.262, .5655], [.30, .5685], [.345, .566], [.40, .553], [.455, .528], [.500, .490], [.525, .448]]]
+    lidL: [1, [[.342, .359], [.357, .348], [.381, .3435], [.407, .3485], [.426, .359], [.4385, .376]]], lidR: [1, [[.664, .359], [.642, .348], [.616, .3435], [.591, .3485], [.572, .359], [.5585, .374]]], eyes: [1, [[.255, .3625], [.745, .3625]]],
+    nose: [2, [[.2445, .303], [.2435, .325], [.2335, .35], [.2215, .37], [.2075, .388], [.1905, .407], [.1808, .421], [.1835, .435], [.1965, .4465]]], jaw: [3, [[.2318, .553], [.2325, .575], [.2425, .5925], [.262, .602], [.293, .606], [.335, .6035], [.3795, .5955], [.435, .579], [.49, .554], [.537, .520], [.566, .480]]]
   };
   let W, Hh, dpr, tall, s = -1, goal = 0, mx = .5, mouse = .5, on = false, last = 0, ready = false, clock = 0, now = -1; const c2 = ov.getContext('2d');
   const fit = () => { W = cv.clientWidth; Hh = cv.clientHeight; tall = W / Hh < .95; dpr = Math.min(devicePixelRatio || 1, tall ? 2 : 1.6); for (const c of [cv, ov]) { c.width = W * dpr | 0; c.height = Hh * dpr | 0; } gl.viewport(0, 0, cv.width, cv.height); if (ready) draw(0); };
@@ -62,7 +62,7 @@
     clock += dt; mouse += (mx - mouse) * (1 - Math.exp(-dt * 3));
     const idle = .24 + .17 * Math.sin(clock * H.sweep * 6.283 - 1.2) + (mouse - .5) * -H.mouse, open = step(.25, .95, s), light = mix(calm ? .34 : idle, 1, open);
     const swap = s > (H.silk.from + H.silk.to) / 2 ? 1 : 0, v = clamp((s - H.silk.from) / (H.silk.to - H.silk.from)), fr = rect(Math.min(at, 1) + Math.max(0, at - 1) * .12), sd = rect(Math.max(at, 2));
-    const vh = Hh * (tall ? 1.25 : 2.1), vw = vh * 1.98, bh = Hh * (tall ? .5 : 1.02), bw = bh * 2.02, vx = mix(W * 1.02, -vw * 1.02, v);
+    const vh = Hh * (tall ? 1.9 : 2.1), vw = vh * 1.98, bh = Hh * (tall ? .5 : 1.02), bw = bh * 2.02, vx = mix(W * 1.02, -vw * 1.02, v);
     gl.uniform2f(U.size, cv.width, cv.height); gl.uniform4fv(U.front, px(cut(fr))); gl.uniform4fv(U.side, px(cut(sd)));
     gl.uniform4fv(U.back, px([W * (tall ? .5 : .95) - bw / 2 - at * W * .05, Hh * (tall ? .52 : .13), bw, bh])); gl.uniform4fv(U.veil, px([vx, Hh * .5 - vh * .52, vw, vh])); gl.uniform4fv(U.veil2, px([vx + vw * .97, Hh * .56 + vh * .5, -vw * .94, -vh])); gl.uniform1f(U.hem, (vx + vw * .5) / W);
     gl.uniform1f(U.light, light); gl.uniform1f(U.swap, swap); gl.uniform1f(U.time, clock); gl.uniform1f(U.wave, H.wave); gl.uniform1f(U.veilOn, v > 0 && v < 1 ? 1 : 0); gl.uniform1f(U.backOn, 1 - step(.3, .9, s));
