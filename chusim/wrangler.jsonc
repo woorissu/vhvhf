@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "homepage-admin",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  // 홈페이지 파일은 이 폴더 그대로. 올리면 안 되는 파일은 .assetsignore에 적혀 있음
+  "assets": {
+    "directory": "./",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*", "/files/*", "/news", "/news.html", "/sitemap.xml"]
+  },
+  // 문의, 글, 사진이 저장되는 곳
+  "d1_databases": [{ "binding": "DB", "database_name": "homepage-admin" }],
+  // 새 문의 알림 메일 (NOTIFY_TO, NOTIFY_FROM을 채웠을 때만 보냄)
+  "send_email": [{ "name": "EMAIL" }],
+  "vars": { "NOTIFY_TO": "", "NOTIFY_FROM": "" },
+  "observability": { "enabled": true, "traces": { "enabled": true } }
+}

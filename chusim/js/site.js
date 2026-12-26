@@ -9,8 +9,8 @@ const I = {
 const ico = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
 
 /* 메뉴 */
-const here = location.pathname.split('/').pop() || 'index.html';
-const MENU = [['about.html', '변호사 소개'], ['process.html', '채권추심절차'], ['cost.html', '비용안내'], ['info.html', '법률정보'], ['cases.html', '성공사례'], ['location.html', '오시는길']];
+const here = (location.pathname.split('/').pop() || 'index.html').replace(/^[^.]+$/, '$&.html');
+const MENU = [['about.html', '변호사 소개'], ['process.html', '채권추심절차'], ['cost.html', '비용안내'], ['info.html', '법률정보'], ['cases.html', '성공사례'], ['news.html', '법률소식'], ['location.html', '오시는길']];
 document.body.insertAdjacentHTML('afterbegin', `<header id="top"><div class="wrap"><a class="logo" href="index.html">${SITE.name}</a>
 <nav id="menu" aria-label="주요 메뉴">${MENU.map(([u, t]) => `<a href="${u}"${here === u ? ' aria-current="page"' : ''}>${t}</a>`).join('')}<a class="btn lamp" href="#contact">상담신청</a></nav>
 <button id="burger" type="button" aria-label="메뉴" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div></header>`);
@@ -33,11 +33,12 @@ $('main').insertAdjacentHTML('afterend', `<section id="contact" class="night"><d
 <fieldset data-need="route"><legend class="lab"><span>알게 된 경로 <em>*</em></span></legend><div class="round">${opts('route', FORM.route, 'radio')}</div><p class="err">알게 된 경로를 골라주세요.</p></fieldset>
 <div data-need="text"><label class="lab" for="f-text"><span>상담 내용 <em>*</em></span></label><textarea id="f-text" name="text" maxlength="500" placeholder="채무자와의 관계, 채권 발생 경위, 현재 상황을 적어주세요." aria-describedby="e-text"></textarea><p class="count"><span>0</span>/500</p><p class="err" id="e-text">지금 상황을 한 줄이라도 적어주세요.</p></div>
 <div class="agree" data-need="agree"><label><input type="checkbox" name="agree"><span>(필수) 개인정보 수집에 동의합니다.</span></label><button type="button" id="policy">내용 보기</button><p class="err">동의하셔야 접수할 수 있습니다.</p></div>
-<button class="btn" type="submit">상담 신청하기</button>
+<input class="trap" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="err" id="e-send" role="alert"></p><button class="btn" type="submit">상담 신청하기</button>
 </form></div></section>
 <footer><div class="wrap"><div><strong>${SITE.name}</strong>${SITE.place}<br>${SITE.tel}</div><small>제안용 시안입니다. 사무소 이름, 연락처, 변호사 이력은 예시이고 인물은 AI로 만든 이미지입니다. 성공사례의 결과는 사건마다 다를 수 있습니다.</small></div></footer>
 <div id="quick" aria-label="빠른 메뉴"><a href="tel:${SITE.tel}">${ico('phone')}전화상담</a><a href="#contact" class="lamp">${ico('pen')}온라인 상담</a><a href="location.html">${ico('pin')}오시는길</a><a href="#" class="top" aria-label="맨 위로">${ico('up')}TOP</a></div>
-<dialog aria-labelledby="pt"><h3 id="pt">개인정보 수집 안내</h3><p>수집 항목: 이름, 연락처, 상담 내용<br>이용 목적: 상담 답변<br>보관 기간: 상담이 끝난 뒤 바로 삭제</p><p>이 페이지는 시안이라 입력한 내용이 저장되거나 전송되지 않습니다.</p><form method="dialog"><button class="btn">확인</button></form></dialog>`);
+<dialog aria-labelledby="pt"><h3 id="pt">개인정보 수집 안내</h3><p>수집 항목: 이름, 연락처, 상담 내용<br>이용 목적: 상담 답변<br>보관 기간: 상담이 끝난 뒤 바로 삭제</p>${DEMO ? '<p>시연용 페이지라 입력한 내용은 지금 보고 있는 브라우저에만 저장되고, 어디로도 전송되지 않습니다.</p>' : ''}<form method="dialog"><button class="btn">확인</button></form></dialog>`);
 $('#quick .top').onclick = e => { e.preventDefault(); scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }); };
 const onScroll = () => { head.classList.toggle('solid', scrollY > 30); $('#quick').classList.toggle('on', scrollY > innerHeight * .5); };
 addEventListener('scroll', onScroll, { passive: true }); onScroll();
@@ -60,12 +61,17 @@ form.addEventListener('input', e => {
   if (t.name === 'field') { const full = $$('[name=field]:checked').length >= 3; $$('[name=field]').forEach(i => i.disabled = full && !i.checked); }
   const box = t.closest('[data-need]'); if (box?.classList.contains('bad')) mark(box);
 });
-form.addEventListener('submit', e => {
+form.addEventListener('submit', async e => {
   e.preventDefault();
   const wrong = $$('[data-need]', form).filter(b => !mark(b));
   if (wrong.length) { const i = $('input,textarea', wrong[0]) || wrong[0].querySelector('input,textarea'); i.focus({ preventScroll: true }); wrong[0].scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' }); return; }
+  const send = $('[type=submit]', form), fail = $('#e-send'), v = n => $(`[name=${n}]:checked`, form)?.value || ''; if (send.disabled) return;
+  send.disabled = true; send.textContent = '보내는 중입니다'; fail.style.display = '';
+  try { await STORE.ask({ name: form.name_(), phone: $('#f-phone').value, amount: v('amount'), field: $$('[name=field]:checked', form).map(i => i.value), route: v('route'), text: $('#f-text').value, agree: true, website: $('.trap').value }); }
+  catch (err) { fail.textContent = `접수하지 못했습니다. ${err.message} 급하시면 ${SITE.tel}로 전화해 주세요.`; fail.style.display = 'block'; return; }
+  finally { send.disabled = false; send.textContent = '상담 신청하기'; }
   const who = form.name_().trim(), d = document.createElement('div'); d.className = 'done'; d.tabIndex = -1;
-  d.innerHTML = '<h3></h3><p>시안이라 실제로 전송되지는 않았습니다. 실제 홈페이지에서는 여기서 접수 알림이 전달됩니다.</p><button class="btn" type="button">다시 작성하기</button>';
+  d.innerHTML = DEMO ? '<h3></h3><p>방금 쓴 문의가 관리자 화면의 문의함에 들어갔습니다. 시연용이라 이 브라우저에서만 보입니다.</p><a class="btn" href="admin/">관리자 화면에서 보기</a> <button class="btn" type="button">다시 작성하기</button>' : '<h3></h3><p>내용을 확인한 뒤 남겨주신 번호로 연락드리겠습니다.</p><button class="btn" type="button">다시 작성하기</button>';
   d.firstChild.textContent = `${who}님, 상담 신청이 완료됐습니다`;
   form.hidden = true; form.style.display = 'none'; form.after(d); d.focus({ preventScroll: true }); d.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
   d.lastChild.onclick = () => { d.remove(); form.reset(); $('.count span').textContent = 0; $$('[name=field]').forEach(i => i.disabled = false); form.hidden = false; form.style.display = ''; };
@@ -74,9 +80,6 @@ form.addEventListener('submit', e => {
 
 /* 화면 채우기: data-fill 이름과 같은 함수가 내용을 넣음 */
 const card = (s, i) => `<article class="svc up" style="--i:${i % 3}"><div class="pic"><img src="images/svc-${s.img}.webp" alt="" loading="lazy" width="1000" height="640"></div><div class="txt"><h3>${s.t}</h3><p>${s.d}</p><small>${s.c}</small></div></article>`;
-const board = c => c.board.type === 'freeze'
-  ? `<div class="board"><p>회수 진행 상황</p><ol>${c.board.rows.map(([a, b], i) => `<li style="--k:${i}"><i>${ico('check')}</i><span>${a}</span><b>${b}</b></li>`).join('')}</ol><div class="bar"><i></i></div></div>`
-  : `<div class="board"><p>매월 급여 추심으로 쌓이는 회수액</p><div class="months">${Array.from({ length: 12 }, (_, i) => `<i style="--h:${(i + 1) / 12};--k:${i * .28}"></i>`).join('')}</div><div class="ends"><span>압류 시작</span><b>원금 전액 회수</b></div></div>`;
 const FILLS = {
   stats: () => STATS.map(s => `<div><dt>${s.t}</dt><dd>${s.pre || ''}<b data-n="${s.n}">${s.n}</b>${s.u}</dd></div>`).join(''),
   band: () => [0, 1].map(k => `<ul${k ? ' aria-hidden="true"' : ''}>${[...BAND, ...BAND].map(b => `<li>${b}</li>`).join('')}</ul>`).join(''),
@@ -84,8 +87,6 @@ const FILLS = {
   services: () => SERVICES.map(card).join(''),
   steps: () => STEPS.map((s, i) => `<li style="--k:${i}"><em>${i + 1}</em><h3>${s.t}</h3><p>${s.d}</p><small>${s.g}</small></li>`).join(''),
   road: () => STEPS.map((s, i) => `<li class="up"><b>STEP ${i + 1}</b><div><h3>${s.t}</h3><p>${s.d}</p></div><ul>${s.more.map(m => `<li>${ico('check')}${m}</li>`).join('')}</ul></li>`).join(''),
-  cases: () => CASES.map((c, i) => `<article class="case up${i % 2 ? ' flip' : ''}">${board(c)}<div class="txt"><small>${c.kind}</small><h3>${c.t}</h3><p>${c.s}</p><strong>${c.r}</strong></div></article>`).join(''),
-  casesfull: () => CASES.map((c, i) => `<article class="full"><div class="ttl up"><small>${c.kind}</small><h2>${c.t}</h2></div><div class="cols">${board(c)}<dl class="up"><dt>사건 개요</dt><dd>${c.s}</dd><dt>조력 내용</dt><dd><ol>${c.h.map(h => `<li>${h}</li>`).join('')}</ol></dd><dt>결과</dt><dd class="res">${c.r}</dd></dl></div></article>`).join(''),
   people: () => LAWYERS.map((l, i) => `<a class="who up" style="--i:${i}" href="about.html#${l.id}"><img src="images/${l.img}" alt="" loading="lazy"><div><span>${l.role}</span><strong>${l.name}</strong><p>${l.a.join(', ')}</p></div></a>`).join(''),
   profiles: () => LAWYERS.map(l => `<article class="prof" id="${l.id}"><div class="shot up"><img src="images/${l.img}" alt="${l.name} 변호사"></div><div class="up"><h2>${l.name}<small>${l.role}</small></h2><p>${l.d}</p><h3>주로 맡는 일</h3><ul class="tags">${l.a.map(a => `<li>${a}</li>`).join('')}</ul><h3>이력</h3><ul class="plain">${l.c.map(a => `<li>${a}</li>`).join('')}</ul></div></article>`).join(''),
   costs: () => COSTS.map(c => `<li class="up"><h3>${c.t}</h3><span>${c.w}</span><p>${c.d}</p><b>${c.p}</b></li>`).join(''),
@@ -109,11 +110,38 @@ if (calc) {
 
 /* 집행권원 유무에 따라 시작 단계 표시 */
 const seg = $('.seg');
-if (seg) seg.onclick = e => { const b = e.target.closest('button'); if (!b) return; $$('button', seg).forEach(x => x.setAttribute('aria-pressed', x === b)); const has = b.dataset.has === '1'; $('.segnote').textContent = has ? '판결문이 있다면 소송을 건너뛰고 재산 조사 뒤 바로 강제집행에 들어갑니다. 판결 확정일부터 10년이 지났는지 먼저 확인합니다.' : '판결문이 없다면 3단계에서 지급명령이나 소송으로 집행권원을 먼저 확보합니다. 재산을 숨길 우려가 있으면 가압류를 함께 신청합니다.'; const li = $('.road>li:nth-child(3) ul'); if (li) { li.children[0].classList.toggle('off', has); li.children[1].classList.toggle('off', has); } };
+if (seg && $('.segnote')) seg.onclick = e => { const b = e.target.closest('button'); if (!b) return; $$('button', seg).forEach(x => x.setAttribute('aria-pressed', x === b)); const has = b.dataset.has === '1'; $('.segnote').textContent = has ? '판결문이 있다면 소송을 건너뛰고 재산 조사 뒤 바로 강제집행에 들어갑니다. 판결 확정일부터 10년이 지났는지 먼저 확인합니다.' : '판결문이 없다면 3단계에서 지급명령이나 소송으로 집행권원을 먼저 확보합니다. 재산을 숨길 우려가 있으면 가압류를 함께 신청합니다.'; const li = $('.road>li:nth-child(3) ul'); if (li) { li.children[0].classList.toggle('off', has); li.children[1].classList.toggle('off', has); } };
 
 /* 화면에 들어올 때 한 번만 등장, 반복 동작은 보일 때만 */
 const see = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; e.target.classList.add('on'); see.unobserve(e.target); }), { rootMargin: '0px 0px -12%' });
-$$('.up,.board,.steps').forEach(e => see.observe(e));
+const watch = (r = document) => $$('.up,.board,.steps', r).forEach(e => see.observe(e)); watch();
+
+/* 관리자 화면에서 쓴 글 불러오기 */
+const put = (box, html) => { box.innerHTML = html; watch(box); };
+const sorry = `<p class="empty">글을 불러오지 못했습니다. 잠시 뒤에 다시 열어주세요.</p>`;
+const showCases = async box => {
+  const list = await STORE.posts('case'), all = box.dataset.posts === 'full', PAGE = 6; let n = all ? PAGE : 2;
+  if (!list.length) return put(box, '<p class="empty">등록된 성공사례가 아직 없습니다.</p>');
+  const draw = () => { put(box, list.slice(0, n).map(all ? POSTS.full : POSTS.case).join('') + (all && list.length > n ? '<button class="btn moreposts" type="button">사례 더 보기</button>' : '')); const b = $('.moreposts', box); if (b) b.onclick = () => { const from = n; n += PAGE; draw(); $$('.full', box).slice(0, from).forEach(a => $$('.up,.board', a).forEach(e => e.classList.add('on'))); }; };
+  draw();
+};
+const showLatest = async box => { const list = await STORE.posts('news'); if (list.length) { box.closest('section').hidden = false; put(box, list.slice(0, 3).map(POSTS.card).join('')); } };
+const showNews = async box => {
+  const id = new URLSearchParams(location.search).get('id');
+  if (id) {
+    const p = await STORE.post(id).catch(e => { if (e.status === 404) return null; throw e; });
+    if (!p) return put(box, '<p class="empty">없거나 비공개로 바뀐 글입니다.</p><a class="btn" href="news.html">목록 보기</a>');
+    document.title = `${p.title} | 법률소식 | ${SITE.name}`; put(box, POSTS.read(p) + '<p class="back"><a class="btn" href="news.html">목록 보기</a></p>');
+    if (scrollY < 10 && !location.hash) requestAnimationFrame(() => scrollTo({ top: $('.lead').offsetHeight - 76, behavior: 'instant' })); return;
+  }
+  const list = await STORE.posts('news'); let tag = '전체'; const tags = ['전체', ...new Set(list.map(p => p.tag).filter(Boolean))];
+  if (!list.length) return put(box, '<p class="empty">등록된 글이 아직 없습니다.</p>');
+  box.innerHTML = `<div class="seg"${tags.length > 2 ? '' : ' hidden'} role="group" aria-label="분류">${tags.map((t, i) => `<button type="button" aria-pressed="${!i}">${esc(t)}</button>`).join('')}</div><div class="posts"></div>`;
+  const draw = () => put($('.posts', box), list.filter(p => tag === '전체' || p.tag === tag).map(POSTS.card).join('')); draw();
+  $('.seg', box).onclick = e => { const b = e.target.closest('button'); if (!b) return; tag = b.textContent; $$('.seg button', box).forEach(x => x.setAttribute('aria-pressed', x === b)); draw(); };
+};
+$$('[data-posts]').forEach(b => (b.dataset.posts === 'latest' ? showLatest(b).catch(() => { }) : showCases(b).catch(() => put(b, sorry))));
+if ($('#news')) showNews($('#news')).catch(() => put($('#news'), sorry));
 const live = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('run', e.isIntersecting)));
 $$('.hero,.band,.steps').forEach(e => live.observe(e));
 

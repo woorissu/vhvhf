@@ -1,0 +1,13 @@
+{
+  "name": "homepage-admin",
+  "private": true,
+  "scripts": { "dev": "wrangler dev", "deploy": "wrangler deploy" },
+  "devDependencies": { "wrangler": "^4.100.0" },
+  "cloudflare": {
+    "bindings": {
+      "SETUP_KEY": { "description": "설치 열쇠. 관리자 비밀번호를 처음 정하거나 잊어버렸을 때 씁니다. 영문과 숫자를 섞어 **20자 이상**으로 정하고 따로 보관하세요. 고객에게는 주지 않습니다." },
+      "NOTIFY_TO": { "description": "새 문의 알림을 받을 이메일. 비워두면 알림 없이 문의함에만 쌓입니다." },
+      "NOTIFY_FROM": { "description": "알림을 보내는 주소. Cloudflare Email에 등록한 고객 도메인 주소여야 합니다. 비워둬도 됩니다." }
+    }
+  }
+}
